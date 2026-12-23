@@ -1,0 +1,447 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TFI Yuvatha — Live Quiz</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cream': '#F6EBD4',
+        'light-card': '#FFF8EA',
+        'ink-brown': '#2A1410',
+        'muted-ink': '#5C403A',
+        'poster-red': '#B3261E',
+        'on-poster-red': '#FFF8EA',
+        'deep-teal': '#0E5E5C',
+        'on-deep-teal': '#FFF8EA',
+        'mustard': '#F2B11F',
+        'on-mustard': '#2A1410',
+        'success': '#0E5E5C',
+        'on-success': '#FFF8EA',
+        'error': '#B3261E',
+        'on-error': '#FFF8EA',
+        'light-primary': '#F2B11F',
+        'light-on-primary': '#2A1410',
+        'light-secondary': '#B3261E',
+        'light-on-secondary': '#FFF8EA',
+        'light-tertiary': '#0E5E5C',
+        'light-on-tertiary': '#FFF8EA',
+        'light-surface': '#F6EBD4',
+        'light-on-surface': '#2A1410',
+        'light-surface-container': '#FFF8EA',
+        'light-on-surface-container': '#2A1410',
+        'light-outline': '#2A1410',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Anton"', 'sans-serif'],
+        'headline': ['"Anton"', 'sans-serif'],
+        'title': ['"Hind Guntur"', 'sans-serif'],
+        'body': ['"Hind Guntur"', 'sans-serif'],
+        'label': ['"Hind Guntur"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '58px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg': ['44px', { lineHeight: '46px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '38px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-sm': ['22px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.75px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'poster-slam': '280ms',
+        'stamp-impact': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'poster-slam': '0ms',
+        'stamp-impact': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'poster-slam': 'cubic-bezier(0.2, 0, 0, 1)',
+        'stamp-impact': 'cubic-bezier(0.25, 1, 0.5, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Guntur:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .ink-shadow { box-shadow: 4px 4px 0 #2A1410; }
+    .ink-shadow-sm { box-shadow: 3px 3px 0 #2A1410; }
+    .paper-grain {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    }
+  </style>
+</head>
+<body class="bg-cream text-ink-brown font-body antialiased overflow-x-hidden">
+  <div id="quizShell" class="min-h-[884px] max-w-[390px] mx-auto bg-cream paper-grain flex flex-col justify-between p-gutter-md border-x-2 border-ink-brown gap-gutter-sm" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Scoreboard: Both Players & Scores -->
+    <header class="grid grid-cols-2 gap-gutter-sm">
+      <div class="bg-poster-red text-on-poster-red border-2 border-ink-brown ink-shadow-sm px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-xs">
+        <div class="min-w-0">
+          <p class="font-label text-label-sm uppercase leading-none" data-design-text-token="label-sm">PRABHAS</p>
+          <p class="font-label text-label-sm leading-tight" data-design-text-token="label-sm">KukatpallyKing</p>
+        </div>
+        <span id="scoreA" class="font-headline text-headline-lg tabular-nums leading-none" data-design-text-token="headline-lg">220</span>
+      </div>
+
+      <div class="bg-deep-teal text-on-deep-teal border-2 border-ink-brown ink-shadow-sm px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-xs">
+        <span id="scoreB" class="font-headline text-headline-lg tabular-nums leading-none" data-design-text-token="headline-lg">240</span>
+        <div class="min-w-0 text-right">
+          <p class="font-label text-label-sm uppercase leading-none" data-design-text-token="label-sm">JR. NTR</p>
+          <p class="font-label text-label-sm leading-tight" data-design-text-token="label-sm">VizagTiger</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Round & Timer Bar -->
+    <section aria-label="Round and timer" class="bg-light-card border-2 border-ink-brown px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span id="roundLabel" class="font-headline text-headline-sm uppercase" data-design-text-token="headline-sm">ROUND 02 / 05</span>
+          <span id="doubleStamp" class="hidden bg-mustard text-on-mustard border-2 border-ink-brown px-gutter-sm py-gutter-xs font-headline text-label-lg uppercase" data-design-text-token="label-lg">2X</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs bg-mustard text-on-mustard border border-ink-brown px-gutter-sm py-gutter-xs">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">timer</span>
+          <span id="timerText" class="font-headline text-headline-sm tabular-nums leading-none" data-design-text-token="headline-sm">09s</span>
+        </div>
+      </div>
+      <!-- Flat Progress Track -->
+      <div class="w-full h-3 bg-cream border-2 border-ink-brown overflow-hidden">
+        <div id="timerBar" class="h-full bg-poster-red w-[60%]"></div>
+      </div>
+      <p class="font-label text-label-sm uppercase text-muted-ink" data-design-text-token="label-sm">100 PTS PER CORRECT ANSWER, UP TO 25 EXTRA FOR SPEED</p>
+    </section>
+
+    <!-- Question Poster Card -->
+    <main class="flex-1 flex flex-col justify-between gap-gutter-sm">
+      <article id="questionCard" class="bg-light-card border-[3px] border-ink-brown ink-shadow p-gutter-md flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <span id="questionTag" class="bg-ink-brown text-light-card px-gutter-sm py-gutter-xs font-label text-label-sm uppercase" data-design-text-token="label-sm">THE FILM • Q2</span>
+          <button type="button" id="toggleRound5Btn" class="min-h-[32px] bg-mustard text-on-mustard border border-ink-brown px-gutter-sm font-label text-label-sm uppercase">
+            <span data-design-text-token="label-sm">R5 2X</span>
+          </button>
+        </div>
+        <h1 class="font-headline text-display-lg uppercase leading-tight text-ink-brown" data-design-text-token="display-lg">
+          WHO DIRECTED SIMHADRI?
+        </h1>
+      </article>
+
+      <!-- Single Banter Strip + One Cartoon Meme (Never covers question or buttons) -->
+      <div id="banterBox" role="status" class="bg-mustard text-on-mustard border-2 border-ink-brown ink-shadow-sm px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <img id="quizMeme" src="images/image_1.png" alt="Reaction cartoon fan" class="w-12 h-12 object-cover border-2 border-ink-brown shrink-0">
+        <div class="flex-1 min-w-0">
+          <p id="quizBanter" class="font-body text-body-md font-bold" data-design-text-token="body-md">
+            Vaadu already pettesadu.
+          </p>
+          <p id="quizMovie" class="hidden font-label text-label-sm uppercase" data-design-text-token="label-sm"></p>
+        </div>
+        <a id="claimWinBtn" href="../06_result_share_card/code.html" class="hidden min-h-[48px] px-gutter-md bg-mustard text-on-mustard border-2 border-ink-brown font-label text-label-sm uppercase items-center justify-center shrink-0">
+          <span data-design-text-token="label-sm">CLAIM WIN</span>
+        </a>
+      </div>
+
+      <!-- 4 Answer Options (>= 48px height each) -->
+      <section aria-label="Answer options" class="grid grid-cols-1 gap-gutter-sm" id="optionsList">
+        <button type="button" data-correct="true" class="quiz-opt min-h-[48px] w-full bg-light-card text-ink-brown border-2 border-ink-brown ink-shadow-sm px-gutter-md py-gutter-sm flex items-center justify-between text-left transition-transform duration-state-change active:translate-x-[2px] active:translate-y-[2px]">
+          <span class="flex items-center gap-gutter-md">
+            <span class="bg-cream border border-ink-brown px-gutter-sm py-gutter-xs font-headline text-headline-sm" data-design-text-token="headline-sm">A</span>
+            <span class="font-label text-label-lg uppercase" data-design-text-token="label-lg">S. S. Rajamouli</span>
+          </span>
+          <span class="opt-stamp hidden font-label text-label-sm uppercase px-gutter-xs py-gutter-xs border border-ink-brown"></span>
+        </button>
+
+        <button type="button" data-correct="false" class="quiz-opt min-h-[48px] w-full bg-light-card text-ink-brown border-2 border-ink-brown ink-shadow-sm px-gutter-md py-gutter-sm flex items-center justify-between text-left transition-transform duration-state-change active:translate-x-[2px] active:translate-y-[2px]">
+          <span class="flex items-center gap-gutter-md">
+            <span class="bg-cream border border-ink-brown px-gutter-sm py-gutter-xs font-headline text-headline-sm" data-design-text-token="headline-sm">B</span>
+            <span class="font-label text-label-lg uppercase" data-design-text-token="label-lg">Trivikram</span>
+          </span>
+          <span class="opt-stamp hidden font-label text-label-sm uppercase px-gutter-xs py-gutter-xs border border-ink-brown"></span>
+        </button>
+
+        <button type="button" data-correct="false" class="quiz-opt min-h-[48px] w-full bg-light-card text-ink-brown border-2 border-ink-brown ink-shadow-sm px-gutter-md py-gutter-sm flex items-center justify-between text-left transition-transform duration-state-change active:translate-x-[2px] active:translate-y-[2px]">
+          <span class="flex items-center gap-gutter-md">
+            <span class="bg-cream border border-ink-brown px-gutter-sm py-gutter-xs font-headline text-headline-sm" data-design-text-token="headline-sm">C</span>
+            <span class="font-label text-label-lg uppercase" data-design-text-token="label-lg">Sukumar</span>
+          </span>
+          <span class="opt-stamp hidden font-label text-label-sm uppercase px-gutter-xs py-gutter-xs border border-ink-brown"></span>
+        </button>
+
+        <button type="button" data-correct="false" class="quiz-opt min-h-[48px] w-full bg-light-card text-ink-brown border-2 border-ink-brown ink-shadow-sm px-gutter-md py-gutter-sm flex items-center justify-between text-left transition-transform duration-state-change active:translate-x-[2px] active:translate-y-[2px]">
+          <span class="flex items-center gap-gutter-md">
+            <span class="bg-cream border border-ink-brown px-gutter-sm py-gutter-xs font-headline text-headline-sm" data-design-text-token="headline-sm">D</span>
+            <span class="font-label text-label-lg uppercase" data-design-text-token="label-lg">Puri Jagannadh</span>
+          </span>
+          <span class="opt-stamp hidden font-label text-label-sm uppercase px-gutter-xs py-gutter-xs border border-ink-brown"></span>
+        </button>
+      </section>
+    </main>
+
+    <!-- State Switcher + Next Screen Link -->
+    <footer class="pt-gutter-xs border-t-2 border-dashed border-ink-brown flex flex-col gap-gutter-xs">
+      <div class="grid grid-cols-4 gap-gutter-xs">
+        <button type="button" data-qstate="rival" class="qstate-btn min-h-[48px] bg-ink-brown text-light-card border-2 border-ink-brown font-label text-label-sm uppercase">
+          <span data-design-text-token="label-sm">RIVAL</span>
+        </button>
+        <button type="button" data-qstate="correct" class="qstate-btn min-h-[48px] bg-light-card text-ink-brown border-2 border-ink-brown font-label text-label-sm uppercase">
+          <span data-design-text-token="label-sm">CORRECT</span>
+        </button>
+        <button type="button" data-qstate="streak" class="qstate-btn min-h-[48px] bg-light-card text-ink-brown border-2 border-ink-brown font-label text-label-sm uppercase">
+          <span data-design-text-token="label-sm">3X STREAK</span>
+        </button>
+        <button type="button" data-qstate="same" class="qstate-btn min-h-[48px] bg-light-card text-ink-brown border-2 border-ink-brown font-label text-label-sm uppercase">
+          <span data-design-text-token="label-sm">SAME</span>
+        </button>
+        <button type="button" data-qstate="wrong" class="qstate-btn min-h-[48px] bg-light-card text-ink-brown border-2 border-ink-brown font-label text-label-sm uppercase">
+          <span data-design-text-token="label-sm">WRONG</span>
+        </button>
+        <button type="button" data-qstate="timeout" class="qstate-btn min-h-[48px] bg-light-card text-ink-brown border-2 border-ink-brown font-label text-label-sm uppercase">
+          <span data-design-text-token="label-sm">TIME UP</span>
+        </button>
+        <button type="button" data-qstate="disconnect" class="qstate-btn col-span-2 min-h-[48px] bg-light-card text-ink-brown border-2 border-ink-brown font-label text-label-sm uppercase">
+          <span data-design-text-token="label-sm">MISSING</span>
+        </button>
+      </div>
+      <div class="grid grid-cols-2 gap-gutter-xs">
+        <a href="../05a_interval_half_time/code.html" class="min-h-[48px] bg-light-card text-ink-brown border-2 border-ink-brown ink-shadow-sm font-label uppercase inline-flex items-center justify-center">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">INTERVAL</span>
+        </a>
+        <a href="../06_result_share_card/code.html" class="min-h-[48px] bg-mustard text-on-mustard border-2 border-ink-brown ink-shadow-sm font-label uppercase inline-flex items-center justify-center gap-gutter-xs">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">CLIMAX RESULT</span>
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script data-stitch-original-script="eaee8224b1d4785a===../../images/cartoon_shocked_uncle.jpg|||45debb5205d45db5===../../images/cartoon_whistling_fan.jpg|||45debb5205d45db5===../../images/cartoon_whistling_fan.jpg|||609924d92c6acdef===../../images/cartoon_slow_clap_aunty.jpg|||b3e770cb70b43a3d===../../images/cartoon_crying_fan.jpg|||6adcff11180f799f===../../images/cartoon_sleeping_rival.jpg|||6adcff11180f799f===../../images/cartoon_sleeping_rival.jpg">
+    (function () {
+      var correctPool = [
+        { text: 'Atluntadi manathoni!', movie: 'DJ Tillu' },
+        { text: 'Correct ga kottav.', movie: '' },
+        { text: 'Idi nee subject eh.', movie: '' }
+      ];
+      var wrongPool = [
+        { text: 'Ayyo, miss ayyindi.', movie: '' },
+        { text: 'Konchem lo poyindi.', movie: '' },
+        { text: 'Guess baagundi, answer kaadu.', movie: '' }
+      ];
+      var correctIdx = 0;
+      var wrongIdx = 0;
+
+      var stateConfig = {
+        rival: {
+          text: 'Vaadu already pettesadu.',
+          movie: '',
+          bg: 'bg-mustard text-on-mustard',
+          timer: '09s',
+          bar: 'w-[60%]',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBeR7hHAwxMdKQcb65JrSw2RTipLJpuK-VtkxG1PPVvnP2blXtPEGh-Lkdg_111S9qOflrApkddekJ0prZsi_JiMoIF4UZSvda0JChXZRSfoS0hFNmuLuaMehzt3t99MMgIiAHyh4eBLkSPHy9njofNb9AP1pjGNEZ3q1W6oB2J6VnqSoCHVrtla4gGaSLvFPexEaKbFISKt3ROcmgwMmrUX-MOU25JaPUrtg1NYfYA26a9p6zq22eCcdljJAbcsg',
+          disconnect: false
+        },
+        correct: {
+          text: 'Atluntadi manathoni!',
+          movie: 'DJ Tillu',
+          bg: 'bg-deep-teal text-on-deep-teal',
+          timer: '07s',
+          bar: 'w-[45%]',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBtakYU1KSngrPx-6wfm3U89AETOLqaFYzEkHFjLdl5nSwHvxu0m4RJ1Upyw7YwALTmpX-VJRo-jrN26QMBL9IR5TOOZo7MmzsTH3reeZm4kHjCW-6wIVfihFYXix0r_PlYeTd4sfHDu1BsM-4C0BEJu1BxLB0pxCe8UqFfa49l_xhYxKkpgERirlIiLQnSzhwmwoqUWKEfZQFwOtNgUlan5-dQGPtzpmJ4mhltJay-B8T95bNCFii19WFcl4cV',
+          disconnect: false
+        },
+        streak: {
+          text: 'Nenu trend follow avvanu, set chesta.',
+          movie: 'Gabbar Singh',
+          bg: 'bg-deep-teal text-on-deep-teal',
+          timer: '08s',
+          bar: 'w-[55%]',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBtakYU1KSngrPx-6wfm3U89AETOLqaFYzEkHFjLdl5nSwHvxu0m4RJ1Upyw7YwALTmpX-VJRo-jrN26QMBL9IR5TOOZo7MmzsTH3reeZm4kHjCW-6wIVfihFYXix0r_PlYeTd4sfHDu1BsM-4C0BEJu1BxLB0pxCe8UqFfa49l_xhYxKkpgERirlIiLQnSzhwmwoqUWKEfZQFwOtNgUlan5-dQGPtzpmJ4mhltJay-B8T95bNCFii19WFcl4cV',
+          disconnect: false
+        },
+        same: {
+          text: 'Anthega, anthega!',
+          movie: 'F2',
+          bg: 'bg-mustard text-on-mustard',
+          timer: '05s',
+          bar: 'w-[35%]',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrCILFsJHHG3HUMVem-C7pVWb4wC-DKxv4LPdZKqdwxI1HHYgSMM7kF9GMwK52bqJscgPRrNALlcbqy8m5xUc-6OhTW48AHA2L55nYqqxlbhm-akarxeyK07A6hahDXVswtQ_k8dvR7m58fA3y7n7Qs9E3UF6t8-qxTw1ezIMHaXQzH5zFx3pm2PAhmGN9m5BmEMpWJ6YzuWpe8rs1TbW1SveBL40GtaoorOLagR0nurSztMISMGow57l_TqixuJFVE',
+          disconnect: false
+        },
+        wrong: {
+          text: 'Ayyo, miss ayyindi.',
+          movie: '',
+          bg: 'bg-poster-red text-on-poster-red',
+          timer: '06s',
+          bar: 'w-[40%]',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrCJtX5VbZXHAQFd51fUm9KRAIH2jYM0y6rzlaXA2A27XFigUtmaKw4fYPLQsWkQTJZAT-MOZ1MC3Yf95qcIxeLembK9nWlZx1Y9dhc-YfpvPAGmNpy7vXasDaIflKtaByBXrI-HRp_x1Abyw_K5txh-AWLxofuA4gJvh5u7y0xnIWbr2m7GmueEmGEFZSZBJs25vn4zy-cJ2oiSdy0O9hNTZzGPKjEHukNjtDgyols1MkpI5hNHKwP-tBHezA',
+          disconnect: false
+        },
+        timeout: {
+          text: 'Time aipoyindi ra.',
+          movie: '',
+          bg: 'bg-poster-red text-on-poster-red',
+          timer: '00s',
+          bar: 'w-[0%]',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBZDJCO0eKRk4ASUCAQL0SvlopD5Ao-jtYN7ScL0YTcNsiCk16OW9zi5ypOZoxXkjpKu3D0h1qImyNhXTQq2yxJaravsUaLk7U7QkQgSErDfq4dWyRzuHVThp1DeDw8W8H3-k8-Cz3yModxEcguQoNrWEuNFWbONk38xf5E0TL2_j5CTs_al18UUG6iyVijlnHcHFK19NCn5e2HVZc5LYHvz_xwaVyIktrNqiYGsOkaevw_xrTbYGNB49lFP_AaCT8',
+          disconnect: false
+        },
+        disconnect: {
+          text: 'MISSING: @VizagTiger. Last seen: Round 3.',
+          movie: '',
+          bg: 'bg-ink-brown text-light-card',
+          timer: '00s',
+          bar: 'w-[0%]',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBZDJCO0eKRk4ASUCAQL0SvlopD5Ao-jtYN7ScL0YTcNsiCk16OW9zi5ypOZoxXkjpKu3D0h1qImyNhXTQq2yxJaravsUaLk7U7QkQgSErDfq4dWyRzuHVThp1DeDw8W8H3-k8-Cz3yModxEcguQoNrWEuNFWbONk38xf5E0TL2_j5CTs_al18UUG6iyVijlnHcHFK19NCn5e2HVZc5LYHvz_xwaVyIktrNqiYGsOkaevw_xrTbYGNB49lFP_AaCT8',
+          disconnect: true
+        }
+      };
+
+      var quizShell = document.getElementById('quizShell');
+      var roundLabel = document.getElementById('roundLabel');
+      var doubleStamp = document.getElementById('doubleStamp');
+      var questionTag = document.getElementById('questionTag');
+      var toggleRound5Btn = document.getElementById('toggleRound5Btn');
+      var banterBox = document.getElementById('banterBox');
+      var banterText = document.getElementById('quizBanter');
+      var movieText = document.getElementById('quizMovie');
+      var quizMeme = document.getElementById('quizMeme');
+      var claimWinBtn = document.getElementById('claimWinBtn');
+      var timerText = document.getElementById('timerText');
+      var timerBar = document.getElementById('timerBar');
+      var stateBtns = document.querySelectorAll('.qstate-btn');
+      var opts = document.querySelectorAll('.quiz-opt');
+      var isRound5 = false;
+
+      function setRound5(active) {
+        isRound5 = active;
+        if (active) {
+          quizShell.classList.remove('border-ink-brown');
+          quizShell.classList.add('border-mustard', 'border-[6px]');
+          roundLabel.textContent = 'ROUND 05 / 05';
+          questionTag.textContent = 'CLIMAX • Q5';
+          doubleStamp.classList.remove('hidden');
+        } else {
+          quizShell.classList.remove('border-mustard', 'border-[6px]');
+          quizShell.classList.add('border-ink-brown');
+          roundLabel.textContent = 'ROUND 02 / 05';
+          questionTag.textContent = 'THE FILM • Q2';
+          doubleStamp.classList.add('hidden');
+        }
+      }
+
+      if (window.location.search.indexOf('round=5') !== -1) {
+        setRound5(true);
+      }
+
+      toggleRound5Btn.addEventListener('click', function () {
+        setRound5(!isRound5);
+      });
+
+      function applyState(key) {
+        var cfg = stateConfig[key];
+        var lineText = cfg.text;
+        var lineMovie = cfg.movie;
+        if (key === 'correct') {
+          var cItem = correctPool[correctIdx % correctPool.length];
+          lineText = cItem.text;
+          lineMovie = cItem.movie;
+          correctIdx++;
+        } else if (key === 'wrong') {
+          var wItem = wrongPool[wrongIdx % wrongPool.length];
+          lineText = wItem.text;
+          lineMovie = wItem.movie;
+          wrongIdx++;
+        }
+        banterText.textContent = lineText;
+        if (lineMovie) {
+          movieText.textContent = lineMovie;
+          movieText.classList.remove('hidden');
+        } else {
+          movieText.classList.add('hidden');
+        }
+        quizMeme.src = cfg.img;
+        banterBox.className = cfg.bg + ' border-2 border-ink-brown ink-shadow-sm px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm';
+        if (cfg.disconnect) {
+          claimWinBtn.classList.remove('hidden');
+          claimWinBtn.classList.add('inline-flex');
+        } else {
+          claimWinBtn.classList.add('hidden');
+          claimWinBtn.classList.remove('inline-flex');
+        }
+        timerText.textContent = cfg.timer;
+        timerBar.className = 'h-full bg-poster-red ' + cfg.bar;
+
+        stateBtns.forEach(function (b) {
+          b.classList.remove('bg-ink-brown', 'text-light-card');
+          b.classList.add('bg-light-card', 'text-ink-brown');
+          if (b.getAttribute('data-qstate') === key) {
+            b.classList.remove('bg-light-card', 'text-ink-brown');
+            b.classList.add('bg-ink-brown', 'text-light-card');
+          }
+        });
+
+        opts.forEach(function (o) {
+          o.classList.remove('bg-deep-teal', 'text-on-deep-teal', 'bg-poster-red', 'text-on-poster-red');
+          o.classList.add('bg-light-card', 'text-ink-brown');
+          var stamp = o.querySelector('.opt-stamp');
+          stamp.classList.add('hidden');
+          if ((key === 'correct' || key === 'streak' || key === 'same') && o.getAttribute('data-correct') === 'true') {
+            o.classList.remove('bg-light-card', 'text-ink-brown');
+            o.classList.add('bg-deep-teal', 'text-on-deep-teal');
+            stamp.textContent = isRound5 ? '+236 PTS' : '+118 PTS';
+            stamp.classList.remove('hidden');
+          } else if (key === 'wrong' && o === opts[1]) {
+            o.classList.remove('bg-light-card', 'text-ink-brown');
+            o.classList.add('bg-poster-red', 'text-on-poster-red');
+            stamp.textContent = 'WRONG';
+            stamp.classList.remove('hidden');
+          }
+        });
+      }
+
+      stateBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          applyState(b.getAttribute('data-qstate'));
+        });
+      });
+
+      opts.forEach(function (o) {
+        o.addEventListener('click', function () {
+          applyState(o.getAttribute('data-correct') === 'true' ? 'correct' : 'wrong');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

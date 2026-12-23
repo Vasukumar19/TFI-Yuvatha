@@ -1,0 +1,443 @@
+import { useCallback, useEffect, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { BattleSummaryView } from '../components/battle/BattleSummaryView';
+import { ClimaxView } from '../components/battle/ClimaxView';
+import { FaceOffView } from '../components/battle/FaceOffView';
+import { IntervalView } from '../components/battle/IntervalView';
+import { QuizView } from '../components/battle/QuizView';
+import { MobileShell } from '../components/MobileShell';
+import { DIALOGUES } from '../data/dialogues';
+import { useLiveDialogues } from '../lib/liveDialogues';
+import {
+  api,
+  ApiError,
+  type BattleSnapshot,
+  type FinishedPayload,
+  type QuestionPublic,
+  type RematchView,
+  type RoundRevealPayload,
+  type RoundStripItem,
+  type ScorePair,
+} from '../lib/api';
+import { useRealtime, type WsEnvelope } from '../lib/ws';
+
+export function BattlePage() {
+  const { battleId = '' } = useParams();
+  const navigate = useNavigate();
+  const liveD = useLiveDialogues();
+
+  const [snap, setSnap] = useState<BattleSnapshot | null>(null);
+  const [loadError, setLoadError] = useState('');
+  const [actionError, setActionError] = useState('');
+  const [nowTick, setNowTick] = useState<number>(Date.now());
+  const [claimBusy, setClaimBusy] = useState(false);
+  const [rematchBusy, setRematchBusy] = useState(false);
+  const [incomingSticker, setIncomingSticker] = useState<{ senderHandle: string; stickerId: string } | null>(null);
+  const [stickerNotice, setStickerNotice] = useState('');
+
+  // Reset state if navigating to a rematch battle ID.
+  useEffect(() => {
+    setSnap(null);
+    setLoadError('');
+    setActionError('');
+    setIncomingSticker(null);
+    setStickerNotice('');
+  }, [battleId]);
+
+  const onFrame = useCallback(
+    (env: WsEnvelope) => {
+      if (env.roomId && env.roomId !== battleId) return;
+      const p = (env.payload ?? {}) as Record<string, unknown>;
+
+      switch (env.type) {
+        case 'battle.snapshot':
+          setSnap(env.payload as unknown as BattleSnapshot);
+          setLoadError('');
+          break;
+        case 'battle.countdown':
+          setSnap((prev) =>
+            prev
+              ? {
+                  ...prev,
+                  state: 'countdown',
+                  phaseEndsAt: String(p.startsAt ?? prev.phaseEndsAt ?? ''),
+                }
+              : prev,
+          );
+          break;
+        case 'battle.round_start':
+          setActionError('');
+          setSnap((prev) => {
+            if (!prev) return prev;
+            const q: QuestionPublic = {
+              id: '',
+              category: String(p.category ?? 'TRIVIA'),
+              prompt: String(p.prompt ?? ''),
+              options: (p.options as QuestionPublic['options']) ?? [],
+              isTest: true,
+            };
+            return {
+              ...prev,
+              state: 'round_active',
+              round: Number(p.round ?? prev.round),
+              multiplier: Number(p.multiplier ?? 1),
+              question: q,
+              roundStartedAt: String(p.roundStartedAt ?? ''),
+              roundExpiresAt: String(p.roundExpiresAt ?? ''),
+              phaseEndsAt: null,
+              myChoice: '',
+              myChoiceSubmitted: false,
+              rivalAnswered: false,
+              lastReveal: null,
+            };
+          });
+          break;
+        case 'battle.rival_answered':
+          setSnap((prev) => (prev ? { ...prev, rivalAnswered: true } : prev));
+          break;
+        case 'battle.round_reveal': {
+          const rev = env.payload as unknown as RoundRevealPayload;
+          setSnap((prev) => {
+            if (!prev) return prev;
+            const nextStrip = [...prev.roundStrip.filter((item) => item.round !== rev.round)];
+            const status = !rev.choices.me ? 'timeout' : rev.roundAward.me.isCorrect ? 'correct' : 'wrong';
+            nextStrip.push({ round: rev.round, points: rev.roundAward.me.total, status });
+            nextStrip.sort((a, b) => a.round - b.round);
+            return {
+              ...prev,
+              state: 'round_reveal',
+              scores: rev.scores,
+              lastReveal: rev,
+              roundStrip: nextStrip,
+            };
+          });
+          break;
+        }
+        case 'battle.interval':
+          setSnap((prev) =>
+            prev
+              ? {
+                  ...prev,
+                  state: 'interval',
+                  phaseEndsAt: String(p.endsAt ?? ''),
+                  scores: (p.scores as ScorePair) ?? prev.scores,
+                  roundStrip: (p.roundStrip as RoundStripItem[]) ?? prev.roundStrip,
+                }
+              : prev,
+          );
+          break;
+        case 'battle.climax_intro':
+          setSnap((prev) =>
+            prev
+              ? {
+                  ...prev,
+                  state: 'climax_intro',
+                  phaseEndsAt: String(p.endsAt ?? ''),
+                  scores: (p.scores as ScorePair) ?? prev.scores,
+                }
+              : prev,
+          );
+          break;
+        case 'battle.opponent_disconnected':
+          setSnap((prev) =>
+            prev ? { ...prev, opponentDisconnectGraceEnd: String(p.graceExpiresAt ?? '') } : prev,
+          );
+          break;
+        case 'battle.opponent_reconnected':
+          setSnap((prev) => (prev ? { ...prev, opponentDisconnectGraceEnd: null } : prev));
+          break;
+        case 'battle.sticker': {
+          const s = { senderHandle: String(p.senderHandle ?? 'Rival'), stickerId: String(p.stickerId ?? '') };
+          setIncomingSticker(s);
+          window.setTimeout(() => setIncomingSticker((cur) => (cur === s ? null : cur)), 3000);
+          break;
+        }
+        case 'battle.finished': {
+          const fin = env.payload as unknown as FinishedPayload;
+          setClaimBusy(false);
+          setSnap((prev) =>
+            prev
+              ? {
+                  ...prev,
+                  state: fin.reason === 'forfeit' ? 'forfeited' : 'completed',
+                  scores: fin.scores,
+                  roundStrip: fin.roundStrip ?? prev.roundStrip,
+                  result: fin,
+                  opponentDisconnectGraceEnd: null,
+                  rematch: prev.isBot
+                    ? null
+                    : prev.rematch ?? { meAccepted: false, rivalAccepted: false, declined: false },
+                }
+              : prev,
+          );
+          break;
+        }
+        case 'battle.rematch_state': {
+          const rm = env.payload as unknown as RematchView;
+          setRematchBusy(false);
+          setSnap((prev) => (prev ? { ...prev, rematch: rm } : prev));
+          if (rm.newBattleId) {
+            navigate(`/battle/${rm.newBattleId}`);
+          }
+          break;
+        }
+        case 'error':
+          setClaimBusy(false);
+          setRematchBusy(false);
+          setActionError(String(p.message ?? 'Action failed.'));
+          window.setTimeout(() => setActionError(''), 3500);
+          break;
+      }
+    },
+    [battleId, navigate],
+  );
+
+  const { status, serverNowMs, send } = useRealtime(onFrame);
+
+  // Initial snapshot fetch for instant display / auth errors.
+  useEffect(() => {
+    if (!battleId) return;
+    let active = true;
+    api
+      .getBattleSnapshot(battleId)
+      .then((data) => {
+        if (active) {
+          setSnap(data);
+          setLoadError('');
+        }
+      })
+      .catch((err) => {
+        if (active) {
+          setLoadError(err instanceof ApiError ? err.message : 'Could not load battle.');
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, [battleId]);
+
+  useEffect(() => {
+    if (!battleId || status !== 'open') return;
+    send('battle.join', battleId, {});
+  }, [battleId, status, send]);
+
+  useEffect(() => {
+    const id = window.setInterval(() => setNowTick(serverNowMs()), 100);
+    return () => window.clearInterval(id);
+  }, [serverNowMs]);
+
+  const handleAnswer = (option: 'A' | 'B' | 'C' | 'D') => {
+    if (!snap || snap.myChoiceSubmitted || snap.state !== 'round_active') return;
+    setActionError('');
+    setSnap((prev) => (prev ? { ...prev, myChoice: option, myChoiceSubmitted: true } : prev));
+    send('battle.answer', battleId, { round: snap.round, option });
+  };
+
+  const handleClaimWin = () => {
+    if (!snap) return;
+    setClaimBusy(true);
+    setActionError('');
+    send('battle.claim_win', battleId, {});
+  };
+
+  const handleSendSticker = (stickerId: string) => {
+    send('battle.sticker', battleId, { stickerId });
+    setStickerNotice('SENT!');
+    window.setTimeout(() => setStickerNotice(''), 1200);
+  };
+
+  const handleRematch = (action: 'request' | 'accept' | 'decline') => {
+    setRematchBusy(true);
+    setActionError('');
+    send('battle.rematch', battleId, { action });
+  };
+
+  const parseMs = (iso?: string | null) => (iso ? Date.parse(iso) : NaN);
+  const effectiveNow = nowTick;
+
+  const countdownSec =
+    snap?.phaseEndsAt && !Number.isNaN(parseMs(snap.phaseEndsAt))
+      ? Math.min(3, Math.max(0, Math.ceil((parseMs(snap.phaseEndsAt) - effectiveNow) / 1000)))
+      : null;
+
+  const roundStartMs = parseMs(snap?.roundStartedAt);
+  const roundEndMs = parseMs(snap?.roundExpiresAt);
+  const roundDurationMs =
+    !Number.isNaN(roundStartMs) && !Number.isNaN(roundEndMs) && roundEndMs > roundStartMs
+      ? roundEndMs - roundStartMs
+      : 15000;
+  const timeLeftMs = !Number.isNaN(roundEndMs) ? roundEndMs - effectiveNow : 15000;
+
+  const oppGraceSec =
+    snap?.opponentDisconnectGraceEnd && !Number.isNaN(parseMs(snap.opponentDisconnectGraceEnd))
+      ? Math.min(15, Math.max(0, Math.ceil((parseMs(snap.opponentDisconnectGraceEnd) - effectiveNow) / 1000)))
+      : null;
+
+  const phaseSec =
+    snap?.phaseEndsAt && !Number.isNaN(parseMs(snap.phaseEndsAt))
+      ? Math.max(0, Math.ceil((parseMs(snap.phaseEndsAt) - effectiveNow) / 1000))
+      : 0;
+
+  const isFullBleed =
+    Boolean(snap) &&
+    status !== 'replaced' &&
+    (snap!.state === 'waiting' ||
+      snap!.state === 'countdown' ||
+      snap!.state === 'interval' ||
+      snap!.state === 'climax_intro');
+
+  const overlays = (
+    <>
+      {status === 'reconnecting' && (
+        <div role="status" className="bg-mustard text-on-mustard border-b-2 border-ink-brown px-gutter-md py-gutter-xs text-center font-label text-label-sm uppercase">
+          {liveD.getText('rankingsOffline', DIALOGUES.rankingsOffline)} • RECONNECTING...
+        </div>
+      )}
+      {actionError && (
+        <p role="alert" className="mx-gutter-md mt-gutter-xs bg-poster-red text-on-poster-red border-2 border-ink-brown p-gutter-xs font-label text-[11px] font-bold uppercase text-center">
+          {actionError}
+        </p>
+      )}
+    </>
+  );
+
+  if (isFullBleed && snap) {
+    if (snap.state === 'waiting' || snap.state === 'countdown') {
+      return (
+        <>
+          {overlays}
+          <FaceOffView
+            me={snap.me}
+            opponent={snap.opponent}
+            isBot={snap.isBot}
+            isRanked={snap.isRanked}
+            state={snap.state}
+            countdownSec={countdownSec}
+          />
+        </>
+      );
+    }
+    if (snap.state === 'interval') {
+      return (
+        <>
+          {overlays}
+          <IntervalView
+            meHandle={snap.me.handle}
+            meHeroName={snap.me.heroName}
+            rivalHandle={snap.opponent.isBot ? 'BOT' : snap.opponent.handle}
+            rivalHeroName={snap.opponent.isBot ? 'BOT' : snap.opponent.heroName}
+            scores={snap.scores}
+            roundStrip={snap.roundStrip}
+            remainingSec={phaseSec}
+            incomingSticker={incomingSticker}
+            onSendSticker={handleSendSticker}
+            stickerNotice={stickerNotice}
+          />
+        </>
+      );
+    }
+    return (
+      <>
+        {overlays}
+        <ClimaxView
+          meHandle={snap.me.handle}
+          meHeroName={snap.me.heroName}
+          rivalHandle={snap.opponent.isBot ? 'BOT' : snap.opponent.handle}
+          rivalHeroName={snap.opponent.isBot ? 'BOT' : snap.opponent.heroName}
+          scores={snap.scores}
+          remainingSec={phaseSec}
+        />
+      </>
+    );
+  }
+
+  return (
+    <MobileShell showNav={false}>
+      <header className="bg-ink-brown text-light-card border-b-2 border-ink-brown px-gutter-md py-1.5 flex items-center justify-between gap-gutter-sm">
+        <span className="font-headline text-[19px] uppercase tracking-wide text-mustard leading-none">
+          TFI YUVATHA
+        </span>
+        <span
+          className={`font-label text-[10px] font-bold uppercase px-1.5 py-[2px] border border-light-card ${
+            status === 'open' ? 'bg-deep-teal' : 'bg-poster-red'
+          }`}
+        >
+          {status === 'open' ? 'LIVE' : status === 'replaced' ? 'REPLACED' : 'SYNCING'}
+        </span>
+      </header>
+
+      {overlays}
+
+      {status === 'replaced' && (
+        <div role="alert" className="m-gutter-md bg-poster-red text-on-poster-red border-2 border-ink-brown ink-shadow p-gutter-md text-center flex flex-col gap-gutter-sm">
+          <p className="font-headline text-headline-sm uppercase">OPENED IN ANOTHER TAB</p>
+          <p className="font-body text-body-md">Only one active tab plays at a time.</p>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="min-h-[48px] bg-mustard text-on-mustard border-2 border-ink-brown font-label text-label-sm uppercase"
+          >
+            RECLAIM TAB
+          </button>
+        </div>
+      )}
+
+      {loadError && !snap && (
+        <main className="flex-1 px-gutter-md py-gutter-xl flex flex-col items-center justify-center gap-gutter-md text-center">
+          <p className="font-headline text-headline-md uppercase text-poster-red">CANNOT OPEN MATCH</p>
+          <p className="font-body text-body-md text-muted-ink">{loadError}</p>
+          <Link
+            to="/heroes"
+            className="min-h-[48px] px-gutter-lg bg-mustard text-on-mustard border-2 border-ink-brown ink-shadow-sm font-label text-label-sm uppercase inline-flex items-center justify-center"
+          >
+            BACK TO ARENA
+          </Link>
+        </main>
+      )}
+
+      {!loadError && !snap && status !== 'replaced' && (
+        <main className="flex-1 flex items-center justify-center px-gutter-md">
+          <p className="font-headline text-headline-sm uppercase animate-pulse">LOADING ARENA...</p>
+        </main>
+      )}
+
+      {snap && status !== 'replaced' && (
+        <main className="flex-1 flex flex-col">
+          {(snap.state === 'round_active' || snap.state === 'round_reveal') && (
+            <QuizView
+              me={snap.me}
+              opponent={snap.opponent}
+              round={snap.round}
+              totalRounds={snap.totalRounds}
+              multiplier={snap.multiplier}
+              scores={snap.scores}
+              question={snap.question ?? null}
+              myChoice={snap.myChoice ?? ''}
+              myChoiceSubmitted={snap.myChoiceSubmitted}
+              rivalAnswered={snap.rivalAnswered}
+              reveal={snap.lastReveal ?? null}
+              timeLeftMs={timeLeftMs}
+              roundDurationMs={roundDurationMs}
+              opponentGraceSec={oppGraceSec}
+              claimBusy={claimBusy}
+              onAnswer={handleAnswer}
+              onClaimWin={handleClaimWin}
+            />
+          )}
+
+          {(snap.state === 'completed' || snap.state === 'finished' || snap.state === 'forfeited') && snap.result && (
+            <BattleSummaryView
+              battleId={battleId}
+              me={snap.me}
+              opponent={snap.opponent}
+              result={snap.result}
+              rematch={snap.rematch ?? null}
+              rematchBusy={rematchBusy}
+              onRematch={handleRematch}
+            />
+          )}
+        </main>
+      )}
+    </MobileShell>
+  );
+}

@@ -1,0 +1,2 @@
+# Run daily at 03:30 IST (22:00 UTC previous day). Install with: crontab -e
+0 22 * * * BACKUP_DIR=/opt/tfi-yuvatha/backups PG_CONTAINER=tfi-yuvatha-postgres-1 /opt/tfi-yuvatha/scripts/backup_db.sh >> /var/log/tfi-backup.log 2>&1

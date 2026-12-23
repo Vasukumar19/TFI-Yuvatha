@@ -1,0 +1,42 @@
+# Secrets & local env
+.env
+.env.local
+.env.prod
+.env.*.local
+*.env
+!.env.example
+!deploy/.env.prod.example
+
+# Google OAuth downloaded JSON & keys/certs
+client_secret_*.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Backups, DB dumps & temp scratch artifacts
+backups/
+*.dump
+*.sql.gz
+*.bak
+*.log
+*.exe
+scratch/
+
+# Backend
+backend/bin/
+backend/server
+backend/server.exe
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc

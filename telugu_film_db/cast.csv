@@ -1,0 +1,1170 @@
+film_id,film_qid,film_title,year,actor_qid,actor_name,default_role,credit_type,character,role_notes,source_url,checked_date
+gangotri_2003,Q5521175,Gangotri,2003,Q642827,Allu Arjun,hero,cast,,,https://en.wikipedia.org/wiki/Gangotri_(2003_film),2026-12-23
+arya_2004,Q4802580,Arya,2004,Q642827,Allu Arjun,hero,cast,,,https://en.wikipedia.org/wiki/Arya_(2004_film),2026-12-23
+bunny_2005,Q4997836,Bunny,2005,Q642827,Allu Arjun,hero,cast,,,https://en.wikipedia.org/wiki/Bunny_(2005_film),2026-12-23
+happy_2006,Q13522749,Happy,2006,Q642827,Allu Arjun,hero,cast,,,https://en.wikipedia.org/wiki/Happy_(2006_film),2026-12-23
+desamuduru_2007,Q3764544,Desamuduru,2007,Q642827,Allu Arjun,hero,cast,,,https://en.wikipedia.org/wiki/Desamuduru,2026-12-23
+parugu_2008,Q3765021,Parugu,2008,Q642827,Allu Arjun,hero,cast,,,https://en.wikipedia.org/wiki/Parugu,2026-12-23
+arya_2_2009,Q4802586,Arya 2,2009,Q642827,Allu Arjun,hero,cast,,,https://en.wikipedia.org/wiki/Arya_2,2026-12-23
+varudu_2010,Q59495,Varudu,2010,Q642827,Allu Arjun,hero,cast,,,https://en.wikipedia.org/wiki/Varudu,2026-12-23
+vedam_2010,Q5489917,Vedam,2010,Q642827,Allu Arjun,hero,cast,,,https://en.wikipedia.org/wiki/Vedam_(film),2026-12-23
+badrinadh_2011,Q4841135,Badrinadh,2011,Q642827,Allu Arjun,hero,cast,,,https://en.wikipedia.org/wiki/Badrinath_(film),2026-12-23
+julai_2012,Q6305601,Julai,2012,Q642827,Allu Arjun,hero,cast,,,https://en.wikipedia.org/wiki/Julayi,2026-12-23
+iddarammayilatho_2013,Q4242495,Iddarammayilatho,2013,Q642827,Allu Arjun,hero,cast,,,https://en.wikipedia.org/wiki/Iddarammayilatho,2026-12-23
+i_am_that_change_2014,Q18125831,I Am That Change,2014,Q642827,Allu Arjun,hero,cast,,,https://en.wikipedia.org/wiki/I_Am_That_Change,2026-12-23
+race_gurram_2014,Q7278904,Race Gurram,2014,Q642827,Allu Arjun,hero,cast,,,https://en.wikipedia.org/wiki/Race_Gurram,2026-12-23
+yevadu_2014,Q8053079,Yevadu,2014,Q642827,Allu Arjun,hero,cast,,,https://en.wikipedia.org/wiki/Yevadu,2026-12-23
+s_o_satyamurthy_2015,Q16254994,S/O Satyamurthy,2015,Q642827,Allu Arjun,hero,cast,,,https://en.wikipedia.org/wiki/S/O_Satyamurthy,2026-12-23
+sarainodu_2016,Q21095448,Sarainodu,2016,Q642827,Allu Arjun,hero,cast,,,https://en.wikipedia.org/wiki/Sarrainodu,2026-12-23
+duvvada_jagannadham_2017,Q27356397,Duvvada Jagannadham,2017,Q642827,Allu Arjun,hero,cast,,,https://en.wikipedia.org/wiki/DJ:_Duvvada_Jagannadham,2026-12-23
+naa_peru_surya_2018,Q30645209,Naa Peru Surya,2018,Q642827,Allu Arjun,hero,cast,,,https://en.wikipedia.org/wiki/Naa_Peru_Surya,2026-12-23
+ala_vaikunthapurramloo_2020,Q65057760,Ala Vaikunthapurramloo,2020,Q642827,Allu Arjun,hero,cast,,,https://en.wikipedia.org/wiki/Ala_Vaikunthapurramuloo,2026-12-23
+pushpa_the_rise_2021,Q86751411,Pushpa: The Rise,2021,Q642827,Allu Arjun,hero,cast,,,https://en.wikipedia.org/wiki/Pushpa:_The_Rise,2026-12-23
+pushpa_2_the_rule_2024,Q112083510,Pushpa 2: The Rule,2024,Q642827,Allu Arjun,hero,cast,,,https://en.wikipedia.org/wiki/Pushpa_2:_The_Rule,2026-12-23
+aa22_tba,Q124884276,AA22,,Q642827,Allu Arjun,hero,cast,,,https://www.wikidata.org/wiki/Q124884276,2026-12-23
+the_immortal_ashwatthama_tba,Q124669109,The Immortal Ashwatthama,,Q642827,Allu Arjun,hero,cast,,,https://www.wikidata.org/wiki/Q124669109,2026-12-23
+lakshyam_1993,Q13008704,Lakshyam,1993,Q330970,Anushka Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Lakshyam_(2007_film),2026-12-23
+super_2005,Q13011721,Super,2005,Q330970,Anushka Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Super_(2005_film),2026-12-23
+vikramarkudu_2006,Q7929598,Vikramarkudu,2006,Q330970,Anushka Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Vikramarkudu,2026-12-23
+don_2007,Q5292128,Don,2007,Q330970,Anushka Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Don_(2007_film),2026-12-23
+baladur_2008,Q4849786,Baladur,2008,Q330970,Anushka Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Baladoor,2026-12-23
+chintakayala_ravi_2008,Q12996703,Chintakayala Ravi,2008,Q330970,Anushka Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Chintakayala_Ravi,2026-12-23
+souryam_2008,Q7565222,Souryam,2008,Q330970,Anushka Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Souryam,2026-12-23
+swagatam_2008,Q7652939,Swagatam,2008,Q330970,Anushka Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Swagatam,2026-12-23
+arundhati_2009,Q3595528,Arundhati,2009,Q330970,Anushka Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Arundhati_(2009_film),2026-12-23
+billa_2009,Q3764992,Billa,2009,Q330970,Anushka Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Billa_(2009_film),2026-12-23
+vettaikaaran_2009,Q3531049,Vettaikaaran,2009,Q330970,Anushka Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Vettaikaaran_(2009_film),2026-12-23
+khaleja_2010,Q1010104,Khaleja,2010,Q330970,Anushka Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Khaleja,2026-12-23
+panchakshari_2010,Q7130253,Panchakshari,2010,Q330970,Anushka Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Panchakshari,2026-12-23
+ragada_2010,Q7282796,Ragada,2010,Q330970,Anushka Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Ragada,2026-12-23
+singam_2010,Q3072954,Singam,2010,Q330970,Anushka Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Singam,2026-12-23
+vedam_2010,Q5489917,Vedam,2010,Q330970,Anushka Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Vedam_(film),2026-12-23
+deiva_thirumagal_2011,Q3530136,Deiva Thirumagal,2011,Q330970,Anushka Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Deiva_Thirumagal,2026-12-23
+vaanam_2011,Q387092,Vaanam,2011,Q330970,Anushka Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Vaanam,2026-12-23
+dhamarukam_2012,Q5268822,Dhamarukam,2012,Q330970,Anushka Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Damarukam,2026-12-23
+alex_pandian_2013,Q4717598,Alex Pandian,2013,Q330970,Anushka Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Alex_Pandian,2026-12-23
+irandam_ulagam_2013,Q6067148,Irandam Ulagam,2013,Q330970,Anushka Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Irandam_Ulagam,2026-12-23
+mirchi_2013,Q3986296,Mirchi,2013,Q330970,Anushka Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Mirchi_(film),2026-12-23
+lingaa_2014,Q17068890,Lingaa,2014,Q330970,Anushka Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Lingaa,2026-12-23
+baahubali_the_beginning_2015,Q13897247,Baahubali: The Beginning,2015,Q330970,Anushka Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Baahubali:_The_Beginning,2026-12-23
+rudhramadevi_2015,Q7376917,Rudhramadevi,2015,Q330970,Anushka Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Rudhramadevi_(film),2026-12-23
+well_if_you_know_me_2015,Q17075564,"Well, If You Know Me",2015,Q330970,Anushka Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Yennai_Arindhaal,2026-12-23
+baahubali_2_the_conclusion_2017,Q21001674,Baahubali 2: The Conclusion,2017,Q330970,Anushka Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Baahubali_2:_The_Conclusion,2026-12-23
+om_namo_venkatesaya_2017,Q26158119,Om Namo Venkatesaya,2017,Q330970,Anushka Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Om_Namo_Venkatesaya,2026-12-23
+bhagmati_2018,Q25302841,Bhagmati,2018,Q330970,Anushka Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Bhaagamathie,2026-12-23
+sye_raa_narasimha_reddy_2019,Q36801710,Sye Raa Narasimha Reddy,2019,Q330970,Anushka Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Sye_Raa_Narasimha_Reddy,2026-12-23
+miss_shetty_mr_polishetty_2023,Q122038718,Miss. Shetty Mr. Polishetty,2023,Q330970,Anushka Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Miss_Shetty_Mr_Polishetty,2026-12-23
+ram_raheem_1974,Q19581292,Ram Raheem,1974,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Ram_Raheem,2026-12-23
+tatamma_kala_1974,Q19599838,Tatamma Kala,1974,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Tatamma_Kala,2026-12-23
+annadammula_anubandham_1975,Q4767763,Annadammula Anubandham,1975,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Annadammula_Anubandham,2026-12-23
+daana_veera_soora_karna_1977,Q5207375,Daana Veera Soora Karna,1977,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Daana_Veera_Soora_Karna,2026-12-23
+disco_king_1984,Q19571459,Disco King,1984,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Disco_King_(film),2026-12-23
+janani_janmabhoomi_1984,Q15701617,Janani Janmabhoomi,1984,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Janani_Janmabhoomi,2026-12-23
+kathanayakudu_1984,Q19572410,Kathanayakudu,1984,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Kathanayakudu_(1984_film),2026-12-23
+mangammagari_manavadu_1984,Q6748753,Mangammagari Manavadu,1984,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Mangammagari_Manavadu,2026-12-23
+palnati_puli_1984,Q19573563,Palnati Puli,1984,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Palnati_Puli,2026-12-23
+sahasame_jeevitham_1984,Q19581754,Sahasame Jeevitham,1984,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Sahasame_Jeevitham,2026-12-23
+aatmabalam_1985,Q19570724,Aatmabalam,1985,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Aatmabalam,2026-12-23
+babayi_abbayi_1985,Q16341855,Babayi-Abbayi,1985,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Babai_Abbai,2026-12-23
+bhale_thammudu_1985,Q19571046,Bhale Thammudu,1985,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Bhale_Thammudu_(1985_film),2026-12-23
+kattula_kondaiah_1985,Q19572415,Kattula Kondaiah,1985,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Kattula_Kondayya,2026-12-23
+pattabhishekam_1985,Q13001552,Pattabhishekam,1985,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Pattabhishekam_(1985_film),2026-12-23
+anasuyamma_gari_alludu_1986,Q19570815,Anasuyamma Gari Alludu,1986,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Anasuyamma_Gari_Alludu,2026-12-23
+apoorva_sahodarulu_1986,Q19570862,Apoorva Sahodarulu,1986,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Apoorva_Sahodarulu,2026-12-23
+deshoddharakudu_1986,Q19571416,Deshoddharakudu,1986,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Desoddharakudu,2026-12-23
+kaliyuga_krishnudu_1986,Q19572366,Kaliyuga Krishnudu,1986,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Kaliyuga_Krishnudu,2026-12-23
+muddula_krishnaiah_1986,Q19573102,Muddula Krishnaiah,1986,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Muddula_Krishnayya,2026-12-23
+nippulanti_manishi_1986,Q21869677,Nippulanti Manishi,1986,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Nippulanti_Manishi_(1986_film),2026-12-23
+sita_rama_kalyanam_1986,Q19599620,Sita Rama Kalyanam,1986,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Seetharama_Kalyanam_(1986_film),2026-12-23
+allari_krishnaiah_1987,Q19570787,Allari Krishnaiah,1987,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Allari_Krishnayya,2026-12-23
+bhanumati_gari_mogudu_1987,Q13004827,Bhanumati Gari Mogudu,1987,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Bhanumati_Gari_Mogudu,2026-12-23
+bhargava_ramudu_1987,Q19571050,Bhargava Ramudu,1987,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Bhargava_Ramudu,2026-12-23
+muvva_gopaludu_1987,Q19573146,Muvva Gopaludu,1987,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Muvva_Gopaludu,2026-12-23
+president_gari_abbai_1987,Q19580996,President Gari Abbai,1987,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/President_Gari_Abbai,2026-12-23
+ramu_1987,Q16344614,Ramu,1987,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Ramu_(1987_film),2026-12-23
+sahasa_samrat_1987,Q19581744,Sahasa Samrat,1987,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Sahasa_Samrat,2026-12-23
+bharatamlo_bala_chandrudu_1988,Q19571049,Bharatamlo Bala Chandrudu,1988,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Bharatamlo_Bala_Chandrudu,2026-12-23
+donga_ramudu_1988,Q13000113,Donga Ramudu,1988,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Donga_Ramudu_(1988_film),2026-12-23
+inspector_pratap_1988,Q19572219,Inspector Pratap,1988,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Inspector_Pratap,2026-12-23
+raktabhishekam_1988,Q19581281,Raktabhishekam,1988,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Raktabhishekam,2026-12-23
+ramudu_bheemudu_1988,Q13008098,Ramudu Bheemudu,1988,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Ramudu_Bheemudu_(1988_film),2026-12-23
+tiragabadda_telugubidda_1988,Q19600072,Tiragabadda Telugubidda,1988,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Tiragabadda_Telugubidda,2026-12-23
+ashoka_chakravarthy_1989,Q19570903,Ashoka Chakravarthy,1989,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Ashoka_Chakravarthy,2026-12-23
+bala_gopaludu_1989,Q19570960,Bala Gopaludu,1989,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Bala_Gopaludu,2026-12-23
+bhale_donga_1989,Q19571043,Bhale Donga,1989,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Bhale_Donga,2026-12-23
+muddula_mavayya_1989,Q19573104,Muddula Mavayya,1989,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Muddula_Mavayya,2026-12-23
+lorry_driver_1990,Q6681742,Lorry Driver,1990,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Lorry_Driver_(film),2026-12-23
+muddula_menalludu_1990,Q19573105,Muddula Menalludu,1990,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Muddula_Menalludu,2026-12-23
+nari_nari_naduma_murari_1990,Q6965919,Nari Nari Naduma Murari,1990,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Nari_Nari_Naduma_Murari,2026-12-23
+prananiki_pranam_1990,Q19580843,Prananiki Pranam,1990,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Prananiki_Pranam,2026-12-23
+aditya_369_1991,Q4683055,Aditya 369,1991,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Aditya_369,2026-12-23
+talli_tandrulu_1991,Q19599819,Talli Tandrulu,1991,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Talli_Tandrulu,2026-12-23
+aswamedham_1992,Q15689310,Aswamedham,1992,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Aswamedham_(film),2026-12-23
+dharma_kshetram_1992,Q19571442,Dharma Kshetram,1992,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Dharma_Kshetram,2026-12-23
+rowdy_inspector_1992,Q19581642,Rowdy Inspector,1992,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Rowdy_Inspector,2026-12-23
+nippu_ravva_1993,Q13001146,Nippu Ravva,1993,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Nippu_Ravva,2026-12-23
+bhairava_dweepam_1994,Q4900802,Bhairava Dweepam,1994,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Bhairava_Dweepam,2026-12-23
+bobbili_simham_1994,Q4934672,Bobbili Simham,1994,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Bobbili_Simham,2026-12-23
+top_hero_1994,Q28164187,Top Hero,1994,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Top_Hero,2026-12-23
+maato_pettukoku_1995,Q19572756,Maato Pettukoku,1995,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Maatho_Pettukoku,2026-12-23
+shri_krishnarjuna_vijayam_1996,Q18358257,Shri Krishnarjuna Vijayam,1996,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Sri_Krishnarjuna_Vijayam,2026-12-23
+vamsanikokkadu_1996,Q19600208,Vamsanikokkadu,1996,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Vamsanikokkadu,2026-12-23
+devudu_1997,Q18922817,Devudu,1997,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Devudu,2026-12-23
+muddula_mogudu_1997,Q18922844,Muddula Mogudu,1997,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Muddula_Mogudu_(1997_film),2026-12-23
+peddannayya_1997,Q13002759,Peddannayya,1997,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Peddannayya,2026-12-23
+pavitra_prema_1998,Q7155903,Pavitra Prema,1998,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Pavitra_Prema,2026-12-23
+rana_1998,Q19581371,Rana,1998,Q6963169,Balakrishna,hero,cast,,,https://www.wikidata.org/wiki/Q19581371,2026-12-23
+krishna_babu_1999,Q6437379,Krishna Babu,1999,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Krishna_Babu,2026-12-23
+samarasimha_reddy_1999,Q16253846,Samarasimha Reddy,1999,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Samarasimha_Reddy,2026-12-23
+sultan_1999,Q7636583,Sultan,1999,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Sultan_(1999_film),2026-12-23
+goppinti_alludu_2000,Q5584325,Goppinti Alludu,2000,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Goppinti_Alludu,2026-12-23
+vamsoddarakudu_2000,Q7913062,Vamsoddarakudu,2000,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Vamsoddharakudu,2026-12-23
+bhalevadivi_basu_2001,Q4900912,Bhalevadivi Basu,2001,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Bhalevadivi_Basu,2026-12-23
+narasimha_naidu_2001,Q6965414,Narasimha Naidu,2001,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Narasimha_Naidu,2026-12-23
+chennakeshava_reddy_2002,Q5091483,Chennakeshava Reddy,2002,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Chennakesava_Reddy,2026-12-23
+seema_simham_2002,Q7445876,Seema Simham,2002,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Seema_Simham,2026-12-23
+palnati_brahmanayudu_2003,Q7128481,Palnati Brahmanayudu,2003,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Palanati_Brahmanaidu_(film),2026-12-23
+lakshmi_narasimha_2004,Q6479888,Lakshmi Narasimha,2004,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Lakshmi_Narasimha_(film),2026-12-23
+vijayendra_varma_2004,Q7929321,Vijayendra Varma,2004,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Vijayendra_Varma,2026-12-23
+allari_pidugu_2005,Q4731161,Allari Pidugu,2005,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Allari_Pidugu,2026-12-23
+veerabhadra_2006,Q7918140,Veerabhadra,2006,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Veerabhadra_(film),2026-12-23
+maharadhi_2007,Q6733189,Maharadhi,2007,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Maharathi_(2007_film),2026-12-23
+okka_magaadu_2008,Q7082063,Okka Magaadu,2008,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Okka_Magaadu,2026-12-23
+panduranga_2008,Q7130776,Panduranga,2008,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Pandurangadu,2026-12-23
+mitrudu_2009,Q6882946,Mitrudu,2009,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Mitrudu,2026-12-23
+simha_2010,Q1010058,Simha,2010,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Simha_(film),2026-12-23
+parama_veera_chakra_2011,Q7135105,Parama Veera Chakra,2011,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Parama_Veera_Chakra,2026-12-23
+sri_rama_rajyam_2011,Q1133230,Sri Rama Rajyam,2011,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Sri_Rama_Rajyam,2026-12-23
+adhinayakudu_2012,Q4682538,Adhinayakudu,2012,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Adhinayakudu,2026-12-23
+srimannarayana_2012,Q7586411,Srimannarayana,2012,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Srimannarayana,2026-12-23
+uu_kodathara_ulikki_padathara_2012,Q7903521,Uu Kodathara? Ulikki Padathara?,2012,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Uu_Kodathara%3F_Ulikki_Padathara%3F,2026-12-23
+legend_2014,Q15987830,Legend,2014,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Legend_(2014_film),2026-12-23
+lion_2015,Q18702328,Lion,2015,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Lion_(2015_film),2026-12-23
+dictator_2016,Q20538696,Dictator,2016,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Dictator_(2016_film),2026-12-23
+gautamiputra_satakarni_2017,Q25210973,Gautamiputra Satakarni,2017,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Gautamiputra_Satakarni_(film),2026-12-23
+paisa_vasool_2017,Q30611853,Paisa Vasool,2017,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Paisa_Vasool_(2017_film),2026-12-23
+jai_simha_2018,Q43302524,Jai Simha,2018,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Jai_Simha,2026-12-23
+n_t_r_kathanayukudu_2019,Q55641180,N.T.R: Kathanayukudu,2019,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/NTR:_Kathanayakudu,2026-12-23
+bhagavanth_kesari_2023,Q119625131,Bhagavanth Kesari,2023,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Bhagavanth_Kesari,2026-12-23
+veera_simha_reddy_2023,Q111169473,Veera Simha Reddy,2023,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Veera_Simha_Reddy,2026-12-23
+akhanda_2_2025,Q136514093,Akhanda 2,2025,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Akhanda_2:_Thaandavam,2026-12-23
+daaku_maharaaj_2025,Q131278912,Daaku Maharaaj,2025,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Daaku_Maharaaj,2026-12-23
+aditya_999_tba,Q16058109,Aditya 999,,Q6963169,Balakrishna,hero,cast,,,https://en.wikipedia.org/wiki/Aditya_999,2026-12-23
+mana_voori_pandavulu_1978,Q13646287,Mana Voori Pandavulu,1978,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Mana_Voori_Pandavulu,2026-12-23
+pranam_khareedu_1978,Q13003403,Pranam Khareedu,1978,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Pranam_Khareedu,2026-12-23
+kothala_raayudu_1979,Q6433984,Kothala Raayudu,1979,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Kothala_Raayudu,2026-12-23
+kukka_katuku_cheppu_debba_1979,Q6442495,Kukka Katuku Cheppu Debba,1979,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Kukka_Katuku_Cheppu_Debba,2026-12-23
+punadhirallu_1979,Q7259879,Punadhirallu,1979,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Punadhirallu,2026-12-23
+sri_rambantu_1979,Q7586218,Sri Rambantu,1979,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Sri_Rama_Bantu,2026-12-23
+aarani_mantalu_1980,Q4661672,Aarani Mantalu,1980,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Aarani_Mantalu,2026-12-23
+agni_sanskaram_1980,Q4693206,Agni Sanskaram,1980,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Agni_Samskaram,2026-12-23
+chandipriya_1980,Q5071094,Chandipriya,1980,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Chandipriya,2026-12-23
+jathara_1980,Q6164548,Jathara,1980,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Jathara,2026-12-23
+kottapeta_rowdy_1980,Q6434292,Kottapeta Rowdy,1980,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Kottapeta_Rowdy,2026-12-23
+love_in_singapore_1980,Q12941636,Love In Singapore,1980,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Love_in_Singapore_(1980_Telugu_film),2026-12-23
+mogudu_kaavali_1980,Q6890740,Mogudu Kaavali,1980,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Mogudu_Kaavali,2026-12-23
+mosagadu_1980,Q6915292,Mosagadu,1980,Q313243,Chiranjeevi,hero,cast,,,https://www.wikidata.org/wiki/Q6915292,2026-12-23
+nakili_manishi_1980,Q15704966,Nakili Manishi,1980,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Nakili_Manishi,2026-12-23
+prema_tarangalu_1980,Q7240201,Prema Tarangalu,1980,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Prema_Tarangalu,2026-12-23
+punnami_naagu_1980,Q7260457,Punnami Naagu,1980,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Punnami_Naagu_(1980_film),2026-12-23
+rakta_sambandham_1980,Q7286793,Rakta Sambandham,1980,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Rakta_Bandham,2026-12-23
+thathayya_premaleelalu_1980,Q7711380,Thathayya Premaleelalu,1980,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Thathayya_Premaleelalu,2026-12-23
+47_rojulu_1981,Q4638512,47 Rojulu,1981,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/47_Natkal,2026-12-23
+chattaniki_kallu_levu_1981,Q5087860,Chattaniki Kallu Levu,1981,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Chattaniki_Kallu_Levu,2026-12-23
+kirayi_rowdylu_1981,Q6414872,Kirayi Rowdylu,1981,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Kirayi_Rowdylu,2026-12-23
+nyayam_kavali_1981,Q7070961,Nyayam Kavali,1981,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Nyayam_Kavali,2026-12-23
+ooriki_ichina_maata_1981,Q7095407,Ooriki Ichina Maata,1981,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Oorukichina_Maata,2026-12-23
+paravathi_parameshwarulu_1981,Q7136254,Paravathi Parameshwarulu,1981,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Parvathi_Parameswarulu,2026-12-23
+rani_kasula_rangamma_1981,Q7292976,Rani Kasula Rangamma,1981,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Rani_Kasula_Rangamma,2026-12-23
+srirasthu_subhamasthu_1981,Q7586519,Srirasthu Subhamasthu,1981,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Srirasthu_Subhamasthu,2026-12-23
+thodu_dongalu_1981,Q7786633,Thodu Dongalu,1981,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Thodu_Dongalu_(1981_film),2026-12-23
+tirugu_leni_manishi_1981,Q7809322,Tirugu Leni Manishi,1981,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Tiruguleni_Manishi,2026-12-23
+bandhalu_anubandhalu_1982,Q4854547,Bandhalu Anubandhalu,1982,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Bandhalu_Anubandhalu,2026-12-23
+idi_pellantara_1982,Q5988616,Idi Pellantara,1982,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Idi_Pellantara,2026-12-23
+intlo_ramayya_veedilo_krishnayya_1982,Q6057747,Intlo Ramayya Veedilo Krishnayya,1982,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Intlo_Ramayya_Veedhilo_Krishnayya,2026-12-23
+manchu_pallaki_1982,Q6747619,Manchu Pallaki,1982,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Manchu_Pallaki,2026-12-23
+mondi_ghatam_1982,Q6898706,Mondi Ghatam,1982,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Mondi_Ghatam,2026-12-23
+patnam_vachina_pativrathalu_1982,Q7145126,Patnam Vachina Pativrathalu,1982,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Patnam_Vachina_Pativrathalu,2026-12-23
+radha_my_darling_1982,Q7280189,Radha My Darling,1982,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Radha_My_Darling,2026-12-23
+sitadevi_1982,Q7531594,Sitadevi,1982,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Sitadevi,2026-12-23
+subhalekha_1982,Q16338615,Subhalekha,1982,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Subhalekha,2026-12-23
+tingu_rangadu_1982,Q7808187,Tingu Rangadu,1982,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Tingu_Rangadu,2026-12-23
+yamakinkarudu_1982,Q8047835,Yamakinkarudu,1982,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Yamakinkarudu,2026-12-23
+aalaya_sikharam_1983,Q13625938,Aalaya Sikharam,1983,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Aalaya_Sikharam,2026-12-23
+abhilasha_1983,Q4667407,Abhilasha,1983,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Abhilasha_(1983_film),2026-12-23
+gudachari_no_1_1983,Q16248718,Gudachari No.1,1983,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Gudachari_No.1,2026-12-23
+khaidi_1983,Q6398998,Khaidi,1983,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Khaidi_(1983_film),2026-12-23
+maga_maharaju_1983,Q6729571,Maga Maharaju,1983,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Maga_Maharaju,2026-12-23
+mantri_gari_viyyankudu_1983,Q6752218,Mantri Gari Viyyankudu,1983,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Mantri_Gari_Viyyankudu,2026-12-23
+palletoori_monagadu_1983,Q7127839,Palletoori Monagadu,1983,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Palletoori_Monagadu,2026-12-23
+prema_pichollu_1983,Q7240197,Prema Pichollu,1983,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Prema_Pichollu,2026-12-23
+roshagadu_1983,Q7368803,Roshagadu,1983,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Roshagadu,2026-12-23
+sangharshana_1983,Q7417984,Sangharshana,1983,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Sangharshana,2026-12-23
+shivudu_shivudu_shivudu_1983,Q13010497,Shivudu Shivudu Shivudu,1983,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Sivudu_Sivudu_Sivudu,2026-12-23
+simhapuri_simham_1983,Q16339627,Simhapuri Simham,1983,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Simhapuri_Simham,2026-12-23
+agni_gundam_1984,Q4693192,Agni Gundam,1984,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Agni_Gundam,2026-12-23
+allulu_vasthunnaru_1984,Q4733336,Allulu Vasthunnaru,1984,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Allullostunnaru,2026-12-23
+challenge_1984,Q5068881,Challenge,1984,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Challenge_(1984_film),2026-12-23
+devanthakudu_1984,Q5266504,Devanthakudu,1984,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Devanthakudu_(1984_film),2026-12-23
+goonda_1984,Q14948516,Goonda,1984,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Goonda_(film),2026-12-23
+hero_1984,Q5742559,Hero,1984,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Hero_(1984_film),2026-12-23
+intiguttu_1984,Q6057558,Intiguttu,1984,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Intiguttu_(1984_film),2026-12-23
+mahanagaramlo_mayagadu_1984,Q6733103,Mahanagaramlo Mayagadu,1984,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Mahanagaramlo_Mayagadu,2026-12-23
+naagu_1984,Q6956517,Naagu,1984,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Naagu,2026-12-23
+rustum_1984,Q7382553,Rustum,1984,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Rustum_(1984_film),2026-12-23
+adavi_donga_1985,Q4680902,Adavi Donga,1985,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Adavi_Donga,2026-12-23
+chattamtho_poratam_1985,Q5087856,Chattamtho Poratam,1985,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Chattamtho_Poratam,2026-12-23
+donga_1985,Q5295798,Donga,1985,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Donga_(film),2026-12-23
+puli_1985,Q27957960,Puli,1985,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Puli_(1985_film),2026-12-23
+raktha_sindhuram_1985,Q7286801,Raktha Sindhuram,1985,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Rakta_Sindhuram,2026-12-23
+vijetha_1985,Q7929336,Vijetha,1985,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Vijetha_(1985_film),2026-12-23
+chantabbai_1986,Q5072600,Chantabbai,1986,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Chantabbai,2026-12-23
+dhairyavanthudu_1986,Q5268702,Dhairyavanthudu,1986,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Dhairyavanthudu,2026-12-23
+kirathakudu_1986,Q15692512,Kirathakudu,1986,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Kirathakudu,2026-12-23
+kodama_simham_1986,Q6425186,Kodama Simham,1986,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Kodama_Simham,2026-12-23
+kondaveeti_raja_1986,Q6428974,Kondaveeti Raja,1986,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Kondaveeti_Raja,2026-12-23
+magadheerudu_1986,Q6729586,Magadheerudu,1986,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Magadheerudu,2026-12-23
+rakshasudu_1986,Q13007653,Rakshasudu,1986,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Rakshasudu_(1986_film),2026-12-23
+veta_1986,Q7923544,Veta,1986,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Veta_(1986_film),2026-12-23
+aradhana_1987,Q4783631,Aradhana,1987,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Aradhana_(1987_film),2026-12-23
+chakravarthy_1987,Q12922869,Chakravarthy,1987,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Chakravarthy_(1987_film),2026-12-23
+donga_mogudu_1987,Q5295802,Donga Mogudu,1987,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Donga_Mogudu,2026-12-23
+jebu_donga_1987,Q6172555,Jebu Donga,1987,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Jebu_Donga_(1987_film),2026-12-23
+pasivadi_pranam_1987,Q14472234,Pasivadi Pranam,1987,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Pasivadi_Pranam,2026-12-23
+swayam_krushi_1987,Q7654078,Swayam Krushi,1987,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Swayamkrushi,2026-12-23
+khaidi_no_786_1988,Q6399003,Khaidi No.786,1988,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Khaidi_No._786,2026-12-23
+manchi_donga_1988,Q6747598,Manchi Donga,1988,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Manchi_Donga,2026-12-23
+marana_mrudangam_1988,Q6754763,Marana Mrudangam,1988,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Marana_Mrudangam,2026-12-23
+rudraveena_1988,Q13008263,Rudraveena,1988,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Rudraveena_(film),2026-12-23
+trinetrudu_1988,Q7842349,Trinetrudu,1988,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Trinetrudu,2026-12-23
+yamudiki_mogudu_1988,Q8048112,Yamudiki Mogudu,1988,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Yamudiki_Mogudu_(1988_film),2026-12-23
+yudda_bhoomi_1988,Q8060211,Yudda Bhoomi,1988,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Yuddha_Bhoomi,2026-12-23
+athaku_yamudu_ammayiki_mogudu_1989,Q4813185,Athaku Yamudu Ammayiki Mogudu,1989,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Attaku_Yamudu_Ammayiki_Mogudu,2026-12-23
+lankeshwarudu_1989,Q6487208,Lankeshwarudu,1989,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Lankeswarudu,2026-12-23
+rudranetra_1989,Q7377512,Rudranetra,1989,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Rudranetra,2026-12-23
+state_rowdy_1989,Q7603514,State Rowdy,1989,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/State_Rowdy,2026-12-23
+jagadeka_veerudu_athiloka_sundari_1990,Q2817329,Jagadeka Veerudu Athiloka Sundari,1990,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Jagadeka_Veerudu_Athiloka_Sundari,2026-12-23
+kondaveeti_donga_1990,Q6428973,Kondaveeti Donga,1990,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Kondaveeti_Donga,2026-12-23
+pratibandh_1990,Q7238679,Pratibandh,1990,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Pratibandh,2026-12-23
+raja_vikramarka_1990,Q7285560,Raja Vikramarka,1990,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Raja_Vikramarka_(1990_film),2026-12-23
+gang_leader_1991,Q5520925,Gang Leader,1991,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Gang_Leader,2026-12-23
+rowdy_alludu_1991,Q7371863,Rowdy Alludu,1991,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Rowdy_Alludu,2026-12-23
+aaj_ka_goonda_raj_1992,Q4661287,Aaj Ka Goonda Raj,1992,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Aaj_Ka_Goonda_Raaj,2026-12-23
+aapadbandhavudu_1992,Q4661635,Aapadbandhavudu,1992,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Aapadbandhavudu,2026-12-23
+gharana_mogudu_1992,Q5555694,Gharana Mogudu,1992,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Gharana_Mogudu,2026-12-23
+mechanic_alludu_1993,Q6804466,Mechanic Alludu,1993,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Mechanic_Alludu,2026-12-23
+mutha_mestri_1993,Q15548197,Mutha Mestri,1993,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Muta_Mestri,2026-12-23
+mugguru_monagallu_1994,Q13006510,Mugguru Monagallu,1994,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Mugguru_Monagallu_(1994_film),2026-12-23
+s_p_parasuram_1994,Q7387748,S. P. Parasuram,1994,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/S._P._Parasuram,2026-12-23
+the_gentleman_1994,Q11270582,The Gentleman,1994,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/The_Gentleman_(film),2026-12-23
+alluda_majaka_1995,Q4733332,Alluda Majaka,1995,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Alluda_Majaka,2026-12-23
+big_boss_1995,Q4905179,Big Boss,1995,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Big_Boss_(film),2026-12-23
+rikshavodu_1995,Q7334101,Rikshavodu,1995,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Rikshavodu,2026-12-23
+sipayi_1996,Q13011444,Sipayi,1996,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Sipayi,2026-12-23
+hitler_1997,Q5872013,Hitler,1997,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Hitler_(1997_film),2026-12-23
+master_1997,Q6784977,Master,1997,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Master_(1997_film),2026-12-23
+bavagaru_bagunnara_1998,Q4873623,Bavagaru Bagunnara?,1998,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Bavagaru_Bagunnara,2026-12-23
+choodalani_vundi_1998,Q5104735,Choodalani Vundi,1998,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Choodalani_Vundi,2026-12-23
+iddaru_mitrulu_1999,Q5987784,Iddaru Mitrulu,1999,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Iddaru_Mitrulu_(1999_film),2026-12-23
+sneham_kosam_1999,Q7547572,Sneham Kosam,1999,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Sneham_Kosam,2026-12-23
+annayya_2000,Q4768044,Annayya,2000,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Annayya_(2000_film),2026-12-23
+hands_up_2000,Q13012125,Hands Up!,2000,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Hands_Up_(2000_film),2026-12-23
+daddy_2001,Q5207985,Daddy,2001,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Daddy_(2001_film),2026-12-23
+mrugaraju_2001,Q16251876,Mrugaraju,2001,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Mrugaraju,2026-12-23
+sri_manjunatha_2001,Q11017369,Sri Manjunatha,2001,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Sri_Manjunatha_(film),2026-12-23
+indra_2002,Q13637926,Indra,2002,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Indra_(2002_film),2026-12-23
+tagore_2003,Q7675308,Tagore,2003,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Tagore_(film),2026-12-23
+anji_2004,Q4765807,Anji,2004,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Anji_(film),2026-12-23
+shankar_dada_mbbs_2004,Q7488679,Shankar Dada MBBS,2004,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Shankar_Dada_M.B.B.S.,2026-12-23
+andarivaadu_2005,Q4753618,Andarivaadu,2005,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Andarivaadu,2026-12-23
+jai_chiranjeeva_2005,Q6123360,Jai Chiranjeeva,2005,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Jai_Chiranjeeva,2026-12-23
+stalin_2006,Q7597248,Stalin,2006,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Stalin_(2006_film),2026-12-23
+shankar_dada_zindabad_2007,Q7488680,Shankar Dada Zindabad,2007,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Shankar_Dada_Zindabad,2026-12-23
+magadheera_2009,Q1134677,Magadheera,2009,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Magadheera,2026-12-23
+khaidi_no_150_2017,Q25302993,Khaidi No. 150,2017,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Khaidi_No._150,2026-12-23
+sye_raa_narasimha_reddy_2019,Q36801710,Sye Raa Narasimha Reddy,2019,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Sye_Raa_Narasimha_Reddy,2026-12-23
+acharya_2022,Q96371440,Acharya,2022,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Acharya_(2022_film),2026-12-23
+godfather_2022,Q108470995,Godfather,2022,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Godfather_(2022_film),2026-12-23
+waltair_veerayya_2023,Q113364967,Waltair Veerayya,2023,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Waltair_Veerayya,2026-12-23
+mana_shankara_vara_prasad_garu_2026,Q135647565,Mana Shankara Vara Prasad Garu,2026,Q313243,Chiranjeevi,hero,cast,,,https://en.wikipedia.org/wiki/Mana_Shankara_Vara_Prasad_Garu,2026-12-23
+vishwambhara_tba,Q124301051,Vishwambhara,,Q313243,Chiranjeevi,hero,cast,,,https://www.wikidata.org/wiki/Q124301051,2026-12-23
+dhadak_2018,Q43302540,Dhadak,2018,Q22290570,Janhvi Kapoor,heroine,cast,,,https://en.wikipedia.org/wiki/Dhadak,2026-12-23
+dostana_returns_2020,Q3037370,Dostana Returns,2020,Q22290570,Janhvi Kapoor,heroine,cast,,,https://en.wikipedia.org/wiki/Dostana_2,2026-12-23
+gunjan_saxena_the_kargil_girl_2020,Q65065630,Gunjan Saxena: The Kargil Girl,2020,Q22290570,Janhvi Kapoor,heroine,cast,Gunjan Saxena,,https://en.wikipedia.org/wiki/Gunjan_Saxena:_The_Kargil_Girl,2026-12-23
+roohi_2020,Q64768529,Roohi,2020,Q22290570,Janhvi Kapoor,heroine,cast,,,https://en.wikipedia.org/wiki/Roohi_(2021_film),2026-12-23
+mili_2022,Q109657200,Mili,2022,Q22290570,Janhvi Kapoor,heroine,cast,,,https://en.wikipedia.org/wiki/Mili_(2022_film),2026-12-23
+bawaal_2023,Q120360584,Bawaal,2023,Q22290570,Janhvi Kapoor,heroine,cast,,,https://en.wikipedia.org/wiki/Bawaal,2026-12-23
+devara_part_1_2024,Q118502010,Devara: Part 1,2024,Q22290570,Janhvi Kapoor,heroine,cast,,,https://en.wikipedia.org/wiki/Devara:_Part_1,2026-12-23
+homebound_2025,Q134486853,Homebound,2025,Q22290570,Janhvi Kapoor,heroine,cast,,,https://en.wikipedia.org/wiki/Homebound_(2025_film),2026-12-23
+param_sundari_2025,Q134378758,Param Sundari,2025,Q22290570,Janhvi Kapoor,heroine,cast,,,https://en.wikipedia.org/wiki/Param_Sundari_(film),2026-12-23
+peddi_2026,Q133573186,Peddi,2026,Q22290570,Janhvi Kapoor,heroine,cast,,,https://en.wikipedia.org/wiki/Peddi,2026-12-23
+devara_part_2_tba,Q133880410,Devara: Part 2,,Q22290570,Janhvi Kapoor,heroine,cast,,,https://www.wikidata.org/wiki/Q133880410,2026-12-23
+ramayanam_1996,Q7289131,Ramayanam,1996,Q3498996,Jr. NTR,hero,cast,,,https://en.wikipedia.org/wiki/Ramayanam_(1997_film),2026-12-23
+ninnu_choodalani_2001,Q18128746,Ninnu Choodalani,2001,Q3498996,Jr. NTR,hero,cast,,,https://en.wikipedia.org/wiki/Ninnu_Choodalani,2026-12-23
+student_no_1_2001,Q7627724,Student No.1,2001,Q3498996,Jr. NTR,hero,cast,,,https://en.wikipedia.org/wiki/Student_No:_1,2026-12-23
+subbu_2001,Q13011659,Subbu,2001,Q3498996,Jr. NTR,hero,cast,,,https://en.wikipedia.org/wiki/Subbu,2026-12-23
+aadi_2002,Q4661137,Aadi,2002,Q3498996,Jr. NTR,hero,cast,,,https://en.wikipedia.org/wiki/Aadhi_(2002_film),2026-12-23
+allari_ramudu_2002,Q4731164,Allari Ramudu,2002,Q3498996,Jr. NTR,hero,cast,,,https://en.wikipedia.org/wiki/Allari_Ramudu,2026-12-23
+naaga_2003,Q6956509,Naaga,2003,Q3498996,Jr. NTR,hero,cast,,,https://en.wikipedia.org/wiki/Naaga,2026-12-23
+simhadri_2003,Q7517709,Simhadri,2003,Q3498996,Jr. NTR,hero,cast,,,https://en.wikipedia.org/wiki/Simhadri_(2003_film),2026-12-23
+andhrawala_2004,Q4754413,Andhrawala,2004,Q3498996,Jr. NTR,hero,cast,,,https://en.wikipedia.org/wiki/Andhrawala,2026-12-23
+samba_2004,Q7408948,Samba,2004,Q3498996,Jr. NTR,hero,cast,,,https://en.wikipedia.org/wiki/Samba_(2004_film),2026-12-23
+naa_alludu_2005,Q6956488,Naa Alludu,2005,Q3498996,Jr. NTR,hero,cast,,,https://en.wikipedia.org/wiki/Naa_Alludu,2026-12-23
+narasimhudu_2005,Q6965433,Narasimhudu,2005,Q3498996,Jr. NTR,hero,cast,,,https://en.wikipedia.org/wiki/Narasimhudu,2026-12-23
+ashok_2006,Q4805714,Ashok,2006,Q3498996,Jr. NTR,hero,cast,,,https://en.wikipedia.org/wiki/Ashok_(film),2026-12-23
+rakhi_2006,Q13007654,Rakhi,2006,Q3498996,Jr. NTR,hero,cast,,,https://en.wikipedia.org/wiki/Rakhi_(2006_film),2026-12-23
+yamadonga_2007,Q3765015,Yamadonga,2007,Q3498996,Jr. NTR,hero,cast,,,https://en.wikipedia.org/wiki/Yamadonga,2026-12-23
+kantri_2008,Q6365593,Kantri,2008,Q3498996,Jr. NTR,hero,cast,,,https://en.wikipedia.org/wiki/Kantri,2026-12-23
+adhurs_2009,Q1008801,Adhurs,2009,Q3498996,Jr. NTR,hero,cast,,,https://en.wikipedia.org/wiki/Adhurs,2026-12-23
+brindavanam_2010,Q4968198,Brindavanam,2010,Q3498996,Jr. NTR,hero,cast,,,https://en.wikipedia.org/wiki/Brindavanam_(2010_film),2026-12-23
+oosaravelli_2011,Q3764194,Oosaravelli,2011,Q3498996,Jr. NTR,hero,cast,,,https://en.wikipedia.org/wiki/Oosaravelli,2026-12-23
+shakti_2011,Q13010360,Shakti,2011,Q3498996,Jr. NTR,hero,cast,,,https://en.wikipedia.org/wiki/Sakthi_(2011_film),2026-12-23
+dammu_2012,Q5212696,Dammu,2012,Q3498996,Jr. NTR,hero,cast,,,https://en.wikipedia.org/wiki/Dammu,2026-12-23
+baadshah_2013,Q4166243,Baadshah,2013,Q3498996,Jr. NTR,hero,cast,,,https://en.wikipedia.org/wiki/Baadshah_(2013_film),2026-12-23
+ramayya_vasthavayya_2013,Q5657915,Ramayya Vasthavayya,2013,Q3498996,Jr. NTR,hero,cast,,,https://en.wikipedia.org/wiki/Ramayya_Vasthavayya,2026-12-23
+rabhasa_2014,Q16254989,Rabhasa,2014,Q3498996,Jr. NTR,hero,cast,,,https://en.wikipedia.org/wiki/Rabhasa,2026-12-23
+temper_2015,Q18170606,Temper,2015,Q3498996,Jr. NTR,hero,cast,,,https://en.wikipedia.org/wiki/Temper_(film),2026-12-23
+janatha_garage_2016,Q21647252,Janatha Garage,2016,Q3498996,Jr. NTR,hero,cast,,,https://en.wikipedia.org/wiki/Janatha_Garage,2026-12-23
+nannaku_prematho_2016,Q21010871,Nannaku Prematho,2016,Q3498996,Jr. NTR,hero,cast,,,https://en.wikipedia.org/wiki/Nannaku_Prematho,2026-12-23
+jai_lava_kusa_2017,Q29344775,Jai Lava Kusa,2017,Q3498996,Jr. NTR,hero,cast,hero,,https://en.wikipedia.org/wiki/Jai_Lava_Kusa,2026-12-23
+aravinda_sametha_veera_raghava_2018,Q56063323,Aravinda Sametha Veera Raghava,2018,Q3498996,Jr. NTR,hero,cast,,,https://en.wikipedia.org/wiki/Aravinda_Sametha_Veera_Raghava,2026-12-23
+rrr_2022,Q60424165,RRR,2022,Q3498996,Jr. NTR,hero,cast,,,https://en.wikipedia.org/wiki/RRR,2026-12-23
+devara_part_1_2024,Q118502010,Devara: Part 1,2024,Q3498996,Jr. NTR,hero,cast,,,https://en.wikipedia.org/wiki/Devara:_Part_1,2026-12-23
+war_2_2025,Q124852530,War 2,2025,Q3498996,Jr. NTR,hero,cast,,,https://en.wikipedia.org/wiki/War_2_(film),2026-12-23
+devara_part_2_tba,Q133880410,Devara: Part 2,,Q3498996,Jr. NTR,hero,cast,,,https://www.wikidata.org/wiki/Q133880410,2026-12-23
+chandamama_2007,Q5070927,Chandamama,2007,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Chandamama_(2007_film),2026-12-23
+lakshmi_kalyanam_2007,Q16316742,Lakshmi Kalyanam,2007,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Lakshmi_Kalyanam_(2007_film),2026-12-23
+aatadista_2008,Q4662757,Aatadista,2008,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Aatadista,2026-12-23
+pazhani_2008,Q7156981,Pazhani,2008,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Pazhani_(2008_film),2026-12-23
+pourudu_2008,Q7235731,Pourudu,2008,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Pourudu,2026-12-23
+arya_2_2009,Q4802586,Arya 2,2009,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Arya_2,2026-12-23
+ganesh_2009,Q5520836,Ganesh,2009,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Ganesh_(2009_film),2026-12-23
+magadheera_2009,Q1134677,Magadheera,2009,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Magadheera,2026-12-23
+modhi_vilayadu_2009,Q6889290,Modhi Vilayadu,2009,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Modhi_Vilayadu,2026-12-23
+darling_2010,Q5223903,Darling,2010,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Darling_(2010_film),2026-12-23
+om_shanti_2010,Q15691395,Om Shanti,2010,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Om_Shanti_(film),2026-12-23
+mr_perfect_2011,Q6929084,Mr. Perfect,2011,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Mr._Perfect_(film),2026-12-23
+singham_2011,Q905129,Singham,2011,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Singham,2026-12-23
+businessman_2012,Q5001753,Businessman,2012,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Businessman_(film),2026-12-23
+maattrraan_2012,Q3083040,Maattrraan,2012,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Maattrraan,2026-12-23
+sarocharu_2012,Q7424425,Sarocharu,2012,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Sarocharu,2026-12-23
+thuppakki_2012,Q3473399,Thuppakki,2012,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Thuppakki,2026-12-23
+baadshah_2013,Q4166243,Baadshah,2013,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Baadshah_(2013_film),2026-12-23
+naayak_2013,Q2808683,Naayak,2013,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Naayak,2026-12-23
+special_26_2013,Q7574449,Special 26,2013,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Special_26,2026-12-23
+govindudu_andarivadele_2014,Q16248680,Govindudu Andarivadele,2014,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Govindudu_Andarivadele,2026-12-23
+jilla_2014,Q15051774,Jilla,2014,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Jilla,2026-12-23
+singham_returns_2014,Q7523479,Singham Returns,2014,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Singham_Returns,2026-12-23
+yevadu_2014,Q8053079,Yevadu,2014,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Yevadu,2026-12-23
+maari_2015,Q18811613,Maari,2015,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Maari_(film),2026-12-23
+paayum_puli_2015,Q19894970,Paayum Puli,2015,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Paayum_Puli_(2015_film),2026-12-23
+temper_2015,Q18170606,Temper,2015,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Temper_(film),2026-12-23
+brahmotsavam_2016,Q20058717,Brahmotsavam,2016,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Brahmotsavam_(film),2026-12-23
+do_lafzon_ki_kahani_2016,Q20649809,Do Lafzon Ki Kahani,2016,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Do_Lafzon_Ki_Kahani_(film),2026-12-23
+kavalai_vendam_2016,Q20649947,Kavalai Vendam,2016,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Kavalai_Vendam,2026-12-23
+sardar_gabbar_singh_2016,Q20814736,Sardar Gabbar Singh,2016,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Sardaar_Gabbar_Singh,2026-12-23
+khaidi_no_150_2017,Q25302993,Khaidi No. 150,2017,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Khaidi_No._150,2026-12-23
+mersal_2017,Q30612603,Mersal,2017,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Mersal,2026-12-23
+nene_raju_nene_mantri_2017,Q27590934,Nene Raju Nene Mantri,2017,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Nene_Raju_Nene_Mantri,2026-12-23
+vivegam_2017,Q26234693,Vivegam,2017,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Vivegam,2026-12-23
+awe_2018,Q48673880,Awe,2018,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Awe_(film),2026-12-23
+kavacham_2018,Q60737847,Kavacham,2018,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Kavacham_(2018_film),2026-12-23
+mumbai_saga_2021,Q17075453,Mumbai Saga,2021,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Mumbai_Saga,2026-12-23
+hey_sinamika_2022,Q104821625,Hey Sinamika,2022,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Hey_Sinamika,2026-12-23
+bhagavanth_kesari_2023,Q119625131,Bhagavanth Kesari,2023,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Bhagavanth_Kesari,2026-12-23
+indian_2_2024,Q60737510,Indian 2,2024,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Indian_2,2026-12-23
+sikandar_2025,Q125861557,Sikandar,2025,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Sikandar_(2025_film),2026-12-23
+sita_tba,Q63091683,Sita,,Q224962,Kajal Aggarwal,heroine,cast,,,https://en.wikipedia.org/wiki/Sita_(2019_film),2026-12-23
+achaneyanenikkishtam_2001,Q4673470,Achaneyanenikkishtam,2001,Q17403476,Keerthy Suresh,heroine,cast,,,https://en.wikipedia.org/wiki/Achaneyanenikkishtam,2026-12-23
+remo_2005,Q21869688,Remo,2005,Q17403476,Keerthy Suresh,heroine,cast,,,https://en.wikipedia.org/wiki/Remo_(film),2026-12-23
+geethaanjali_2013,Q15207251,Geethaanjali,2013,Q17403476,Keerthy Suresh,heroine,cast,,,https://en.wikipedia.org/wiki/Geethaanjali,2026-12-23
+ring_master_2014,Q16253669,Ring Master,2014,Q17403476,Keerthy Suresh,heroine,cast,,,https://en.wikipedia.org/wiki/Ring_Master,2026-12-23
+nenu_sailaja_2016,Q21869666,Nenu Sailaja,2016,Q17403476,Keerthy Suresh,heroine,cast,,,https://en.wikipedia.org/wiki/Nenu_Sailaja,2026-12-23
+rajini_murugan_2016,Q18393272,Rajini Murugan,2016,Q17403476,Keerthy Suresh,heroine,cast,,,https://en.wikipedia.org/wiki/Rajinimurugan,2026-12-23
+agnyaathavaasi_2018,Q43302292,Agnyaathavaasi,2018,Q17403476,Keerthy Suresh,heroine,cast,,,https://en.wikipedia.org/wiki/Agnyaathavaasi,2026-12-23
+mahanati_2018,Q39048745,Mahanati,2018,Q17403476,Keerthy Suresh,heroine,cast,Savitri,,https://en.wikipedia.org/wiki/Mahanati,2026-12-23
+sarkar_2018,Q48672795,Sarkar,2018,Q17403476,Keerthy Suresh,heroine,cast,,,https://en.wikipedia.org/wiki/Sarkar_(2018_film),2026-12-23
+thaana_serndha_kootam_2018,Q27701437,Thaana Serndha Kootam,2018,Q17403476,Keerthy Suresh,heroine,cast,,,https://en.wikipedia.org/wiki/Thaanaa_Serndha_Koottam,2026-12-23
+jathi_ratnalu_2020,Q85770972,Jathi Ratnalu,2020,Q17403476,Keerthy Suresh,heroine,cast,,,https://en.wikipedia.org/wiki/Jathi_Ratnalu,2026-12-23
+miss_india_2020,Q96393472,Miss India,2020,Q17403476,Keerthy Suresh,heroine,cast,,,https://en.wikipedia.org/wiki/Miss_India_(2020_film),2026-12-23
+marakkar_arabikadalinte_simham_2021,Q60737800,Marakkar: Arabikadalinte Simham,2021,Q17403476,Keerthy Suresh,heroine,cast,,,https://en.wikipedia.org/wiki/Marakkar:_Lion_of_the_Arabian_Sea,2026-12-23
+saani_kaayidham_2022,Q111729488,Saani Kaayidham,2022,Q17403476,Keerthy Suresh,heroine,cast,,,https://en.wikipedia.org/wiki/Saani_Kaayidham,2026-12-23
+sarkaru_vaari_paata_2022,Q96419311,Sarkaru Vaari Paata,2022,Q17403476,Keerthy Suresh,heroine,cast,,,https://en.wikipedia.org/wiki/Sarkaru_Vaari_Paata,2026-12-23
+vaashi_2022,Q112124327,Vaashi,2022,Q17403476,Keerthy Suresh,heroine,cast,,,https://en.wikipedia.org/wiki/Vaashi_(2022_film),2026-12-23
+kalki_2898_ad_2024,Q112430183,Kalki 2898 AD,2024,Q17403476,Keerthy Suresh,heroine,cast,,,https://en.wikipedia.org/wiki/Kalki_2898_AD,2026-12-23
+siren_2024,Q123414786,Siren,2024,Q17403476,Keerthy Suresh,heroine,cast,,,https://en.wikipedia.org/wiki/Siren_(2024_film),2026-12-23
+uppu_kappurambu_2025,Q135321377,Uppu Kappurambu,2025,Q17403476,Keerthy Suresh,heroine,cast,,,https://en.wikipedia.org/wiki/Uppu_Kappurambu,2026-12-23
+annaatthe_tba,Q86753703,Annaatthe,,Q17403476,Keerthy Suresh,heroine,cast,,,https://en.wikipedia.org/wiki/Annaatthe,2026-12-23
+dasara_tba,Q111427163,Dasara,,Q17403476,Keerthy Suresh,heroine,cast,,,https://en.wikipedia.org/wiki/Dasara_(film),2026-12-23
+maamannan_tba,Q111915004,Maamannan,,Q17403476,Keerthy Suresh,heroine,cast,,,https://en.wikipedia.org/wiki/Maamannan,2026-12-23
+raghu_thatha_tba,Q128694673,Raghu Thatha,,Q17403476,Keerthy Suresh,heroine,cast,,,https://en.wikipedia.org/wiki/Raghu_Thatha,2026-12-23
+revolver_rita_tba,Q134708179,Revolver Rita,,Q17403476,Keerthy Suresh,heroine,cast,,,https://en.wikipedia.org/wiki/Revolver_Rita,2026-12-23
+uppena_2020,Q85812404,Uppena,2020,Q16202335,Krithi Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Uppena,2026-12-23
+shyam_singha_roy_2021,Q105081950,Shyam Singha Roy,2021,Q16202335,Krithi Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Shyam_Singha_Roy,2026-12-23
+the_warrior_2022,Q110625349,The Warrior,2022,Q16202335,Krithi Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/The_Warriorr,2026-12-23
+custody_2023,Q117842610,Custody,2023,Q16202335,Krithi Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Custody_(2023_film),2026-12-23
+ajayante_randam_moshanam_2024,Q115516527,Ajayante Randam Moshanam,2024,Q16202335,Krithi Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/ARM_(film),2026-12-23
+love_insurance_corporation_2025,Q124343111,Love Insurance Corporation,2025,Q16202335,Krithi Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Love_Insurance_Kompany,2026-12-23
+bangarraju_tba,Q109967730,Bangarraju,,Q16202335,Krithi Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Bangarraju,2026-12-23
+genie_tba,Q121368470,Genie,,Q16202335,Krithi Shetty,heroine,cast,,,https://www.wikidata.org/wiki/Q121368470,2026-12-23
+vaa_vaathiyaar_tba,Q123495583,Vaa Vaathiyaar,,Q16202335,Krithi Shetty,heroine,cast,,,https://en.wikipedia.org/wiki/Vaa_Vaathiyaar,2026-12-23
+gudachari_117_1989,Q38805070,Gudachari 117,1989,Q2087610,Mahesh Babu,hero,cast,,,https://en.wikipedia.org/wiki/Gudachari_117,2026-12-23
+rajakumarudu_1999,Q7285474,Rajakumarudu,1999,Q2087610,Mahesh Babu,hero,cast,,,https://en.wikipedia.org/wiki/Rajakumarudu,2026-12-23
+vamsi_2000,Q7913060,Vamsi,2000,Q2087610,Mahesh Babu,hero,cast,,,https://en.wikipedia.org/wiki/Vamsi_(film),2026-12-23
+yuvaraju_2000,Q11016436,Yuvaraju,2000,Q2087610,Mahesh Babu,hero,cast,,,https://en.wikipedia.org/wiki/Yuvaraju_(2000_film),2026-12-23
+murari_2001,Q3764560,Murari,2001,Q2087610,Mahesh Babu,hero,cast,,,https://en.wikipedia.org/wiki/Murari_(2001_film),2026-12-23
+bobby_2002,Q4934706,Bobby,2002,Q2087610,Mahesh Babu,hero,cast,,,https://en.wikipedia.org/wiki/Bobby_(2002_film),2026-12-23
+takkari_donga_2002,Q7678429,Takkari Donga,2002,Q2087610,Mahesh Babu,hero,cast,,,https://en.wikipedia.org/wiki/Takkari_Donga,2026-12-23
+nijam_2003,Q7034519,Nijam,2003,Q2087610,Mahesh Babu,hero,cast,,,https://en.wikipedia.org/wiki/Nijam,2026-12-23
+okkadu_2003,Q3524809,Okkadu,2003,Q2087610,Mahesh Babu,hero,cast,,,https://en.wikipedia.org/wiki/Okkadu,2026-12-23
+arjun_2004,Q3764531,Arjun,2004,Q2087610,Mahesh Babu,hero,cast,,,https://en.wikipedia.org/wiki/Arjun_(2004_film),2026-12-23
+naani_2004,Q6956598,Naani,2004,Q2087610,Mahesh Babu,hero,cast,,,https://en.wikipedia.org/wiki/Naani,2026-12-23
+athadu_2005,Q3568217,Athadu,2005,Q2087610,Mahesh Babu,hero,cast,,,https://en.wikipedia.org/wiki/Athadu,2026-12-23
+pokiri_2006,Q3630260,Pokiri,2006,Q2087610,Mahesh Babu,hero,cast,,,https://en.wikipedia.org/wiki/Pokiri,2026-12-23
+sainikudu_2006,Q3764725,Sainikudu,2006,Q2087610,Mahesh Babu,hero,cast,,,https://en.wikipedia.org/wiki/Sainikudu,2026-12-23
+athidhi_2007,Q4813649,Athidhi,2007,Q2087610,Mahesh Babu,hero,cast,,,https://en.wikipedia.org/wiki/Athidhi,2026-12-23
+khaleja_2010,Q1010104,Khaleja,2010,Q2087610,Mahesh Babu,hero,cast,,,https://en.wikipedia.org/wiki/Khaleja,2026-12-23
+dookudu_2011,Q3766013,Dookudu,2011,Q2087610,Mahesh Babu,hero,cast,,,https://en.wikipedia.org/wiki/Dookudu,2026-12-23
+businessman_2012,Q5001753,Businessman,2012,Q2087610,Mahesh Babu,hero,cast,,,https://en.wikipedia.org/wiki/Businessman_(film),2026-12-23
+seethamma_vakitlo_sirimalle_chettu_2013,Q12080483,Seethamma Vakitlo Sirimalle Chettu,2013,Q2087610,Mahesh Babu,hero,cast,,,https://en.wikipedia.org/wiki/Seethamma_Vakitlo_Sirimalle_Chettu,2026-12-23
+1_nenokkadine_2014,Q7635909,1: Nenokkadine,2014,Q2087610,Mahesh Babu,hero,cast,,,https://en.wikipedia.org/wiki/1:_Nenokkadine,2026-12-23
+aagadu_2014,Q16057846,Aagadu,2014,Q2087610,Mahesh Babu,hero,cast,,,https://en.wikipedia.org/wiki/Aagadu,2026-12-23
+srimanthudu_2015,Q18395078,Srimanthudu,2015,Q2087610,Mahesh Babu,hero,cast,,,https://en.wikipedia.org/wiki/Srimanthudu,2026-12-23
+brahmotsavam_2016,Q20058717,Brahmotsavam,2016,Q2087610,Mahesh Babu,hero,cast,,,https://en.wikipedia.org/wiki/Brahmotsavam_(film),2026-12-23
+spyder_2017,Q26720700,Spyder,2017,Q2087610,Mahesh Babu,hero,cast,,,https://en.wikipedia.org/wiki/Spyder_(film),2026-12-23
+bharat_ane_nenu_2018,Q38805191,Bharat Ane Nenu,2018,Q2087610,Mahesh Babu,hero,cast,,,https://en.wikipedia.org/wiki/Bharat_Ane_Nenu,2026-12-23
+maharshi_2019,Q56278247,Maharshi,2019,Q2087610,Mahesh Babu,hero,cast,,,https://en.wikipedia.org/wiki/Maharshi_(2019_film),2026-12-23
+sarileru_neekevvaru_2020,Q65052126,Sarileru Neekevvaru,2020,Q2087610,Mahesh Babu,hero,cast,,,https://en.wikipedia.org/wiki/Sarileru_Neekevvaru,2026-12-23
+acharya_2022,Q96371440,Acharya,2022,Q2087610,Mahesh Babu,hero,cast,,,https://en.wikipedia.org/wiki/Acharya_(2022_film),2026-12-23
+sarkaru_vaari_paata_2022,Q96419311,Sarkaru Vaari Paata,2022,Q2087610,Mahesh Babu,hero,cast,,,https://en.wikipedia.org/wiki/Sarkaru_Vaari_Paata,2026-12-23
+kurchi_madathapetti_2023,Q124331992,Kurchi Madathapetti,2023,Q2087610,Mahesh Babu,hero,cast,,actor; dancer,https://www.wikidata.org/wiki/Q124331992,2026-12-23
+guntur_kaaram_tba,Q109701344,Guntur Kaaram,,Q2087610,Mahesh Babu,hero,cast,,,https://en.wikipedia.org/wiki/Guntur_Kaaram,2026-12-23
+varanasi_tba,Q133231406,Varanasi,,Q2087610,Mahesh Babu,hero,cast,,,https://en.wikipedia.org/wiki/Varanasi_(film),2026-12-23
+singapore_saloon_2023,Q120970330,Singapore Saloon,2023,Q57915902,Meenakshi Chaudhary,heroine,cast,,,https://en.wikipedia.org/wiki/Singapore_Saloon,2026-12-23
+lucky_baskhar_2024,Q125453590,Lucky Baskhar,2024,Q57915902,Meenakshi Chaudhary,heroine,cast,,,https://en.wikipedia.org/wiki/Lucky_Baskhar,2026-12-23
+sankranthiki_vasthunam_2025,Q131548050,Sankranthiki Vasthunam,2025,Q57915902,Meenakshi Chaudhary,heroine,cast,,,https://en.wikipedia.org/wiki/Sankranthiki_Vasthunam,2026-12-23
+guntur_kaaram_tba,Q109701344,Guntur Kaaram,,Q57915902,Meenakshi Chaudhary,heroine,cast,,,https://en.wikipedia.org/wiki/Guntur_Kaaram,2026-12-23
+hit_the_second_case_tba,Q110722593,HIT: The Second Case,,Q57915902,Meenakshi Chaudhary,heroine,cast,,,https://en.wikipedia.org/wiki/HIT:_The_Second_Case,2026-12-23
+the_greatest_of_all_time_tba,Q122921080,The Greatest of All Time,,Q57915902,Meenakshi Chaudhary,heroine,cast,,,https://en.wikipedia.org/wiki/The_Greatest_of_All_Time,2026-12-23
+vitti_dandu_2014,Q18573113,Vitti Dandu,2014,Q16234243,Mrunal Thakur,heroine,cast,,,https://en.wikipedia.org/wiki/Vitti_Dandu,2026-12-23
+batla_house_2019,Q59725624,Batla House,2019,Q16234243,Mrunal Thakur,heroine,cast,,,https://en.wikipedia.org/wiki/Batla_House,2026-12-23
+super_30_2019,Q48674720,Super 30,2019,Q16234243,Mrunal Thakur,heroine,cast,,,https://en.wikipedia.org/wiki/Super_30_(film),2026-12-23
+dhamaka_2021,Q104834950,Dhamaka,2021,Q16234243,Mrunal Thakur,heroine,cast,,,https://en.wikipedia.org/wiki/Dhamaka_(2021_film),2026-12-23
+jersey_2022,Q85771113,Jersey,2022,Q16234243,Mrunal Thakur,heroine,cast,,,https://en.wikipedia.org/wiki/Jersey_(2022_film),2026-12-23
+sita_ramam_2022,Q113455828,Sita Ramam,2022,Q16234243,Mrunal Thakur,heroine,cast,,,https://en.wikipedia.org/wiki/Sita_Ramam,2026-12-23
+aankh_micholi_2023,Q85739358,Aankh Micholi,2023,Q16234243,Mrunal Thakur,heroine,cast,,,https://en.wikipedia.org/wiki/Aankh_Micholi_(2023_film),2026-12-23
+gumraah_2023,Q117260139,Gumraah,2023,Q16234243,Mrunal Thakur,heroine,cast,,,https://en.wikipedia.org/wiki/Gumraah_(2023_film),2026-12-23
+hi_nanna_2023,Q123169099,Hi Nanna,2023,Q16234243,Mrunal Thakur,heroine,cast,,,https://en.wikipedia.org/wiki/Hi_Nanna,2026-12-23
+lust_stories_2_2023,Q119133685,Lust Stories 2,2023,Q16234243,Mrunal Thakur,heroine,cast,,,https://en.wikipedia.org/wiki/Lust_Stories_2,2026-12-23
+pippa_2023,Q123282967,Pippa,2023,Q16234243,Mrunal Thakur,heroine,cast,,,https://en.wikipedia.org/wiki/Pippa_(film),2026-12-23
+kalki_2898_ad_2024,Q112430183,Kalki 2898 AD,2024,Q16234243,Mrunal Thakur,heroine,cast,,,https://en.wikipedia.org/wiki/Kalki_2898_AD,2026-12-23
+son_of_sardaar_2_2025,Q130460117,Son of Sardaar 2,2025,Q16234243,Mrunal Thakur,heroine,cast,,,https://en.wikipedia.org/wiki/Son_of_Sardaar_2,2026-12-23
+toofan_tba,Q85810104,Toofan,,Q16234243,Mrunal Thakur,heroine,cast,,,https://en.wikipedia.org/wiki/Toofaan,2026-12-23
+josh_2009,Q12998142,Josh,2009,Q6958274,Naga Chaitanya,hero,cast,,,https://en.wikipedia.org/wiki/Josh_(2009_Telugu_film),2026-12-23
+vinnaithaandi_varuvaayaa_2010,Q1861290,Vinnaithaandi Varuvaayaa,2010,Q6958274,Naga Chaitanya,hero,cast,,,https://en.wikipedia.org/wiki/Vinnaithaandi_Varuvaayaa,2026-12-23
+ye_maaya_chesave_2010,Q8050748,Ye Maaya Chesave,2010,Q6958274,Naga Chaitanya,hero,cast,,,https://en.wikipedia.org/wiki/Ye_Maaya_Chesave,2026-12-23
+100_love_2011,Q4545957,100% Love,2011,Q6958274,Naga Chaitanya,hero,cast,,,https://en.wikipedia.org/wiki/100%25_Love_(2011_film),2026-12-23
+bejawada_2011,Q4881540,Bejawada,2011,Q6958274,Naga Chaitanya,hero,cast,,,https://en.wikipedia.org/wiki/Bejawada_(film),2026-12-23
+dhada_2011,Q5268671,Dhada,2011,Q6958274,Naga Chaitanya,hero,cast,,,https://en.wikipedia.org/wiki/Dhada,2026-12-23
+thadaka_2013,Q7708955,Thadaka,2013,Q6958274,Naga Chaitanya,hero,cast,,,https://en.wikipedia.org/wiki/Tadakha,2026-12-23
+autonagar_surya_2014,Q4826756,Autonagar Surya,2014,Q6958274,Naga Chaitanya,hero,cast,,,https://en.wikipedia.org/wiki/Autonagar_Surya,2026-12-23
+oka_laila_kosam_2014,Q16252558,Oka Laila Kosam,2014,Q6958274,Naga Chaitanya,hero,cast,,,https://en.wikipedia.org/wiki/Oka_Laila_Kosam,2026-12-23
+dohchay_2015,Q18395080,Dohchay,2015,Q6958274,Naga Chaitanya,hero,cast,,,https://en.wikipedia.org/wiki/Dohchay,2026-12-23
+premam_2016,Q23013780,Premam,2016,Q6958274,Naga Chaitanya,hero,cast,,,https://en.wikipedia.org/wiki/Premam_(2016_film),2026-12-23
+sahasame_swasaga_sagipo_2016,Q20900153,Sahasame Swasaga Sagipo,2016,Q6958274,Naga Chaitanya,hero,cast,,,https://en.wikipedia.org/wiki/Sahasam_Swasaga_Sagipo,2026-12-23
+rarandoi_veduka_chudham_2017,Q29831847,Rarandoi Veduka Chudham,2017,Q6958274,Naga Chaitanya,hero,cast,,,https://en.wikipedia.org/wiki/Rarandoi_Veduka_Chudham,2026-12-23
+yuddham_sharanam_2017,Q39047297,Yuddham Sharanam,2017,Q6958274,Naga Chaitanya,hero,cast,,,https://en.wikipedia.org/wiki/Yuddham_Sharanam,2026-12-23
+mahanati_2018,Q39048745,Mahanati,2018,Q6958274,Naga Chaitanya,hero,cast,Akkineni Nageswara Rao,,https://en.wikipedia.org/wiki/Mahanati,2026-12-23
+savyasachi_2018,Q39074090,Savyasachi,2018,Q6958274,Naga Chaitanya,hero,cast,,,https://en.wikipedia.org/wiki/Savyasachi_(2018_film),2026-12-23
+majili_2019,Q60738432,Majili,2019,Q6958274,Naga Chaitanya,hero,cast,,,https://en.wikipedia.org/wiki/Majili,2026-12-23
+venky_mama_2019,Q60738435,Venky Mama,2019,Q6958274,Naga Chaitanya,hero,cast,,,https://en.wikipedia.org/wiki/Venky_Mama,2026-12-23
+love_story_2021,Q85216610,Love Story,2021,Q6958274,Naga Chaitanya,hero,cast,,,https://en.wikipedia.org/wiki/Love_Story_(2021_film),2026-12-23
+laal_singh_chaddha_2022,Q73093255,Laal Singh Chaddha,2022,Q6958274,Naga Chaitanya,hero,cast,,,https://en.wikipedia.org/wiki/Laal_Singh_Chaddha,2026-12-23
+custody_2023,Q117842610,Custody,2023,Q6958274,Naga Chaitanya,hero,cast,,,https://en.wikipedia.org/wiki/Custody_(2023_film),2026-12-23
+thandel_2025,Q131583972,Thandel,2025,Q6958274,Naga Chaitanya,hero,cast,,,https://en.wikipedia.org/wiki/Thandel,2026-12-23
+bangarraju_tba,Q109967730,Bangarraju,,Q6958274,Naga Chaitanya,hero,cast,,,https://en.wikipedia.org/wiki/Bangarraju,2026-12-23
+captain_nagarjun_1986,Q5036746,Captain Nagarjun,1986,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Captain_Nagarjun,2026-12-23
+vikram_1986,Q7929543,Vikram,1986,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Vikram_(1986_Telugu_film),2026-12-23
+agni_putrudu_1987,Q4693201,Agni Putrudu,1987,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Agni_Putrudu,2026-12-23
+aranyakanda_1987,Q4784165,Aranyakanda,1987,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Aranyakanda_(film),2026-12-23
+collector_gari_abbai_1987,Q5146208,Collector Gari Abbai,1987,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Collector_Gari_Abbai,2026-12-23
+kirai_dada_1987,Q6414779,Kirai Dada,1987,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Kirayi_Dada,2026-12-23
+majnu_1987,Q1346773,Majnu,1987,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Majnu_(1987_film),2026-12-23
+sankeerthana_1987,Q7418692,Sankeerthana,1987,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Sankeertana,2026-12-23
+aakhari_poratam_1988,Q4661335,Aakhari Poratam,1988,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Aakhari_Poratam,2026-12-23
+chinababu_1988,Q5100078,Chinababu,1988,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Chinababu,2026-12-23
+janaki_ramudu_1988,Q6150711,Janaki Ramudu,1988,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Janaki_Ramudu,2026-12-23
+murali_krishnudu_1988,Q18128318,Murali Krishnudu,1988,Q3345031,Nagarjuna,hero,cast,,,https://www.wikidata.org/wiki/Q18128318,2026-12-23
+agni_1989,Q12990023,Agni,1989,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Agni_(1989_film),2026-12-23
+geetanjali_1989,Q5529987,Geetanjali,1989,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Geethanjali_(1989_film),2026-12-23
+siva_1989,Q7532265,Siva,1989,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Shiva_(1989_Telugu_film),2026-12-23
+vicky_daada_1989,Q18210134,Vicky Daada,1989,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Vicky_Daada,2026-12-23
+vijay_1989,Q18359138,Vijay,1989,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Vijay_(1989_film),2026-12-23
+neti_siddhartha_1990,Q16252346,Neti Siddhartha,1990,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Neti_Siddhartha,2026-12-23
+prema_yuddham_1990,Q13003432,Prema Yuddham,1990,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Prema_Yuddham,2026-12-23
+shiva_1990,Q7499225,Shiva,1990,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Shiva_(1990_film),2026-12-23
+chaithanya_1991,Q5068132,Chaithanya,1991,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Chaitanya_(film),2026-12-23
+jaitra_yatra_1991,Q18126177,Jaitra Yatra,1991,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Jaitra_Yatra,2026-12-23
+killer_1991,Q6407438,Killer,1991,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Killer_(1992_film),2026-12-23
+nirnayam_1991,Q7040073,Nirnayam,1991,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Nirnayam_(1991_film),2026-12-23
+shanti_kranti_1991,Q7489069,Shanti Kranti,1991,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Shanti_Kranti,2026-12-23
+antham_1992,Q4771454,Antham,1992,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Antham,2026-12-23
+khuda_gawah_1992,Q6402794,Khuda Gawah,1992,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Khuda_Gawah,2026-12-23
+president_gari_pellam_1992,Q7241222,President Gari Pellam,1992,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/President_Gari_Pellam,2026-12-23
+allari_alludu_1993,Q4731157,Allari Alludu,1993,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Allari_Alludu,2026-12-23
+govinda_govinda_1993,Q5589865,Govinda Govinda,1993,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Govinda_Govinda_(1994_film),2026-12-23
+rakshana_1993,Q18393311,Rakshana,1993,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Rakshana,2026-12-23
+varasudu_1993,Q7915475,Varasudu,1993,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Varasudu,2026-12-23
+criminal_1994,Q5185521,Criminal,1994,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Criminal_(1994_film),2026-12-23
+hello_brother_1994,Q5708631,Hello Brother,1994,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Hello_Brother_(1994_film),2026-12-23
+sisindri_1994,Q7530819,Sisindri,1994,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Sisindri,2026-12-23
+gharana_bullodu_1995,Q5555687,Gharana Bullodu,1995,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Gharana_Bullodu,2026-12-23
+vajram_1995,Q16345083,Vajram,1995,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Vajram_(1995_film),2026-12-23
+ninne_pelladata_1996,Q13001145,Ninne Pelladata,1996,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Ninne_Pelladata_(1996_film),2026-12-23
+ramudochadu_1996,Q18209500,Ramudochadu,1996,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Ramudochadu,2026-12-23
+annamayya_1997,Q4767896,Annamayya,1997,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Annamayya_(film),2026-12-23
+ratchagan_1997,Q3536447,Ratchagan,1997,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Ratchagan,2026-12-23
+aavida_maa_aavide_1998,Q15690103,Aavida Maa Aavide,1998,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Aavida_Maa_Aavide,2026-12-23
+angaaray_1998,Q4761904,Angaaray,1998,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Angaaray_(1998_film),2026-12-23
+auto_driver_1998,Q4826100,Auto Driver,1998,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Auto_Driver,2026-12-23
+chandralekha_1998,Q5071399,Chandralekha,1998,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Chandralekha_(1998_film),2026-12-23
+zakhm_1998,Q4023742,Zakhm,1998,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Zakhm,2026-12-23
+ravoyi_chandamama_1999,Q7296822,Ravoyi Chandamama,1999,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Ravoyi_Chandamama,2026-12-23
+seetharama_raju_1999,Q18356636,Seetharama Raju,1999,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Seetharama_Raju,2026-12-23
+azad_2000,Q4832019,Azad,2000,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Azad_(2000_film),2026-12-23
+ninne_premistha_2000,Q7038994,Ninne Premistha,2000,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Ninne_Premistha,2026-12-23
+nuvvu_vastavani_2000,Q7070654,Nuvvu Vastavani,2000,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Nuvvu_Vasthavani,2026-12-23
+akasa_veedhilo_2001,Q4700313,Akasa Veedhilo,2001,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Akasa_Veedhilo,2026-12-23
+bava_nachadu_2001,Q4873626,Bava Nachadu,2001,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Bava_Nachadu,2026-12-23
+eduruleni_manishi_2001,Q18112160,Eduruleni Manishi,2001,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Eduruleni_Manishi_(2001_film),2026-12-23
+snehamante_idera_2001,Q7547573,Snehamante Idera,2001,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Snehamante_Idera,2026-12-23
+agni_varsha_2002,Q4693210,Agni Varsha,2002,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Agni_Varsha,2026-12-23
+manmadhudu_2002,Q6750638,Manmadhudu,2002,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Manmadhudu,2026-12-23
+santosham_2002,Q7420676,Santosham,2002,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Santosham_(2002_film),2026-12-23
+loc_kargil_2003,Q2009584,LOC Kargil,2003,Q3345031,Nagarjuna,hero,cast,Padmapani Acharya,,https://en.wikipedia.org/wiki/LOC:_Kargil,2026-12-23
+shivamani_2003,Q7499323,Shivamani,2003,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Sivamani_(film),2026-12-23
+mass_2004,Q3536789,Mass,2004,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Mass_(2004_film),2026-12-23
+nenunnanu_2004,Q16252330,Nenunnanu,2004,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Nenunnanu,2026-12-23
+super_2005,Q13011721,Super,2005,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Super_(2005_film),2026-12-23
+boss_2006,Q13003980,Boss,2006,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Boss_(2006_film),2026-12-23
+sri_ramadasu_2006,Q7586215,Sri Ramadasu,2006,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Sri_Ramadasu,2026-12-23
+awarapan_2007,Q4829827,Awarapan,2007,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Awarapan,2026-12-23
+don_2007,Q5292128,Don,2007,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Don_(2007_film),2026-12-23
+king_2008,Q12993439,King,2008,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/King_(2008_film),2026-12-23
+krishnarjuna_2008,Q6437613,Krishnarjuna,2008,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Krishnarjuna,2026-12-23
+kedi_2010,Q6382605,Kedi,2010,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Kedi_(2010_film),2026-12-23
+ragada_2010,Q7282796,Ragada,2010,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Ragada,2026-12-23
+payanam_2011,Q7156673,Payanam,2011,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Payanam_(2011_film),2026-12-23
+rajanna_2011,Q7285741,Rajanna,2011,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Rajanna,2026-12-23
+dhamarukam_2012,Q5268822,Dhamarukam,2012,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Damarukam,2026-12-23
+shirdi_sai_2012,Q7498347,Shirdi Sai,2012,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Shirdi_Sai,2026-12-23
+bhai_2013,Q4900725,Bhai,2013,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Bhai_(2013_film),2026-12-23
+greeku_veerudu_2013,Q4166240,Greeku Veerudu,2013,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Greeku_Veerudu,2026-12-23
+oopiri_2016,Q19899083,Oopiri,2016,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Oopiri,2026-12-23
+soggade_chinni_nayana_2016,Q18379056,Soggade Chinni Nayana,2016,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Soggade_Chinni_Nayana,2026-12-23
+om_namo_venkatesaya_2017,Q26158119,Om Namo Venkatesaya,2017,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Om_Namo_Venkatesaya,2026-12-23
+raju_gari_gadhi_2_2017,Q28127562,Raju Gari Gadhi 2,2017,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Raju_Gari_Gadhi_2,2026-12-23
+devadas_2018,Q56694851,Devadas,2018,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Devadas_(2018_film),2026-12-23
+kubera_2024,Q131226667,Kubera,2024,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Kuberaa,2026-12-23
+coolie_2025,Q127118132,Coolie,2025,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Coolie_(2025_film),2026-12-23
+bangarraju_tba,Q109967730,Bangarraju,,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Bangarraju,2026-12-23
+naa_saami_ranga_tba,Q123901928,Naa Saami Ranga,,Q3345031,Nagarjuna,hero,cast,,,https://en.wikipedia.org/wiki/Naa_Saami_Ranga,2026-12-23
+ashta_chamma_2008,Q4805922,Ashta Chamma,2008,Q6963590,Nani,hero,cast,Rambabu / Mahesh,,https://en.wikipedia.org/wiki/Ashta_Chamma,2026-12-23
+ride_2009,Q7332474,Ride,2009,Q6963590,Nani,hero,cast,Arjun,,https://en.wikipedia.org/wiki/Ride_(2009_film),2026-12-23
+snehituda_2009,Q16254350,Snehituda...,2009,Q6963590,Nani,hero,cast,,,https://en.wikipedia.org/wiki/Snehituda,2026-12-23
+bheemili_kabaddi_jattu_2010,Q4901645,Bheemili Kabaddi Jattu,2010,Q6963590,Nani,hero,cast,,,https://en.wikipedia.org/wiki/Bheemili_Kabaddi_Jattu,2026-12-23
+ala_modalaindi_2011,Q12990754,Ala Modalaindi,2011,Q6963590,Nani,hero,cast,,,https://en.wikipedia.org/wiki/Ala_Modalaindi,2026-12-23
+pilla_zamindar_2011,Q7194108,Pilla Zamindar,2011,Q6963590,Nani,hero,cast,,,https://en.wikipedia.org/wiki/Pilla_Zamindar,2026-12-23
+veppam_2011,Q11003667,Veppam,2011,Q6963590,Nani,hero,cast,,,https://en.wikipedia.org/wiki/Veppam,2026-12-23
+eega_2012,Q3234794,Eega,2012,Q6963590,Nani,hero,cast,,,https://en.wikipedia.org/wiki/Eega,2026-12-23
+my_heart_s_gone_somewhere_2012,Q260038,My heart's gone somewhere,2012,Q6963590,Nani,hero,cast,,,https://en.wikipedia.org/wiki/Yeto_Vellipoyindhi_Manasu,2026-12-23
+paisa_2013,Q14623735,Paisa,2013,Q6963590,Nani,hero,cast,,,https://en.wikipedia.org/wiki/Paisa_(2014_film),2026-12-23
+aaha_kalyanam_2014,Q15616326,Aaha Kalyanam,2014,Q6963590,Nani,hero,cast,,,https://en.wikipedia.org/wiki/Aaha_Kalyanam,2026-12-23
+bhale_bhale_magadivoy_2015,Q19627365,Bhale Bhale Magadivoy,2015,Q6963590,Nani,hero,cast,,,https://en.wikipedia.org/wiki/Bhale_Bhale_Magadivoy,2026-12-23
+janda_pai_kapiraju_2015,Q6150908,Janda Pai Kapiraju,2015,Q6963590,Nani,hero,cast,,,https://en.wikipedia.org/wiki/Janda_Pai_Kapiraju,2026-12-23
+yevade_subramanyam_2015,Q19776564,Yevade Subramanyam,2015,Q6963590,Nani,hero,cast,,,https://en.wikipedia.org/wiki/Yevade_Subramanyam,2026-12-23
+gentleman_2016,Q25218469,Gentleman,2016,Q6963590,Nani,hero,cast,,,https://en.wikipedia.org/wiki/Gentleman_(2016_film),2026-12-23
+krishna_gaadi_veera_prema_gaadha_2016,Q22251981,Krishna Gaadi Veera Prema Gaadha,2016,Q6963590,Nani,hero,cast,,,https://en.wikipedia.org/wiki/Krishna_Gaadi_Veera_Prema_Gaadha,2026-12-23
+majnu_2016,Q27958476,Majnu,2016,Q6963590,Nani,hero,cast,,,https://en.wikipedia.org/wiki/Majnu_(2016_film),2026-12-23
+mca_2017,Q39071910,MCA,2017,Q6963590,Nani,hero,cast,,,https://en.wikipedia.org/wiki/Middle_Class_Abbayi,2026-12-23
+nenu_local_2017,Q27890311,Nenu Local,2017,Q6963590,Nani,hero,cast,,,https://en.wikipedia.org/wiki/Nenu_Local,2026-12-23
+ninnu_kori_2017,Q29344610,Ninnu Kori,2017,Q6963590,Nani,hero,cast,,,https://en.wikipedia.org/wiki/Ninnu_Kori,2026-12-23
+devadas_2018,Q56694851,Devadas,2018,Q6963590,Nani,hero,cast,,,https://en.wikipedia.org/wiki/Devadas_(2018_film),2026-12-23
+jersey_2019,Q60738016,Jersey,2019,Q6963590,Nani,hero,cast,,,https://en.wikipedia.org/wiki/Jersey_(2019_film),2026-12-23
+shyam_singha_roy_2021,Q105081950,Shyam Singha Roy,2021,Q6963590,Nani,hero,cast,,,https://en.wikipedia.org/wiki/Shyam_Singha_Roy,2026-12-23
+hi_nanna_2023,Q123169099,Hi Nanna,2023,Q6963590,Nani,hero,cast,,,https://en.wikipedia.org/wiki/Hi_Nanna,2026-12-23
+the_paradise_2026,Q133172723,The Paradise,2026,Q6963590,Nani,hero,cast,,,https://en.wikipedia.org/wiki/The_Paradise_(film),2026-12-23
+dasara_tba,Q111427163,Dasara,,Q6963590,Nani,hero,cast,,,https://en.wikipedia.org/wiki/Dasara_(film),2026-12-23
+hit_the_second_case_tba,Q110722593,HIT: The Second Case,,Q6963590,Nani,hero,cast,,,https://en.wikipedia.org/wiki/HIT:_The_Second_Case,2026-12-23
+hit_the_third_case_tba,Q130323320,HIT: The Third Case,,Q6963590,Nani,hero,cast,,,https://en.wikipedia.org/wiki/HIT:_The_Third_Case,2026-12-23
+saripodhaa_sanivaaram_tba,Q123207140,Saripodhaa Sanivaaram,,Q6963590,Nani,hero,cast,,,https://en.wikipedia.org/wiki/Saripodhaa_Sanivaaram,2026-12-23
+manmadha_leelai_1976,Q6750636,Manmadha Leelai,1976,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Manmadha_Leelai_(1976_film),2026-12-23
+vismayathumbathu_2004,Q7936360,Vismayathumbathu,2004,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Vismayathumbathu,2026-12-23
+ayya_2005,Q4831866,Ayya,2005,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Ayya_(2005_Tamil_film),2026-12-23
+chandramukhi_2005,Q1193810,Chandramukhi,2005,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Chandramukhi,2026-12-23
+ghajini_2005,Q2737320,Ghajini,2005,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Ghajini_(2005_film),2026-12-23
+rappakal_2005,Q7294312,Rappakal,2005,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Rappakal,2026-12-23
+sivakasi_2005,Q7532353,Sivakasi,2005,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Sivakasi_(film),2026-12-23
+thaskara_veeran_2005,Q7710855,Thaskara Veeran,2005,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Thaskaraveeran_(2005_film),2026-12-23
+boss_2006,Q13003980,Boss,2006,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Boss_(2006_film),2026-12-23
+e_2006,Q3534053,E,2006,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/E_(2006_film),2026-12-23
+kalvanin_kadhali_2006,Q6354708,Kalvanin Kadhali,2006,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Kalvanin_Kadhali_(2006_film),2026-12-23
+lakshmi_2006,Q6479855,Lakshmi,2006,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Lakshmi_(2006_film),2026-12-23
+billa_2007,Q2748501,Billa,2007,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Billa_(2007_film),2026-12-23
+dubai_seenu_2007,Q15704315,Dubai Seenu,2007,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Dubai_Seenu,2026-12-23
+tulasi_2007,Q7851970,Tulasi,2007,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Tulasi_(2007_film),2026-12-23
+yogi_2007,Q3764571,Yogi,2007,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Yogi_(2007_film),2026-12-23
+aegan_2008,Q4687521,Aegan,2008,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Aegan,2026-12-23
+kathanayakudu_2008,Q16250236,Kathanayakudu,2008,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Kathanayakudu_(2008_film),2026-12-23
+twenty_20_2008,Q7857771,Twenty:20,2008,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Twenty:20_(film),2026-12-23
+yaaradi_nee_mohini_2008,Q12988262,Yaaradi Nee Mohini,2008,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Yaaradi_Nee_Mohini,2026-12-23
+aadhavan_2009,Q2819998,Aadhavan,2009,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Aadhavan,2026-12-23
+adhurs_2009,Q1008801,Adhurs,2009,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Adhurs,2026-12-23
+anjaneyulu_2009,Q4765779,Anjaneyulu,2009,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Anjaneyulu_(film),2026-12-23
+villu_2009,Q7931129,Villu,2009,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Villu_(film),2026-12-23
+bodyguard_2010,Q4937000,Bodyguard,2010,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Body_Guard_(2010_film),2026-12-23
+boss_engira_bhaskaran_2010,Q4947504,Boss Engira Bhaskaran,2010,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Boss_Engira_Bhaskaran,2026-12-23
+elektra_2010,Q5358746,Elektra,2010,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Elektra_(2010_film),2026-12-23
+simha_2010,Q1010058,Simha,2010,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Simha_(film),2026-12-23
+super_2010,Q7642094,Super,2010,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Super_(2010_Indian_film),2026-12-23
+sri_rama_rajyam_2011,Q1133230,Sri Rama Rajyam,2011,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Sri_Rama_Rajyam,2026-12-23
+krishnam_vande_jagadgurum_2012,Q332538,Krishnam Vande Jagadgurum,2012,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Krishnam_Vande_Jagadgurum,2026-12-23
+arrambam_2013,Q7909204,Arrambam,2013,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Arrambam,2026-12-23
+raja_rani_2013,Q7285533,Raja Rani,2013,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Raja_Rani_(2013_film),2026-12-23
+anamika_2014,Q15616769,Anamika,2014,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Anaamika,2026-12-23
+idhu_kathirvelan_kadhal_2014,Q13522825,Idhu Kathirvelan Kadhal,2014,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Idhu_Kathirvelan_Kadhal,2026-12-23
+bhaskar_the_rascal_2015,Q18703080,Bhaskar the Rascal,2015,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Bhaskar_the_Rascal,2026-12-23
+life_of_josutty_2015,Q20814612,Life of Josutty,2015,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Life_of_Josutty,2026-12-23
+massu_engira_masilamani_2015,Q18127889,Massu Engira Masilamani,2015,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Massu_Engira_Masilamani,2026-12-23
+maya_2015,Q18128727,Maya,2015,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Maya_(2015_Tamil_film),2026-12-23
+puthiya_niyamam_2015,Q21427954,Puthiya Niyamam,2015,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Puthiya_Niyamam,2026-12-23
+thani_oruvan_2015,Q16254742,Thani Oruvan,2015,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Thani_Oruvan,2026-12-23
+dora_2016,Q25344361,Dora,2016,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Dora_(2017_film),2026-12-23
+iru_mugan_2016,Q22828894,Iru Mugan,2016,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Iru_Mugan,2026-12-23
+aramm_2017,Q27963192,Aramm,2017,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Aramm,2026-12-23
+imaikkaa_nodigal_2017,Q27590352,Imaikkaa Nodigal,2017,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Imaikkaa_Nodigal,2026-12-23
+jai_simha_2018,Q43302524,Jai Simha,2018,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Jai_Simha,2026-12-23
+kolaiyuthir_kaalam_2018,Q27963213,Kolaiyuthir Kaalam,2018,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Kolaiyuthir_Kaalam,2026-12-23
+kolamavu_kokila_2018,Q48671166,Kolamavu Kokila,2018,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Kolamaavu_Kokila,2026-12-23
+airaa_2019,Q59725594,Airaa,2019,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Airaa,2026-12-23
+bigil_2019,Q59725832,Bigil,2019,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Bigil,2026-12-23
+love_action_drama_2019,Q56063059,Love Action Drama,2019,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Love_Action_Drama,2026-12-23
+sye_raa_narasimha_reddy_2019,Q36801710,Sye Raa Narasimha Reddy,2019,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Sye_Raa_Narasimha_Reddy,2026-12-23
+viswasam_2019,Q47530517,Viswasam,2019,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Viswasam,2026-12-23
+darbar_2020,Q63064236,Darbar,2020,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Darbar_(film),2026-12-23
+nizhal_2021,Q106639461,Nizhal,2021,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Nizhal_(film),2026-12-23
+godfather_2022,Q108470995,Godfather,2022,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Godfather_(2022_film),2026-12-23
+gold_2022,Q111940660,Gold,2022,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Gold_(2022_Indian_film),2026-12-23
+annapoorani_2023,Q123499101,Annapoorani,2023,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Annapoorani:_The_Goddess_of_Food,2026-12-23
+iraivan_2023,Q121267742,Iraivan,2023,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Iraivan,2026-12-23
+jawan_2023,Q113493289,Jawan,2023,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Jawan_(film),2026-12-23
+mana_shankara_vara_prasad_garu_2026,Q135647565,Mana Shankara Vara Prasad Garu,2026,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Mana_Shankara_Vara_Prasad_Garu,2026-12-23
+mookuthi_amman_2_2026,Q133126053,Mookuthi Amman 2,2026,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Mookuthi_Amman_2,2026-12-23
+annaatthe_tba,Q86753703,Annaatthe,,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Annaatthe,2026-12-23
+patriot_tba,Q136450424,Patriot,,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Patriot_(film),2026-12-23
+spirit_tba,Q124460442,Spirit,,Q2748319,Nayanthara,heroine,cast,,,https://en.wikipedia.org/wiki/Spirit_(upcoming_film),2026-12-23
+munna_michael_2017,Q27957954,Munna Michael,2017,Q29950534,Nidhhi Agerwal,heroine,cast,,,https://en.wikipedia.org/wiki/Munna_Michael,2026-12-23
+savyasachi_2018,Q39074090,Savyasachi,2018,Q29950534,Nidhhi Agerwal,heroine,cast,,,https://en.wikipedia.org/wiki/Savyasachi_(2018_film),2026-12-23
+ismart_shankar_2019,Q64768638,ISmart Shankar,2019,Q29950534,Nidhhi Agerwal,heroine,cast,,,https://en.wikipedia.org/wiki/ISmart_Shankar,2026-12-23
+mr_majnu_2019,Q60738449,Mr. Majnu,2019,Q29950534,Nidhhi Agerwal,heroine,cast,,,https://en.wikipedia.org/wiki/Mr._Majnu,2026-12-23
+hari_hara_veera_mallu_2025,Q105886670,Hari Hara Veera Mallu,2025,Q29950534,Nidhhi Agerwal,heroine,cast,,,https://en.wikipedia.org/wiki/Hari_Hara_Veera_Mallu,2026-12-23
+the_rajasaab_2026,Q124301053,The RajaSaab,2026,Q29950534,Nidhhi Agerwal,heroine,cast,,,https://en.wikipedia.org/wiki/The_RajaSaab,2026-12-23
+akkada_ammayi_ikkada_abbayi_1996,Q4701302,Akkada Ammayi Ikkada Abbayi,1996,Q6067643,Pawan Kalyan,hero,cast,,,https://en.wikipedia.org/wiki/Akkada_Ammayi_Ikkada_Abbayi,2026-12-23
+gokulamlo_seeta_1997,Q5578108,Gokulamlo Seeta,1997,Q6067643,Pawan Kalyan,hero,cast,,,https://en.wikipedia.org/wiki/Gokulamlo_Seeta,2026-12-23
+suswagatham_1998,Q7649825,Suswagatham,1998,Q6067643,Pawan Kalyan,hero,cast,,,https://en.wikipedia.org/wiki/Suswagatham,2026-12-23
+tholi_prema_1998,Q7786685,Tholi Prema,1998,Q6067643,Pawan Kalyan,hero,cast,,,https://en.wikipedia.org/wiki/Tholi_Prema_(1998_film),2026-12-23
+thammudu_1999,Q7710012,Thammudu,1999,Q6067643,Pawan Kalyan,hero,cast,,,https://en.wikipedia.org/wiki/Thammudu,2026-12-23
+badri_2000,Q4841123,Badri,2000,Q6067643,Pawan Kalyan,hero,cast,,,https://en.wikipedia.org/wiki/Badri_(2000_film),2026-12-23
+kushi_2001,Q6447927,Kushi,2001,Q6067643,Pawan Kalyan,hero,cast,,,https://en.wikipedia.org/wiki/Kushi_(2001_film),2026-12-23
+gudumba_shankar_2003,Q5614702,Gudumba Shankar,2003,Q6067643,Pawan Kalyan,hero,cast,,,https://en.wikipedia.org/wiki/Gudumba_Shankar,2026-12-23
+johnny_2003,Q12982893,Johnny,2003,Q6067643,Pawan Kalyan,hero,cast,,,https://en.wikipedia.org/wiki/Johnny_(2003_film),2026-12-23
+balu_abcdefg_2005,Q4853026,Balu ABCDEFG,2005,Q6067643,Pawan Kalyan,hero,cast,,,https://en.wikipedia.org/wiki/Balu_(film),2026-12-23
+annavaram_2006,Q4768032,Annavaram,2006,Q6067643,Pawan Kalyan,hero,cast,,,https://en.wikipedia.org/wiki/Annavaram_(film),2026-12-23
+bangaram_2006,Q3633077,Bangaram,2006,Q6067643,Pawan Kalyan,hero,cast,,,https://en.wikipedia.org/wiki/Bangaram_(film),2026-12-23
+jalsa_2008,Q3424087,Jalsa,2008,Q6067643,Pawan Kalyan,hero,cast,,,https://en.wikipedia.org/wiki/Jalsa_(2008_film),2026-12-23
+puli_2010,Q7259306,Puli,2010,Q6067643,Pawan Kalyan,hero,cast,,,https://en.wikipedia.org/wiki/Puli_(2010_film),2026-12-23
+panjaa_2011,Q7131224,Panjaa,2011,Q6067643,Pawan Kalyan,hero,cast,,,https://en.wikipedia.org/wiki/Panjaa,2026-12-23
+teen_maar_2011,Q7694308,Teen Maar,2011,Q6067643,Pawan Kalyan,hero,cast,,,https://en.wikipedia.org/wiki/Teen_Maar,2026-12-23
+cameraman_gangatho_rambabu_2012,Q5026025,Cameraman Gangatho Rambabu,2012,Q6067643,Pawan Kalyan,hero,cast,,,https://en.wikipedia.org/wiki/Cameraman_Gangatho_Rambabu,2026-12-23
+gabbar_singh_2012,Q5515292,Gabbar Singh,2012,Q6067643,Pawan Kalyan,hero,cast,,,https://en.wikipedia.org/wiki/Gabbar_Singh_(film),2026-12-23
+prince_of_peace_2012,Q7244343,Prince of Peace,2012,Q6067643,Pawan Kalyan,hero,cast,,,https://en.wikipedia.org/wiki/Prince_of_Peace_(film),2026-12-23
+attarintiki_daredi_2013,Q15286542,Attarintiki Daredi,2013,Q6067643,Pawan Kalyan,hero,cast,,,https://en.wikipedia.org/wiki/Attarintiki_Daredi,2026-12-23
+gopala_gopala_2015,Q17264867,Gopala Gopala,2015,Q6067643,Pawan Kalyan,hero,cast,,,https://en.wikipedia.org/wiki/Gopala_Gopala_(2015_film),2026-12-23
+sardar_gabbar_singh_2016,Q20814736,Sardar Gabbar Singh,2016,Q6067643,Pawan Kalyan,hero,cast,,,https://en.wikipedia.org/wiki/Sardaar_Gabbar_Singh,2026-12-23
+katamarayudu_2017,Q27590159,Katamarayudu,2017,Q6067643,Pawan Kalyan,hero,cast,,,https://en.wikipedia.org/wiki/Katamarayudu,2026-12-23
+agnyaathavaasi_2018,Q43302292,Agnyaathavaasi,2018,Q6067643,Pawan Kalyan,hero,cast,,,https://en.wikipedia.org/wiki/Agnyaathavaasi,2026-12-23
+sye_raa_narasimha_reddy_2019,Q36801710,Sye Raa Narasimha Reddy,2019,Q6067643,Pawan Kalyan,hero,cast,,,https://en.wikipedia.org/wiki/Sye_Raa_Narasimha_Reddy,2026-12-23
+vakeel_saab_2021,Q96413414,Vakeel Saab,2021,Q6067643,Pawan Kalyan,hero,cast,,,https://en.wikipedia.org/wiki/Vakeel_Saab,2026-12-23
+bro_2023,Q119133686,Bro,2023,Q6067643,Pawan Kalyan,hero,cast,,,https://en.wikipedia.org/wiki/Bro_(2023_film),2026-12-23
+hari_hara_veera_mallu_2025,Q105886670,Hari Hara Veera Mallu,2025,Q6067643,Pawan Kalyan,hero,cast,,,https://en.wikipedia.org/wiki/Hari_Hara_Veera_Mallu,2026-12-23
+bheemla_nayak_tba,Q107920460,Bheemla Nayak,,Q6067643,Pawan Kalyan,hero,cast,,,https://en.wikipedia.org/wiki/Bheemla_Nayak,2026-12-23
+og_tba,Q121031985,OG,,Q6067643,Pawan Kalyan,hero,cast,,,https://en.wikipedia.org/wiki/They_Call_Him_OG,2026-12-23
+oka_laila_kosam_2014,Q16252558,Oka Laila Kosam,2014,Q7228519,Pooja Hegde,heroine,cast,,,https://en.wikipedia.org/wiki/Oka_Laila_Kosam,2026-12-23
+mohenjo_daro_2016,Q18128126,Mohenjo Daro,2016,Q7228519,Pooja Hegde,heroine,cast,,,https://en.wikipedia.org/wiki/Mohenjo_Daro_(film),2026-12-23
+duvvada_jagannadham_2017,Q27356397,Duvvada Jagannadham,2017,Q7228519,Pooja Hegde,heroine,cast,,,https://en.wikipedia.org/wiki/DJ:_Duvvada_Jagannadham,2026-12-23
+aravinda_sametha_veera_raghava_2018,Q56063323,Aravinda Sametha Veera Raghava,2018,Q7228519,Pooja Hegde,heroine,cast,,,https://en.wikipedia.org/wiki/Aravinda_Sametha_Veera_Raghava,2026-12-23
+saakshyam_2018,Q43302502,Saakshyam,2018,Q7228519,Pooja Hegde,heroine,cast,,,https://en.wikipedia.org/wiki/Saakshyam,2026-12-23
+housefull_4_2019,Q48495861,Housefull 4,2019,Q7228519,Pooja Hegde,heroine,cast,,,https://en.wikipedia.org/wiki/Housefull_4,2026-12-23
+maharshi_2019,Q56278247,Maharshi,2019,Q7228519,Pooja Hegde,heroine,cast,,,https://en.wikipedia.org/wiki/Maharshi_(2019_film),2026-12-23
+ala_vaikunthapurramloo_2020,Q65057760,Ala Vaikunthapurramloo,2020,Q7228519,Pooja Hegde,heroine,cast,,,https://en.wikipedia.org/wiki/Ala_Vaikunthapurramuloo,2026-12-23
+most_eligible_bachelor_2021,Q85786430,Most Eligible Bachelor,2021,Q7228519,Pooja Hegde,heroine,cast,,,https://en.wikipedia.org/wiki/Most_Eligible_Bachelor,2026-12-23
+acharya_2022,Q96371440,Acharya,2022,Q7228519,Pooja Hegde,heroine,cast,,,https://en.wikipedia.org/wiki/Acharya_(2022_film),2026-12-23
+beast_2022,Q107304843,Beast,2022,Q7228519,Pooja Hegde,heroine,cast,,,https://en.wikipedia.org/wiki/Beast_(2022_Indian_film),2026-12-23
+f3_2022,Q105145336,F3,2022,Q7228519,Pooja Hegde,heroine,cast,,,https://en.wikipedia.org/wiki/F3_(film),2026-12-23
+kisi_ka_bhai_kisi_ki_jaan_2022,Q112161059,Kisi Ka Bhai Kisi Ki Jaan,2022,Q7228519,Pooja Hegde,heroine,cast,,,https://en.wikipedia.org/wiki/Kisi_Ka_Bhai_Kisi_Ki_Jaan,2026-12-23
+radhe_shyam_2022,Q97119189,Radhe Shyam,2022,Q7228519,Pooja Hegde,heroine,cast,,,https://en.wikipedia.org/wiki/Radhe_Shyam,2026-12-23
+coolie_2025,Q127118132,Coolie,2025,Q7228519,Pooja Hegde,heroine,cast,,,https://en.wikipedia.org/wiki/Coolie_(2025_film),2026-12-23
+deva_2025,Q125295778,Deva,2025,Q7228519,Pooja Hegde,heroine,cast,,,https://en.wikipedia.org/wiki/Deva_(2025_film),2026-12-23
+housefull_5_tba,Q125918989,Housefull 5,,Q7228519,Pooja Hegde,heroine,cast,,,https://en.wikipedia.org/wiki/Housefull_5,2026-12-23
+jana_nayagan_tba,Q130301977,Jana Nayagan,,Q7228519,Pooja Hegde,heroine,cast,,,https://en.wikipedia.org/wiki/Jana_Nayagan,2026-12-23
+kanchana_4_tba,Q132839148,Kanchana 4,,Q7228519,Pooja Hegde,heroine,cast,,,https://www.wikidata.org/wiki/Q132839148,2026-12-23
+retro_tba,Q126327867,Retro,,Q7228519,Pooja Hegde,heroine,cast,,,https://en.wikipedia.org/wiki/Retro_(film),2026-12-23
+eeshwar_2002,Q5347146,Eeshwar,2002,Q3136554,Prabhas,hero,cast,,,https://en.wikipedia.org/wiki/Eeswar,2026-12-23
+raghavendra_2003,Q7282954,Raghavendra,2003,Q3136554,Prabhas,hero,cast,,,https://en.wikipedia.org/wiki/Raghavendra_(film),2026-12-23
+adavi_ramudu_2004,Q4680905,Adavi Ramudu,2004,Q3136554,Prabhas,hero,cast,,,https://en.wikipedia.org/wiki/Adavi_Ramudu_(2004_film),2026-12-23
+varsham_2004,Q7916121,Varsham,2004,Q3136554,Prabhas,hero,cast,,,https://en.wikipedia.org/wiki/Varsham_(2004_film),2026-12-23
+chakram_2005,Q5068406,Chakram,2005,Q3136554,Prabhas,hero,cast,,,https://en.wikipedia.org/wiki/Chakram_(2005_film),2026-12-23
+chhatrapati_2005,Q251908,Chhatrapati,2005,Q3136554,Prabhas,hero,cast,,,https://en.wikipedia.org/wiki/Chatrapathi_(2005_film),2026-12-23
+pournami_2006,Q7235723,Pournami,2006,Q3136554,Prabhas,hero,cast,,,https://en.wikipedia.org/wiki/Pournami_(film),2026-12-23
+munna_2007,Q6936779,Munna,2007,Q3136554,Prabhas,hero,cast,,,https://en.wikipedia.org/wiki/Munna_(2007_film),2026-12-23
+yogi_2007,Q3764571,Yogi,2007,Q3136554,Prabhas,hero,cast,,,https://en.wikipedia.org/wiki/Yogi_(2007_film),2026-12-23
+bujjigadu_2008,Q4986749,Bujjigadu,2008,Q3136554,Prabhas,hero,cast,,,https://en.wikipedia.org/wiki/Bujjigadu,2026-12-23
+billa_2009,Q3764992,Billa,2009,Q3136554,Prabhas,hero,cast,,,https://en.wikipedia.org/wiki/Billa_(2009_film),2026-12-23
+ek_niranjan_2009,Q5350225,Ek Niranjan,2009,Q3136554,Prabhas,hero,cast,,,https://en.wikipedia.org/wiki/Ek_Niranjan,2026-12-23
+darling_2010,Q5223903,Darling,2010,Q3136554,Prabhas,hero,cast,,,https://en.wikipedia.org/wiki/Darling_(2010_film),2026-12-23
+mr_perfect_2011,Q6929084,Mr. Perfect,2011,Q3136554,Prabhas,hero,cast,,,https://en.wikipedia.org/wiki/Mr._Perfect_(film),2026-12-23
+rebel_2012,Q7302019,Rebel,2012,Q3136554,Prabhas,hero,cast,,,https://en.wikipedia.org/wiki/Rebel_(2012_film),2026-12-23
+mirchi_2013,Q3986296,Mirchi,2013,Q3136554,Prabhas,hero,cast,,,https://en.wikipedia.org/wiki/Mirchi_(film),2026-12-23
+baahubali_the_beginning_2015,Q13897247,Baahubali: The Beginning,2015,Q3136554,Prabhas,hero,cast,,,https://en.wikipedia.org/wiki/Baahubali:_The_Beginning,2026-12-23
+baahubali_2_the_conclusion_2017,Q21001674,Baahubali 2: The Conclusion,2017,Q3136554,Prabhas,hero,cast,,,https://en.wikipedia.org/wiki/Baahubali_2:_The_Conclusion,2026-12-23
+jack_daniel_2019,Q77895705,Jack & Daniel,2019,Q3136554,Prabhas,hero,cast,,,https://en.wikipedia.org/wiki/Jack_%26_Daniel,2026-12-23
+saaho_2019,Q30090770,Saaho,2019,Q3136554,Prabhas,hero,cast,,,https://en.wikipedia.org/wiki/Saaho,2026-12-23
+radhe_shyam_2022,Q97119189,Radhe Shyam,2022,Q3136554,Prabhas,hero,cast,,,https://en.wikipedia.org/wiki/Radhe_Shyam,2026-12-23
+adipurush_2023,Q105605280,Adipurush,2023,Q3136554,Prabhas,hero,cast,,,https://en.wikipedia.org/wiki/Adipurush,2026-12-23
+salaar_2023,Q106298596,Salaar,2023,Q3136554,Prabhas,hero,cast,,,https://en.wikipedia.org/wiki/Salaar:_Part_1_%E2%80%93_Ceasefire,2026-12-23
+kalki_2898_ad_2024,Q112430183,Kalki 2898 AD,2024,Q3136554,Prabhas,hero,cast,,,https://en.wikipedia.org/wiki/Kalki_2898_AD,2026-12-23
+mirai_2025_film_2025,Q132794955,Mirai (2025 film),2025,Q3136554,Prabhas,hero,cast,,,https://en.wikipedia.org/wiki/Mirai_(2025_film),2026-12-23
+the_rajasaab_2026,Q124301053,The RajaSaab,2026,Q3136554,Prabhas,hero,cast,,,https://en.wikipedia.org/wiki/The_RajaSaab,2026-12-23
+spirit_tba,Q124460442,Spirit,,Q3136554,Prabhas,hero,cast,,,https://en.wikipedia.org/wiki/Spirit_(upcoming_film),2026-12-23
+chirutha_2007,Q3765024,Chirutha,2007,Q3765047,Ram Charan,hero,cast,,,https://en.wikipedia.org/wiki/Chirutha,2026-12-23
+magadheera_2009,Q1134677,Magadheera,2009,Q3765047,Ram Charan,hero,cast,,,https://en.wikipedia.org/wiki/Magadheera,2026-12-23
+orange_2010,Q1134648,Orange,2010,Q3765047,Ram Charan,hero,cast,,,https://en.wikipedia.org/wiki/Orange_(2010_film),2026-12-23
+rachcha_2012,Q3765055,Rachcha,2012,Q3765047,Ram Charan,hero,cast,,,https://en.wikipedia.org/wiki/Racha_(film),2026-12-23
+naayak_2013,Q2808683,Naayak,2013,Q3765047,Ram Charan,hero,cast,,,https://en.wikipedia.org/wiki/Naayak,2026-12-23
+zanjeer_2013,Q8066228,Zanjeer,2013,Q3765047,Ram Charan,hero,cast,,,https://en.wikipedia.org/wiki/Zanjeer_(2013_film),2026-12-23
+govindudu_andarivadele_2014,Q16248680,Govindudu Andarivadele,2014,Q3765047,Ram Charan,hero,cast,,,https://en.wikipedia.org/wiki/Govindudu_Andarivadele,2026-12-23
+yevadu_2014,Q8053079,Yevadu,2014,Q3765047,Ram Charan,hero,cast,,,https://en.wikipedia.org/wiki/Yevadu,2026-12-23
+bruce_lee_the_fighter_2015,Q19899081,Bruce Lee - The Fighter,2015,Q3765047,Ram Charan,hero,cast,hero,,https://en.wikipedia.org/wiki/Bruce_Lee:_The_Fighter,2026-12-23
+dhruva_2016,Q25302684,Dhruva,2016,Q3765047,Ram Charan,hero,cast,,,https://en.wikipedia.org/wiki/Dhruva_(2016_film),2026-12-23
+rangasthalam_2018,Q29832413,Rangasthalam,2018,Q3765047,Ram Charan,hero,cast,,,https://en.wikipedia.org/wiki/Rangasthalam,2026-12-23
+vinaya_vidheya_rama_2019,Q58461436,Vinaya Vidheya Rama,2019,Q3765047,Ram Charan,hero,cast,,,https://en.wikipedia.org/wiki/Vinaya_Vidheya_Rama,2026-12-23
+acharya_2022,Q96371440,Acharya,2022,Q3765047,Ram Charan,hero,cast,,,https://en.wikipedia.org/wiki/Acharya_(2022_film),2026-12-23
+rrr_2022,Q60424165,RRR,2022,Q3765047,Ram Charan,hero,cast,,,https://en.wikipedia.org/wiki/RRR,2026-12-23
+game_changer_2025,Q110917109,Game Changer,2025,Q3765047,Ram Charan,hero,cast,,,https://en.wikipedia.org/wiki/Game_Changer_(film),2026-12-23
+peddi_2026,Q133573186,Peddi,2026,Q3765047,Ram Charan,hero,cast,,,https://en.wikipedia.org/wiki/Peddi,2026-12-23
+devadasu_2006,Q3521964,Devadasu,2006,Q7288551,Ram Pothineni,hero,cast,,,https://en.wikipedia.org/wiki/Devadasu_(2006_film),2026-12-23
+jagadam_2007,Q6122063,Jagadam,2007,Q7288551,Ram Pothineni,hero,cast,,,https://en.wikipedia.org/wiki/Jagadam,2026-12-23
+ready_2008,Q7300646,Ready,2008,Q7288551,Ram Pothineni,hero,cast,,,https://en.wikipedia.org/wiki/Ready_(2008_film),2026-12-23
+ganesh_2009,Q5520836,Ganesh,2009,Q7288551,Ram Pothineni,hero,cast,,,https://en.wikipedia.org/wiki/Ganesh_(2009_film),2026-12-23
+maska_2009,Q16251497,Maska,2009,Q7288551,Ram Pothineni,hero,cast,,,https://en.wikipedia.org/wiki/Maska_(2009_film),2026-12-23
+rama_rama_krishna_krishna_2010,Q7288649,Rama Rama Krishna Krishna,2010,Q7288551,Ram Pothineni,hero,cast,,,https://en.wikipedia.org/wiki/Rama_Rama_Krishna_Krishna,2026-12-23
+kandireega_2011,Q6361536,Kandireega,2011,Q7288551,Ram Pothineni,hero,cast,,,https://en.wikipedia.org/wiki/Kandireega,2026-12-23
+endukante_premanta_2012,Q12992021,Endukante... Premanta!,2012,Q7288551,Ram Pothineni,hero,cast,,,https://en.wikipedia.org/wiki/Endukante_Premanta,2026-12-23
+ongole_gittha_2013,Q3986629,Ongole Gittha,2013,Q7288551,Ram Pothineni,hero,cast,,,https://en.wikipedia.org/wiki/Ongole_Gittha,2026-12-23
+pandaga_chesko_2015,Q18129165,Pandaga Chesko,2015,Q7288551,Ram Pothineni,hero,cast,,,https://en.wikipedia.org/wiki/Pandaga_Chesko,2026-12-23
+shivam_2015,Q20647935,Shivam,2015,Q7288551,Ram Pothineni,hero,cast,,,https://en.wikipedia.org/wiki/Shivam_(2015_Telugu_film),2026-12-23
+hyper_2016,Q27230377,Hyper,2016,Q7288551,Ram Pothineni,hero,cast,,,https://en.wikipedia.org/wiki/Hyper_(2016_film),2026-12-23
+nenu_sailaja_2016,Q21869666,Nenu Sailaja,2016,Q7288551,Ram Pothineni,hero,cast,,,https://en.wikipedia.org/wiki/Nenu_Sailaja,2026-12-23
+vunnadhi_okate_zindagi_2017,Q39057414,Vunnadhi Okate Zindagi,2017,Q7288551,Ram Pothineni,hero,cast,,,https://en.wikipedia.org/wiki/Vunnadhi_Okate_Zindagi,2026-12-23
+hello_guru_prema_kosame_2018,Q58411508,Hello Guru Prema Kosame,2018,Q7288551,Ram Pothineni,hero,cast,,,https://en.wikipedia.org/wiki/Hello_Guru_Prema_Kosame,2026-12-23
+ismart_shankar_2019,Q64768638,ISmart Shankar,2019,Q7288551,Ram Pothineni,hero,cast,,,https://en.wikipedia.org/wiki/ISmart_Shankar,2026-12-23
+the_warrior_2022,Q110625349,The Warrior,2022,Q7288551,Ram Pothineni,hero,cast,,,https://en.wikipedia.org/wiki/The_Warriorr,2026-12-23
+skanda_2023,Q121094718,Skanda,2023,Q7288551,Ram Pothineni,hero,cast,,,https://en.wikipedia.org/wiki/Skanda_(film),2026-12-23
+andhra_king_taluka_2025,Q135336675,Andhra King Taluka,2025,Q7288551,Ram Pothineni,hero,cast,,,https://en.wikipedia.org/wiki/Andhra_King_Taluka,2026-12-23
+red_tba,Q85796310,Red,,Q7288551,Ram Pothineni,hero,cast,,,https://en.wikipedia.org/wiki/Red_(2021_film),2026-12-23
+anjani_putra_2017,Q30647097,Anjani Putra,2017,Q28088964,Rashmika Mandanna,heroine,cast,,,https://en.wikipedia.org/wiki/Anjani_Putra,2026-12-23
+chalo_2018,Q47543252,Chalo,2018,Q28088964,Rashmika Mandanna,heroine,cast,,,https://en.wikipedia.org/wiki/Chalo,2026-12-23
+devadas_2018,Q56694851,Devadas,2018,Q28088964,Rashmika Mandanna,heroine,cast,,,https://en.wikipedia.org/wiki/Devadas_(2018_film),2026-12-23
+geetha_govindam_2018,Q55639773,Geetha Govindam,2018,Q28088964,Rashmika Mandanna,heroine,cast,,,https://en.wikipedia.org/wiki/Geetha_Govindam,2026-12-23
+yajamana_2019,Q60570201,Yajamana,2019,Q28088964,Rashmika Mandanna,heroine,cast,,,https://en.wikipedia.org/wiki/Yajamana_(2019_film),2026-12-23
+bheeshma_2020,Q85845509,Bheeshma,2020,Q28088964,Rashmika Mandanna,heroine,cast,,,https://en.wikipedia.org/wiki/Bheeshma_(2020_film),2026-12-23
+pogaru_2020,Q85793784,Pogaru,2020,Q28088964,Rashmika Mandanna,heroine,cast,,,https://en.wikipedia.org/wiki/Pogaru,2026-12-23
+sarileru_neekevvaru_2020,Q65052126,Sarileru Neekevvaru,2020,Q28088964,Rashmika Mandanna,heroine,cast,,,https://en.wikipedia.org/wiki/Sarileru_Neekevvaru,2026-12-23
+pushpa_the_rise_2021,Q86751411,Pushpa: The Rise,2021,Q28088964,Rashmika Mandanna,heroine,cast,,,https://en.wikipedia.org/wiki/Pushpa:_The_Rise,2026-12-23
+aadavaallu_meeku_johaarlu_2022,Q110588569,Aadavaallu Meeku Johaarlu,2022,Q28088964,Rashmika Mandanna,heroine,cast,,,https://en.wikipedia.org/wiki/Aadavallu_Meeku_Johaarlu_(2022_film),2026-12-23
+goodbye_2022,Q106522114,Goodbye,2022,Q28088964,Rashmika Mandanna,heroine,cast,,,https://en.wikipedia.org/wiki/Goodbye_(2022_film),2026-12-23
+sita_ramam_2022,Q113455828,Sita Ramam,2022,Q28088964,Rashmika Mandanna,heroine,cast,,,https://en.wikipedia.org/wiki/Sita_Ramam,2026-12-23
+animal_2023,Q115947372,Animal,2023,Q28088964,Rashmika Mandanna,heroine,cast,,,https://en.wikipedia.org/wiki/Animal_(2023_Indian_film),2026-12-23
+mission_majnu_2023,Q105499772,Mission Majnu,2023,Q28088964,Rashmika Mandanna,heroine,cast,,,https://en.wikipedia.org/wiki/Mission_Majnu,2026-12-23
+varisu_2023,Q112030632,Varisu,2023,Q28088964,Rashmika Mandanna,heroine,cast,,,https://en.wikipedia.org/wiki/Varisu,2026-12-23
+kubera_2024,Q131226667,Kubera,2024,Q28088964,Rashmika Mandanna,heroine,cast,,,https://en.wikipedia.org/wiki/Kuberaa,2026-12-23
+pushpa_2_the_rule_2024,Q112083510,Pushpa 2: The Rule,2024,Q28088964,Rashmika Mandanna,heroine,cast,,,https://en.wikipedia.org/wiki/Pushpa_2:_The_Rule,2026-12-23
+chhaava_2025,Q127012906,Chhaava,2025,Q28088964,Rashmika Mandanna,heroine,cast,Maharani Yesubai,,https://en.wikipedia.org/wiki/Chhaava,2026-12-23
+sikandar_2025,Q125861557,Sikandar,2025,Q28088964,Rashmika Mandanna,heroine,cast,,,https://en.wikipedia.org/wiki/Sikandar_(2025_film),2026-12-23
+the_girlfriend_2025,Q136765333,The Girlfriend,2025,Q28088964,Rashmika Mandanna,heroine,cast,,,https://en.wikipedia.org/wiki/The_Girlfriend_(2025_film),2026-12-23
+allari_priyudu_1993,Q4731163,Allari Priyudu,1993,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Allari_Priyudu,2026-12-23
+sindhooram_1997,Q7522232,Sindhooram,1997,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Sindhooram_(1997_film),2026-12-23
+nee_kosam_1999,Q13001204,Nee Kosam,1999,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Neekosam,2026-12-23
+premaku_velayara_1999,Q16341387,Premaku Velayara,1999,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Premaku_Velayera,2026-12-23
+samudram_1999,Q16317348,Samudram,1999,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Samudram_(1999_film),2026-12-23
+annayya_2000,Q4768044,Annayya,2000,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Annayya_(2000_film),2026-12-23
+itlu_sravani_subramanyam_2001,Q6094784,Itlu Sravani Subramanyam,2001,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Itlu_Sravani_Subramanyam,2026-12-23
+avunu_valliddaru_ista_paddaru_2002,Q4829569,Avunu Valliddaru Ista Paddaru!,2002,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Avunu_Valliddaru_Ista_Paddaru!,2026-12-23
+idiot_2002,Q12991459,Idiot,2002,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Idiot_(2002_film),2026-12-23
+khadgam_2002,Q6398880,Khadgam,2002,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Khadgam,2026-12-23
+amma_nanna_o_tamila_ammayi_2003,Q4747092,Amma Nanna O Tamila Ammayi,2003,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Amma_Nanna_O_Tamila_Ammayi,2026-12-23
+dongodu_2003,Q5295982,Dongodu,2003,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Dongodu,2026-12-23
+ee_abbai_chala_manchodu_2003,Q5347004,Ee Abbai Chala Manchodu,2003,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Ee_Abbai_Chala_Manchodu,2026-12-23
+oka_raju_oka_rani_2003,Q16252563,Oka Raju Oka Rani,2003,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Oka_Raju_Oka_Rani,2026-12-23
+veede_2003,Q7918052,Veede,2003,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Veede,2026-12-23
+chanti_2004,Q5072662,Chanti,2004,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Chanti_(2004_film),2026-12-23
+naa_autograph_2004,Q16251990,Naa Autograph,2004,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Naa_Autograph,2026-12-23
+venky_2004,Q7920110,Venky,2004,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Venky,2026-12-23
+bhadra_2005,Q4900534,Bhadra,2005,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Bhadra_(2005_film),2026-12-23
+bhageeratha_2005,Q4900638,Bhageeratha,2005,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Bhageeratha_(film),2026-12-23
+khatarnak_2006,Q6400894,Khatarnak,2006,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Khatarnak_(2006_film),2026-12-23
+shock_2006,Q7499818,Shock,2006,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Shock_(2006_film),2026-12-23
+vikramarkudu_2006,Q7929598,Vikramarkudu,2006,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Vikramarkudu,2026-12-23
+dubai_seenu_2007,Q15704315,Dubai Seenu,2007,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Dubai_Seenu,2026-12-23
+baladur_2008,Q4849786,Baladur,2008,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Baladoor,2026-12-23
+krishna_2008,Q6437369,Krishna,2008,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Krishna_(2008_film),2026-12-23
+neninthe_2008,Q15705908,Neninthe,2008,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Neninthe,2026-12-23
+anjaneyulu_2009,Q4765779,Anjaneyulu,2009,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Anjaneyulu_(film),2026-12-23
+kick_2009,Q12993457,Kick,2009,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Kick_(2009_film),2026-12-23
+don_seenu_2010,Q15702316,Don Seenu,2010,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Don_Seenu,2026-12-23
+shambo_shiva_shambo_2010,Q7487480,Shambo Shiva Shambo,2010,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Sambho_Siva_Sambho,2026-12-23
+dongala_mutha_2011,Q5295811,Dongala Mutha,2011,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Dongala_Mutha,2026-12-23
+mirapakay_2011,Q6872885,Mirapakay,2011,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Mirapakay,2026-12-23
+veera_2011,Q7918124,Veera,2011,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Veera_(2011_film),2026-12-23
+daruvu_2012,Q15703991,Daruvu,2012,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Daruvu,2026-12-23
+devudu_chesina_manushulu_2012,Q5267971,Devudu Chesina Manushulu,2012,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Devudu_Chesina_Manushulu_(2012_film),2026-12-23
+nippu_2012,Q17072583,Nippu,2012,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Nippu,2026-12-23
+sarocharu_2012,Q7424425,Sarocharu,2012,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Sarocharu,2026-12-23
+balupu_2013,Q4279468,Balupu,2013,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Balupu,2026-12-23
+power_2014,Q17073246,Power,2014,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Power_(2014_Telugu_film),2026-12-23
+romeo_2014,Q7363061,Romeo,2014,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Romeo_(2014_film),2026-12-23
+bengal_tiger_2015,Q19263528,Bengal Tiger,2015,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Bengal_Tiger_(2015_film),2026-12-23
+kick_2_2015,Q18126814,Kick 2,2015,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Kick_2,2026-12-23
+raja_the_great_2017,Q28532748,Raja The Great,2017,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Raja_the_Great,2026-12-23
+amar_akbar_anthony_2018,Q55603764,Amar Akbar Anthony,2018,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Amar_Akbar_Anthony_(2018_film),2026-12-23
+nela_ticket_2018,Q50819359,Nela Ticket,2018,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Nela_Ticket,2026-12-23
+touch_chesi_chudu_2018,Q28532744,Touch Chesi Chudu,2018,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Touch_Chesi_Chudu,2026-12-23
+tiger_nageswara_rao_2023,Q118695775,Tiger Nageswara Rao,2023,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Tiger_Nageswara_Rao,2026-12-23
+waltair_veerayya_2023,Q113364967,Waltair Veerayya,2023,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Waltair_Veerayya,2026-12-23
+hanu_man_2024,Q108940313,Hanu Man,2024,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Hanu-Man,2026-12-23
+dhamaka_tba,Q110895691,Dhamaka,,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Dhamaka_(2022_film),2026-12-23
+disco_raja_tba,Q77905394,Disco Raja,,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Disco_Raja,2026-12-23
+krack_tba,Q85774973,Krack,,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Krack_(film),2026-12-23
+maaveeran_tba,Q118465261,Maaveeran,,Q7296669,Ravi Teja,hero,cast,,,https://en.wikipedia.org/wiki/Maaveeran_(2023_film),2026-12-23
+premam_2015,Q19895421,Premam,2015,Q20081051,Sai Pallavi,heroine,cast,,,https://en.wikipedia.org/wiki/Premam,2026-12-23
+kali_2016,Q23013663,Kali,2016,Q20081051,Sai Pallavi,heroine,cast,,,https://en.wikipedia.org/wiki/Kali_(2016_film),2026-12-23
+fidaa_2017,Q26963071,Fidaa,2017,Q20081051,Sai Pallavi,heroine,cast,,,https://en.wikipedia.org/wiki/Fidaa,2026-12-23
+mca_2017,Q39071910,MCA,2017,Q20081051,Sai Pallavi,heroine,cast,,,https://en.wikipedia.org/wiki/Middle_Class_Abbayi,2026-12-23
+diya_2018,Q43259941,Diya,2018,Q20081051,Sai Pallavi,heroine,cast,,,https://en.wikipedia.org/wiki/Diya_(film),2026-12-23
+maari_2_2018,Q50819295,Maari 2,2018,Q20081051,Sai Pallavi,heroine,cast,,,https://en.wikipedia.org/wiki/Maari_2,2026-12-23
+padi_padi_leche_manasu_2018,Q48990426,Padi Padi Leche Manasu,2018,Q20081051,Sai Pallavi,heroine,cast,,,https://en.wikipedia.org/wiki/Padi_Padi_Leche_Manasu,2026-12-23
+athiran_2019,Q61797588,Athiran,2019,Q20081051,Sai Pallavi,heroine,cast,,,https://en.wikipedia.org/wiki/Athiran,2026-12-23
+paava_kadhaigal_2020,Q103662590,Paava Kadhaigal,2020,Q20081051,Sai Pallavi,heroine,cast,,,https://en.wikipedia.org/wiki/Paava_Kadhaigal,2026-12-23
+love_story_2021,Q85216610,Love Story,2021,Q20081051,Sai Pallavi,heroine,cast,,,https://en.wikipedia.org/wiki/Love_Story_(2021_film),2026-12-23
+shyam_singha_roy_2021,Q105081950,Shyam Singha Roy,2021,Q20081051,Sai Pallavi,heroine,cast,,,https://en.wikipedia.org/wiki/Shyam_Singha_Roy,2026-12-23
+gargi_2022,Q113028851,Gargi,2022,Q20081051,Sai Pallavi,heroine,cast,,,https://en.wikipedia.org/wiki/Gargi_(film),2026-12-23
+virata_parvam_2022,Q104199212,Virata Parvam,2022,Q20081051,Sai Pallavi,heroine,cast,,,https://en.wikipedia.org/wiki/Virata_Parvam,2026-12-23
+thandel_2025,Q131583972,Thandel,2025,Q20081051,Sai Pallavi,heroine,cast,,,https://en.wikipedia.org/wiki/Thandel,2026-12-23
+ramayana_rise_of_a_legend_2026,Q135196186,Ramayana: Rise of a Legend,2026,Q20081051,Sai Pallavi,heroine,cast,,,https://en.wikipedia.org/wiki/Ramayana_(2026_film),2026-12-23
+ramayana_part_2_2027,Q135393669,Ramayana: Part 2,2027,Q20081051,Sai Pallavi,heroine,cast,,,https://www.wikidata.org/wiki/Q135393669,2026-12-23
+amaran_tba,Q123119123,Amaran,,Q20081051,Sai Pallavi,heroine,cast,,,https://en.wikipedia.org/wiki/Amaran_(2024_film),2026-12-23
+inji_vellam_tba,Q141360106,Inji Vellam,,Q20081051,Sai Pallavi,heroine,cast,,,https://en.wikipedia.org/wiki/Inji_Vellam,2026-12-23
+baana_kaathadi_2010,Q4837163,Baana Kaathadi,2010,Q3520314,Samantha,heroine,cast,,,https://en.wikipedia.org/wiki/Baana_Kaathadi,2026-12-23
+ye_maaya_chesave_2010,Q8050748,Ye Maaya Chesave,2010,Q3520314,Samantha,heroine,cast,,,https://en.wikipedia.org/wiki/Ye_Maaya_Chesave,2026-12-23
+dookudu_2011,Q3766013,Dookudu,2011,Q3520314,Samantha,heroine,cast,,,https://en.wikipedia.org/wiki/Dookudu,2026-12-23
+eega_2012,Q3234794,Eega,2012,Q3520314,Samantha,heroine,cast,,,https://en.wikipedia.org/wiki/Eega,2026-12-23
+ekk_deewana_tha_2012,Q285118,Ekk Deewana Tha,2012,Q3520314,Samantha,heroine,cast,,,https://en.wikipedia.org/wiki/Ekk_Deewana_Tha,2026-12-23
+my_heart_s_gone_somewhere_2012,Q260038,My heart's gone somewhere,2012,Q3520314,Samantha,heroine,cast,,,https://en.wikipedia.org/wiki/Yeto_Vellipoyindhi_Manasu,2026-12-23
+neethaane_en_ponvasantham_2012,Q3473364,Neethaane En Ponvasantham,2012,Q3520314,Samantha,heroine,cast,,,https://en.wikipedia.org/wiki/Neethaane_En_Ponvasantham,2026-12-23
+attarintiki_daredi_2013,Q15286542,Attarintiki Daredi,2013,Q3520314,Samantha,heroine,cast,,,https://en.wikipedia.org/wiki/Attarintiki_Daredi,2026-12-23
+jabardasth_2013,Q17058423,Jabardasth,2013,Q3520314,Samantha,heroine,cast,,,https://en.wikipedia.org/wiki/Jabardasth_(film),2026-12-23
+ramayya_vasthavayya_2013,Q5657915,Ramayya Vasthavayya,2013,Q3520314,Samantha,heroine,cast,,,https://en.wikipedia.org/wiki/Ramayya_Vasthavayya,2026-12-23
+seethamma_vakitlo_sirimalle_chettu_2013,Q12080483,Seethamma Vakitlo Sirimalle Chettu,2013,Q3520314,Samantha,heroine,cast,,,https://en.wikipedia.org/wiki/Seethamma_Vakitlo_Sirimalle_Chettu,2026-12-23
+alludu_seenu_2014,Q16974667,Alludu Seenu,2014,Q3520314,Samantha,heroine,cast,,,https://en.wikipedia.org/wiki/Alludu_Seenu,2026-12-23
+anjaan_2014,Q16076231,Anjaan,2014,Q3520314,Samantha,heroine,cast,,,https://en.wikipedia.org/wiki/Anjaan_(2014_film),2026-12-23
+autonagar_surya_2014,Q4826756,Autonagar Surya,2014,Q3520314,Samantha,heroine,cast,,,https://en.wikipedia.org/wiki/Autonagar_Surya,2026-12-23
+kaththi_2014,Q15912574,Kaththi,2014,Q3520314,Samantha,heroine,cast,,,https://en.wikipedia.org/wiki/Kaththi,2026-12-23
+s_o_satyamurthy_2015,Q16254994,S/O Satyamurthy,2015,Q3520314,Samantha,heroine,cast,,,https://en.wikipedia.org/wiki/S/O_Satyamurthy,2026-12-23
+thanga_magan_2015,Q19899085,Thanga Magan,2015,Q3520314,Samantha,heroine,cast,,,https://en.wikipedia.org/wiki/Thanga_Magan_(2015_film),2026-12-23
+a_aa_anasuya_ramalingam_vs_anand_vihari_2016,Q21001650,A Aa - Anasuya Ramalingam Vs Anand Vihari,2016,Q3520314,Samantha,heroine,cast,,,https://en.wikipedia.org/wiki/A_Aa,2026-12-23
+assi_nabbe_poorey_sau_2016,Q4808840,Assi Nabbe Poorey Sau,2016,Q3520314,Samantha,heroine,cast,,,https://www.wikidata.org/wiki/Q4808840,2026-12-23
+brahmotsavam_2016,Q20058717,Brahmotsavam,2016,Q3520314,Samantha,heroine,cast,,,https://en.wikipedia.org/wiki/Brahmotsavam_(film),2026-12-23
+janatha_garage_2016,Q21647252,Janatha Garage,2016,Q3520314,Samantha,heroine,cast,,,https://en.wikipedia.org/wiki/Janatha_Garage,2026-12-23
+theri_2016,Q20814887,Theri,2016,Q3520314,Samantha,heroine,cast,,,https://en.wikipedia.org/wiki/Theri_(film),2026-12-23
+irumbu_thirai_2017,Q27962587,Irumbu Thirai,2017,Q3520314,Samantha,heroine,cast,,,https://en.wikipedia.org/wiki/Irumbu_Thirai_(2018_film),2026-12-23
+mersal_2017,Q30612603,Mersal,2017,Q3520314,Samantha,heroine,cast,,,https://en.wikipedia.org/wiki/Mersal,2026-12-23
+mahanati_2018,Q39048745,Mahanati,2018,Q3520314,Samantha,heroine,cast,Madhuravani,,https://en.wikipedia.org/wiki/Mahanati,2026-12-23
+rangasthalam_2018,Q29832413,Rangasthalam,2018,Q3520314,Samantha,heroine,cast,,,https://en.wikipedia.org/wiki/Rangasthalam,2026-12-23
+seema_raja_2018,Q48965009,Seema Raja,2018,Q3520314,Samantha,heroine,cast,,,https://en.wikipedia.org/wiki/Seemaraja,2026-12-23
+u_turn_2018,Q56275026,U Turn,2018,Q3520314,Samantha,heroine,cast,,,https://en.wikipedia.org/wiki/U_Turn_(2018_film),2026-12-23
+majili_2019,Q60738432,Majili,2019,Q3520314,Samantha,heroine,cast,,,https://en.wikipedia.org/wiki/Majili,2026-12-23
+o_baby_yentha_sakkagunnave_2019,Q60738056,O Baby! Yentha Sakkagunnave,2019,Q3520314,Samantha,heroine,cast,,,https://en.wikipedia.org/wiki/Oh!_Baby_(2019_film),2026-12-23
+jaanu_2020,Q81405504,Jaanu,2020,Q3520314,Samantha,heroine,cast,,,https://en.wikipedia.org/wiki/Jaanu_(2020_film),2026-12-23
+kushi_2023,Q112182731,Kushi,2023,Q3520314,Samantha,heroine,cast,,,https://en.wikipedia.org/wiki/Kushi_(2023_film),2026-12-23
+yashoda_tba,Q110351136,Yashoda,,Q3520314,Samantha,heroine,cast,,,https://en.wikipedia.org/wiki/Yashoda_(film),2026-12-23
+luck_2009,Q3932155,Luck,2009,Q331155,Shruti Haasan,heroine,cast,,,https://en.wikipedia.org/wiki/Luck_(2009_film),2026-12-23
+7aum_arivu_2011,Q3089385,7aum Arivu,2011,Q331155,Shruti Haasan,heroine,cast,,,https://en.wikipedia.org/wiki/7_Aum_Arivu,2026-12-23
+dil_toh_baccha_hai_ji_2011,Q5276646,Dil Toh Baccha Hai Ji,2011,Q331155,Shruti Haasan,heroine,cast,,,https://en.wikipedia.org/wiki/Dil_Toh_Baccha_Hai_Ji,2026-12-23
+oh_my_friend_2011,Q7080500,Oh My Friend,2011,Q331155,Shruti Haasan,heroine,cast,,,https://en.wikipedia.org/wiki/Oh_My_Friend,2026-12-23
+once_upon_a_warrior_2011,Q3473876,Once Upon a Warrior,2011,Q331155,Shruti Haasan,heroine,cast,,,https://en.wikipedia.org/wiki/Anaganaga_O_Dheerudu,2026-12-23
+3_2012,Q3524094,3,2012,Q331155,Shruti Haasan,heroine,cast,,,https://en.wikipedia.org/wiki/3_(2012_Indian_film),2026-12-23
+gabbar_singh_2012,Q5515292,Gabbar Singh,2012,Q331155,Shruti Haasan,heroine,cast,,,https://en.wikipedia.org/wiki/Gabbar_Singh_(film),2026-12-23
+balupu_2013,Q4279468,Balupu,2013,Q331155,Shruti Haasan,heroine,cast,,,https://en.wikipedia.org/wiki/Balupu,2026-12-23
+d_day_2013,Q5207081,D Day,2013,Q331155,Shruti Haasan,heroine,cast,,,https://en.wikipedia.org/wiki/D-Day_(2013_film),2026-12-23
+ramaiya_vasta_vaiya_2013,Q7288775,Ramaiya Vasta Vaiya,2013,Q331155,Shruti Haasan,heroine,cast,,,https://en.wikipedia.org/wiki/Ramaiya_Vastavaiya,2026-12-23
+race_gurram_2014,Q7278904,Race Gurram,2014,Q331155,Shruti Haasan,heroine,cast,,,https://en.wikipedia.org/wiki/Race_Gurram,2026-12-23
+yevadu_2014,Q8053079,Yevadu,2014,Q331155,Shruti Haasan,heroine,cast,,,https://en.wikipedia.org/wiki/Yevadu,2026-12-23
+gabbar_is_back_2015,Q2731368,Gabbar Is Back,2015,Q331155,Shruti Haasan,heroine,cast,,,https://en.wikipedia.org/wiki/Gabbar_Is_Back,2026-12-23
+puli_2015,Q18703181,Puli,2015,Q331155,Shruti Haasan,heroine,cast,,,https://en.wikipedia.org/wiki/Puli_(2015_film),2026-12-23
+srimanthudu_2015,Q18395078,Srimanthudu,2015,Q331155,Shruti Haasan,heroine,cast,,,https://en.wikipedia.org/wiki/Srimanthudu,2026-12-23
+vedhalam_2015,Q21010886,Vedhalam,2015,Q331155,Shruti Haasan,heroine,cast,,,https://en.wikipedia.org/wiki/Vedalam,2026-12-23
+rocky_handsome_2016,Q18170349,Rocky Handsome,2016,Q331155,Shruti Haasan,heroine,cast,,,https://en.wikipedia.org/wiki/Rocky_Handsome,2026-12-23
+behen_hogi_teri_2017,Q28753308,Behen Hogi Teri,2017,Q331155,Shruti Haasan,heroine,cast,,,https://en.wikipedia.org/wiki/Behen_Hogi_Teri,2026-12-23
+katamarayudu_2017,Q27590159,Katamarayudu,2017,Q331155,Shruti Haasan,heroine,cast,,,https://en.wikipedia.org/wiki/Katamarayudu,2026-12-23
+devi_2020,Q85756618,Devi,2020,Q331155,Shruti Haasan,heroine,cast,,,https://en.wikipedia.org/wiki/Devi_(2020_film),2026-12-23
+putham_pudhu_kaalai_2020,Q100421268,Putham Pudhu Kaalai,2020,Q331155,Shruti Haasan,heroine,cast,,,https://en.wikipedia.org/wiki/Putham_Pudhu_Kaalai,2026-12-23
+yaara_2020,Q97184307,Yaara,2020,Q331155,Shruti Haasan,heroine,cast,,,https://en.wikipedia.org/wiki/Yaara,2026-12-23
+laabam_2021,Q65065162,Laabam,2021,Q331155,Shruti Haasan,heroine,cast,,,https://en.wikipedia.org/wiki/Laabam,2026-12-23
+the_power_2021,Q105616541,The Power,2021,Q331155,Shruti Haasan,heroine,cast,,,https://en.wikipedia.org/wiki/The_Power_(2021_Indian_film),2026-12-23
+vakeel_saab_2021,Q96413414,Vakeel Saab,2021,Q331155,Shruti Haasan,heroine,cast,,,https://en.wikipedia.org/wiki/Vakeel_Saab,2026-12-23
+salaar_2023,Q106298596,Salaar,2023,Q331155,Shruti Haasan,heroine,cast,,,https://en.wikipedia.org/wiki/Salaar:_Part_1_%E2%80%93_Ceasefire,2026-12-23
+veera_simha_reddy_2023,Q111169473,Veera Simha Reddy,2023,Q331155,Shruti Haasan,heroine,cast,,,https://en.wikipedia.org/wiki/Veera_Simha_Reddy,2026-12-23
+waltair_veerayya_2023,Q113364967,Waltair Veerayya,2023,Q331155,Shruti Haasan,heroine,cast,,,https://en.wikipedia.org/wiki/Waltair_Veerayya,2026-12-23
+coolie_2025,Q127118132,Coolie,2025,Q331155,Shruti Haasan,heroine,cast,,,https://en.wikipedia.org/wiki/Coolie_(2025_film),2026-12-23
+dacoit_tba,Q123987197,Dacoit,,Q331155,Shruti Haasan,heroine,cast,,,https://en.wikipedia.org/wiki/Dacoit:_A_Love_Story,2026-12-23
+krack_tba,Q85774973,Krack,,Q331155,Shruti Haasan,heroine,cast,,,https://en.wikipedia.org/wiki/Krack_(film),2026-12-23
+raman_raghav_2_0_2016,Q21998253,Raman Raghav 2.0,2016,Q16234497,Sobhita Dhulipala,heroine,cast,,,https://en.wikipedia.org/wiki/Raman_Raghav_2.0,2026-12-23
+goodachari_2018,Q55612808,Goodachari,2018,Q16234497,Sobhita Dhulipala,heroine,cast,,,https://en.wikipedia.org/wiki/Goodachari,2026-12-23
+moothon_2018,Q29018075,Moothon,2018,Q16234497,Sobhita Dhulipala,heroine,cast,,,https://en.wikipedia.org/wiki/Moothon,2026-12-23
+kurup_2021,Q105102350,Kurup,2021,Q16234497,Sobhita Dhulipala,heroine,cast,,,https://en.wikipedia.org/wiki/Kurup_(film),2026-12-23
+major_2021,Q104608137,Major,2021,Q16234497,Sobhita Dhulipala,heroine,cast,,,https://en.wikipedia.org/wiki/Major_(film),2026-12-23
+ponniyin_selvan_i_2022,Q108940413,Ponniyin Selvan: I,2022,Q16234497,Sobhita Dhulipala,heroine,cast,,,https://en.wikipedia.org/wiki/Ponniyin_Selvan:_I,2026-12-23
+ponniyin_selvan_ii_2023,Q117810920,Ponniyin Selvan: II,2023,Q16234497,Sobhita Dhulipala,heroine,cast,,,https://en.wikipedia.org/wiki/Ponniyin_Selvan:_II,2026-12-23
+monkey_man_2024,Q105952623,Monkey Man,2024,Q16234497,Sobhita Dhulipala,heroine,cast,,,https://en.wikipedia.org/wiki/Monkey_Man_(film),2026-12-23
+bharaate_2019,Q71147613,Bharaate,2019,Q99263775,Sreeleela,heroine,cast,,,https://en.wikipedia.org/wiki/Bharaate,2026-12-23
+by_two_love_2022,Q111450268,By Two Love,2022,Q99263775,Sreeleela,heroine,cast,,,https://en.wikipedia.org/wiki/By_Two_Love,2026-12-23
+aadikeshava_2023,Q123529318,Aadikeshava,2023,Q99263775,Sreeleela,heroine,cast,,,https://en.wikipedia.org/wiki/Aadikeshava,2026-12-23
+bhagavanth_kesari_2023,Q119625131,Bhagavanth Kesari,2023,Q99263775,Sreeleela,heroine,cast,,,https://en.wikipedia.org/wiki/Bhagavanth_Kesari,2026-12-23
+kurchi_madathapetti_2023,Q124331992,Kurchi Madathapetti,2023,Q99263775,Sreeleela,heroine,cast,,dancer,https://www.wikidata.org/wiki/Q124331992,2026-12-23
+skanda_2023,Q121094718,Skanda,2023,Q99263775,Sreeleela,heroine,cast,,,https://en.wikipedia.org/wiki/Skanda_(film),2026-12-23
+pushpa_2_the_rule_2024,Q112083510,Pushpa 2: The Rule,2024,Q99263775,Sreeleela,heroine,cast,,,https://en.wikipedia.org/wiki/Pushpa_2:_The_Rule,2026-12-23
+junior_2025_film_2025,Q135333846,Junior (2025 film),2025,Q99263775,Sreeleela,heroine,cast,,,https://en.wikipedia.org/wiki/Junior_(2025_film),2026-12-23
+dhamaka_tba,Q110895691,Dhamaka,,Q99263775,Sreeleela,heroine,cast,,,https://en.wikipedia.org/wiki/Dhamaka_(2022_film),2026-12-23
+guntur_kaaram_tba,Q109701344,Guntur Kaaram,,Q99263775,Sreeleela,heroine,cast,,,https://en.wikipedia.org/wiki/Guntur_Kaaram,2026-12-23
+james_tba,Q96384107,James,,Q99263775,Sreeleela,heroine,cast,,,https://en.wikipedia.org/wiki/James_(2022_film),2026-12-23
+kiss_tba,Q85774609,Kiss,,Q99263775,Sreeleela,heroine,cast,,,https://en.wikipedia.org/wiki/Kiss_(2019_film),2026-12-23
+parasakthi_tba,Q131445677,Parasakthi,,Q99263775,Sreeleela,heroine,cast,,,https://en.wikipedia.org/wiki/Parasakthi_(2026_film),2026-12-23
+robinhood_tba,Q131433769,Robinhood,,Q99263775,Sreeleela,heroine,cast,,,https://en.wikipedia.org/wiki/Robinhood_(2025_film),2026-12-23
+chand_sa_roshan_chehra_2005,Q5070887,Chand Sa Roshan Chehra,2005,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Chand_Sa_Roshan_Chehra,2026-12-23
+sree_2005,Q7585776,Sree,2005,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Sree_(film),2026-12-23
+kedi_2006,Q6382606,Kedi,2006,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Kedi_(2006_film),2026-12-23
+happy_days_2007,Q5652625,Happy Days,2007,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Happy_Days_(2007_film),2026-12-23
+kalloori_2007,Q6353928,Kalloori,2007,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Kalloori,2026-12-23
+viyabari_2007,Q7937978,Viyabari,2007,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Viyabari,2026-12-23
+kalidasu_2008,Q6352549,Kalidasu,2008,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Kalidasu,2026-12-23
+netru_indru_naalai_2008,Q6999960,Netru Indru Naalai,2008,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Netru_Indru_Naalai_(2008_film),2026-12-23
+ananda_thandavam_2009,Q4751319,Ananda Thandavam,2009,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Ananda_Thandavam,2026-12-23
+ayan_2009,Q3521366,Ayan,2009,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Ayan_(film),2026-12-23
+konchem_ishtam_konchem_kashtam_2009,Q6428911,Konchem Ishtam Konchem Kashtam,2009,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Konchem_Ishtam_Konchem_Kashtam,2026-12-23
+padikathavan_2009,Q7123746,Padikathavan,2009,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Padikkadavan_(2009_film),2026-12-23
+thillalangadi_2010,Q7784179,Thillalangadi,2010,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Thillalangadi,2026-12-23
+100_love_2011,Q4545957,100% Love,2011,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/100%25_Love_(2011_film),2026-12-23
+badrinadh_2011,Q4841135,Badrinadh,2011,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Badrinath_(film),2026-12-23
+oosaravelli_2011,Q3764194,Oosaravelli,2011,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Oosaravelli,2026-12-23
+venghai_2011,Q11003376,Venghai,2011,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Venghai,2026-12-23
+cameraman_gangatho_rambabu_2012,Q5026025,Cameraman Gangatho Rambabu,2012,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Cameraman_Gangatho_Rambabu,2026-12-23
+endukante_premanta_2012,Q12992021,Endukante... Premanta!,2012,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Endukante_Premanta,2026-12-23
+rachcha_2012,Q3765055,Rachcha,2012,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Racha_(film),2026-12-23
+rebel_2012,Q7302019,Rebel,2012,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Rebel_(2012_film),2026-12-23
+himmatwala_2013,Q5765406,Himmatwala,2013,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Himmatwala_(2013_film),2026-12-23
+thadaka_2013,Q7708955,Thadaka,2013,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Tadakha,2026-12-23
+aagadu_2014,Q16057846,Aagadu,2014,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Aagadu,2026-12-23
+entertainment_2014,Q16249363,Entertainment,2014,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Entertainment_(2014_film),2026-12-23
+humshakals_2014,Q16249059,Humshakals,2014,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Humshakals,2026-12-23
+veeram_2014,Q12989335,Veeram,2014,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Veeram_(2014_film),2026-12-23
+baahubali_the_beginning_2015,Q13897247,Baahubali: The Beginning,2015,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Baahubali:_The_Beginning,2026-12-23
+oopiri_2016,Q19899083,Oopiri,2016,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Oopiri,2026-12-23
+ranveer_ching_returns_2016,Q30642739,Ranveer Ching Returns,2016,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Ranveer_Ching_Returns,2026-12-23
+baahubali_2_the_conclusion_2017,Q21001674,Baahubali 2: The Conclusion,2017,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Baahubali_2:_The_Conclusion,2026-12-23
+aa_bb_kk_2018,Q43302342,Aa Bb Kk,2018,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Aa_Bb_Kk,2026-12-23
+naa_nuvve_2018,Q48671498,Naa Nuvve,2018,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Naa_Nuvve,2026-12-23
+next_enti_2018,Q30642757,Next Enti,2018,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Next_Enti%3F,2026-12-23
+sketch_2018,Q30603391,Sketch,2018,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Sketch_(2018_film),2026-12-23
+f2_fun_and_frustration_2019,Q55611328,F2 – Fun and Frustration,2019,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/F2:_Fun_and_Frustration,2026-12-23
+khamoshi_2019,Q48672446,Khamoshi,2019,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Khamoshi_(2019_film),2026-12-23
+sye_raa_narasimha_reddy_2019,Q36801710,Sye Raa Narasimha Reddy,2019,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Sye_Raa_Narasimha_Reddy,2026-12-23
+sarileru_neekevvaru_2020,Q65052126,Sarileru Neekevvaru,2020,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Sarileru_Neekevvaru,2026-12-23
+f3_2022,Q105145336,F3,2022,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/F3_(film),2026-12-23
+plan_a_plan_b_2022,Q108122170,Plan A Plan B,2022,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Plan_A_Plan_B,2026-12-23
+jailer_2023,Q113625011,Jailer,2023,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Jailer_(2023_Tamil_film),2026-12-23
+lust_stories_2_2023,Q119133685,Lust Stories 2,2023,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Lust_Stories_2,2026-12-23
+sikandar_ka_muqaddar_2024,Q130632329,Sikandar Ka Muqaddar,2024,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Sikandar_Ka_Muqaddar,2026-12-23
+odela_2_2025,Q125137056,Odela 2,2025,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Odela_2,2026-12-23
+jailer_3_2026,Q133255153,Jailer 3,2026,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Jailer_2,2026-12-23
+o_romeo_2026,Q137783833,O'Romeo,2026,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/O%27Romeo,2026-12-23
+the_vvaan_force_of_the_forrest_2026,Q131102878,The Vvaan: Force of the Forrest,2026,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/The_Vvaan:_Force_of_the_Forrest,2026-12-23
+aranmanai_4_tba,Q124850102,Aranmanai 4,,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Aranmanai_4,2026-12-23
+bandra_tba,Q117842628,Bandra,,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/Bandra_(film),2026-12-23
+that_is_mahalakshmi_tba,Q43302309,That is Mahalakshmi,,Q151798,Tamannaah,heroine,cast,,,https://en.wikipedia.org/wiki/That_Is_Mahalakshmi,2026-12-23
+indra_2002,Q13637926,Indra,2002,Q27837994,Teja Sajja,hero,cast,,,https://en.wikipedia.org/wiki/Indra_(2002_film),2026-12-23
+adbhutham_2021,Q109941667,Adbhutham,2021,Q27837994,Teja Sajja,hero,cast,,,https://en.wikipedia.org/wiki/Adbhutham,2026-12-23
+ishq_2021,Q106608604,Ishq,2021,Q27837994,Teja Sajja,hero,cast,,,https://en.wikipedia.org/wiki/Ishq_(2021_film),2026-12-23
+hanu_man_2024,Q108940313,Hanu Man,2024,Q27837994,Teja Sajja,hero,cast,,,https://en.wikipedia.org/wiki/Hanu-Man,2026-12-23
+mirai_2025_film_2025,Q132794955,Mirai (2025 film),2025,Q27837994,Teja Sajja,hero,cast,,,https://en.wikipedia.org/wiki/Mirai_(2025_film),2026-12-23
+mounam_pesiyadhe_2002,Q3537002,Mounam Pesiyadhe,2002,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Mounam_Pesiyadhe,2026-12-23
+enakku_20_unakku_18_2003,Q5375177,Enakku 20 Unakku 18,2003,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Enakku_20_Unakku_18,2026-12-23
+saamy_2003,Q7395650,Saamy,2003,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Saamy,2026-12-23
+aayutha_ezhuthu_2004,Q2820123,Aayutha Ezhuthu,2004,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Aayutha_Ezhuthu,2026-12-23
+ghilli_2004,Q3104859,Ghilli,2004,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Ghilli,2026-12-23
+varsham_2004,Q7916121,Varsham,2004,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Varsham_(2004_film),2026-12-23
+aaru_2005,Q3534938,Aaru,2005,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Aaru_(film),2026-12-23
+allari_bullodu_2005,Q4731158,Allari Bullodu,2005,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Allari_Bullodu,2026-12-23
+athadu_2005,Q3568217,Athadu,2005,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Athadu,2026-12-23
+ji_2005,Q6191284,Ji,2005,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Ji_(film),2026-12-23
+nuvvostanante_nenoddantana_2005,Q3536188,Nuvvostanante Nenoddantana,2005,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Nuvvostanante_Nenoddantana,2026-12-23
+thirupaachi_2005,Q7785407,Thirupaachi,2005,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Thirupaachi,2026-12-23
+aathi_2006,Q3534623,Aathi,2006,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Aathi,2026-12-23
+pournami_2006,Q7235723,Pournami,2006,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Pournami_(film),2026-12-23
+sainikudu_2006,Q3764725,Sainikudu,2006,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Sainikudu,2026-12-23
+stalin_2006,Q7597248,Stalin,2006,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Stalin_(2006_film),2026-12-23
+unakkum_enakkum_2006,Q3411563,Unakkum Enakkum,2006,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Unakkum_Enakkum,2026-12-23
+aadavari_matalaku_arthale_verule_2007,Q2819997,Aadavari Matalaku Arthale Verule,2007,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Aadavari_Matalaku_Arthale_Verule,2026-12-23
+kireedam_2007,Q12976955,Kireedam,2007,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Kireedam_(2007_film),2026-12-23
+abhiyum_naanum_2008,Q4667488,Abhiyum Naanum,2008,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Abhiyum_Naanum_(film),2026-12-23
+bheema_2008,Q2900678,Bheema,2008,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Bheemaa,2026-12-23
+bujjigadu_2008,Q4986749,Bujjigadu,2008,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Bujjigadu,2026-12-23
+king_2008,Q12993439,King,2008,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/King_(2008_film),2026-12-23
+kuruvi_2008,Q3200631,Kuruvi,2008,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Kuruvi,2026-12-23
+sankham_2009,Q7418710,Sankham,2009,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Sankham,2026-12-23
+khatta_meetha_2010,Q6400953,Khatta Meetha,2010,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Khatta_Meetha_(2010_film),2026-12-23
+manmadan_ambu_2010,Q3286029,Manmadan Ambu,2010,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Manmadan_Ambu,2026-12-23
+namo_venkatesa_2010,Q6961976,Namo Venkatesa,2010,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Namo_Venkatesa,2026-12-23
+vinnaithaandi_varuvaayaa_2010,Q1861290,Vinnaithaandi Varuvaayaa,2010,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Vinnaithaandi_Varuvaayaa,2026-12-23
+mankatha_2011,Q3471920,Mankatha,2011,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Mankatha,2026-12-23
+teen_maar_2011,Q7694308,Teen Maar,2011,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Teen_Maar,2026-12-23
+bodyguard_2012,Q4937001,Bodyguard,2012,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Bodyguard_(2012_film),2026-12-23
+dammu_2012,Q5212696,Dammu,2012,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Dammu,2026-12-23
+endrendrum_punnagai_2013,Q5376616,Endrendrum Punnagai,2013,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Endrendrum_Punnagai,2026-12-23
+samar_2013,Q58118,Samar,2013,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Samar_(2013_film),2026-12-23
+power_2014_2,Q18170280,Power,2014,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Power_(2014_Kannada_film),2026-12-23
+thoongavanam_2015,Q20649971,Thoongavanam,2015,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Thoongaavanam,2026-12-23
+well_if_you_know_me_2015,Q17075564,"Well, If You Know Me",2015,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Yennai_Arindhaal,2026-12-23
+aranmanai_2_2016,Q20649238,Aranmanai 2,2016,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Aranmanai_2,2026-12-23
+mohini_2016,Q25209663,Mohini,2016,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Mohini_(2018_film),2026-12-23
+nayaki_2016,Q20900142,Nayaki,2016,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Nayaki,2026-12-23
+96_2017,Q30597974,'96,2017,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/%2796_(film),2026-12-23
+garjanai_2017,Q27962577,Garjanai,2017,Q2748513,Trisha,heroine,cast,,,https://www.wikidata.org/wiki/Q27962577,2026-12-23
+hey_jude_2018,Q39070927,Hey Jude,2018,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Hey_Jude_(film),2026-12-23
+petta_2019,Q56523863,Petta,2019,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Petta_(film),2026-12-23
+paramapadham_vilayattu_2021,Q63561837,Paramapadham Vilayattu,2021,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Paramapadham_Vilayattu,2026-12-23
+ponniyin_selvan_i_2022,Q108940413,Ponniyin Selvan: I,2022,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Ponniyin_Selvan:_I,2026-12-23
+raangi_2022,Q85795513,Raangi,2022,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Raangi,2026-12-23
+leo_2023,Q116536092,Leo,2023,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Leo_(2023_Indian_film),2026-12-23
+ponniyin_selvan_ii_2023,Q117810920,Ponniyin Selvan: II,2023,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Ponniyin_Selvan:_II,2026-12-23
+vidaa_muyarchi_2025,Q122931571,Vidaa Muyarchi,2025,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Vidaamuyarchi,2026-12-23
+1818_tba,Q28180356,1818,,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/1818_(film),2026-12-23
+bhogi_tba,Q21646174,Bhogi,,Q2748513,Trisha,heroine,cast,,,https://www.wikidata.org/wiki/Q21646174,2026-12-23
+good_bad_ugly_tba,Q125876210,Good Bad Ugly,,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Good_Bad_Ugly,2026-12-23
+identity_tba,Q130979739,Identity,,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Identity_(2025_film),2026-12-23
+karuppu_tba,Q131341662,Karuppu,,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Karuppu_(film),2026-12-23
+the_greatest_of_all_time_tba,Q122921080,The Greatest of All Time,,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/The_Greatest_of_All_Time,2026-12-23
+thug_life_tba,Q124040771,Thug Life,,Q2748513,Trisha,heroine,cast,,,https://en.wikipedia.org/wiki/Thug_Life_(2025_film),2026-12-23
+vishwambhara_tba,Q124301051,Vishwambhara,,Q2748513,Trisha,heroine,cast,,,https://www.wikidata.org/wiki/Q124301051,2026-12-23
+brahma_rudrulu_1986,Q4955503,Brahma Rudrulu,1986,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Brahma_Rudrulu,2026-12-23
+kaliyuga_pandavulu_1986,Q6353293,Kaliyuga Pandavulu,1986,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Kaliyuga_Pandavulu,2026-12-23
+ajeyudu_1987,Q4699713,Ajeyudu,1987,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Ajeyudu,2026-12-23
+bharatamlo_arjunudu_1987,Q4901169,Bharatamlo Arjunudu,1987,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Bharatamlo_Arjunudu,2026-12-23
+srinivasa_kalyanam_1987,Q7586453,Srinivasa Kalyanam,1987,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Srinivasa_Kalyanam_(1987_film),2026-12-23
+trimurtulu_1987,Q7842271,Trimurtulu,1987,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Trimurtulu,2026-12-23
+vijetha_vikram_1987,Q13009534,Vijetha Vikram,1987,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Vijetha_Vikram,2026-12-23
+brahma_puthrudu_1988,Q4955502,Brahma Puthrudu,1988,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Brahma_Puthrudu,2026-12-23
+raktha_tilakam_1988,Q17072471,Raktha Tilakam,1988,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Raktha_Tilakam,2026-12-23
+swarnakamalam_1988,Q7653907,Swarnakamalam,1988,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Swarnakamalam,2026-12-23
+varasudochhadu_1988,Q7915474,Varasudochhadu,1988,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Varasudochadu,2026-12-23
+dhruva_nakshatram_1989,Q5269822,Dhruva Nakshatram,1989,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Dhruva_Nakshatram_(1989_film),2026-12-23
+ontari_poratam_1989,Q7094572,Ontari Poratam,1989,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Ontari_Poratam,2026-12-23
+prema_1989,Q7240185,Prema,1989,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Prema_(1989_film),2026-12-23
+two_town_rowdy_1989,Q7859306,Two Town Rowdy,1989,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Two_Town_Rowdy,2026-12-23
+aggiramudu_1990,Q4692223,Aggiramudu,1990,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Aggiramudu,2026-12-23
+bobbili_raja_1990,Q4934669,Bobbili Raja,1990,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Bobbili_Raja,2026-12-23
+coolie_no_1_1991,Q5167486,Coolie No. 1,1991,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Coolie_No._1_(1991_film),2026-12-23
+kshana_kshanam_1991,Q6440774,Kshana Kshanam,1991,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Kshana_Kshanam,2026-12-23
+shatruvu_1991,Q13010368,Shatruvu,1991,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Sathruvu,2026-12-23
+surya_ips_1991,Q7647348,Surya IPS,1991,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Surya_IPS,2026-12-23
+chanti_1992,Q5072661,Chanti,1992,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Chanti_(1992_film),2026-12-23
+chinarayudu_1992,Q5100119,Chinarayudu,1992,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Chinarayudu,2026-12-23
+sundarakanda_1992,Q7639231,Sundarakanda,1992,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Sundarakanda_(1992_film),2026-12-23
+abbaigaru_1993,Q4663690,Abbaigaru,1993,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Abbayigaru,2026-12-23
+kondapalli_raja_1993,Q6428952,Kondapalli Raja,1993,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Kondapalli_Raja,2026-12-23
+muddula_priyudu_1994,Q6931622,Muddula Priyudu,1994,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Muddula_Priyudu,2026-12-23
+super_police_1994,Q7642649,Super Police,1994,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Super_Police,2026-12-23
+pokiri_raja_1995,Q7208663,Pokiri Raja,1995,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Pokiri_Raja,2026-12-23
+taqdeerwala_1995,Q11268900,Taqdeerwala,1995,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Taqdeerwala,2026-12-23
+dharma_chakram_1996,Q5269222,Dharma Chakram,1996,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Dharma_Chakram,2026-12-23
+intlo_illalu_vantintlo_priyuralu_1996,Q16249298,Intlo Illalu Vantintlo Priyuralu,1996,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Intlo_Illalu_Vantintlo_Priyuralu,2026-12-23
+pavithra_bandham_1996,Q4254248,Pavithra Bandham,1996,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Pavitra_Bandham,2026-12-23
+sahasa_veerudu_sagara_kanya_1996,Q7399534,Sahasa Veerudu Sagara Kanya,1996,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Sahasa_Veerudu_Sagara_Kanya,2026-12-23
+saradha_bullodu_1996,Q7421973,Saradha Bullodu,1996,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Sarada_Bullodu,2026-12-23
+chinnabbayi_1997,Q5101154,Chinnabbayi,1997,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Chinnabbayi,2026-12-23
+pellichesukundam_1997,Q7161567,Pellichesukundam,1997,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Pelli_Chesukundam,2026-12-23
+preminchukundam_raa_1997,Q7240408,Preminchukundam Raa,1997,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Preminchukundam_Raa,2026-12-23
+ganesh_1998,Q5520816,Ganesh,1998,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Ganesh_(1998_film),2026-12-23
+premante_idera_1998,Q7240220,Premante Idera,1998,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Premante_Idera,2026-12-23
+suryavamsam_1998,Q16254561,Suryavamsam,1998,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Suryavamsam_(1998_film),2026-12-23
+raja_1999,Q7285375,Raja,1999,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Raja_(1999_film),2026-12-23
+seenu_1999,Q7445923,Seenu,1999,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Seenu_(1999_film),2026-12-23
+jayam_manade_raa_2000,Q6167508,Jayam Manade Raa,2000,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Jayam_Manadera,2026-12-23
+kalisundam_raa_2000,Q6353191,Kalisundam Raa,2000,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Kalisundam_Raa,2026-12-23
+devi_putrudu_2001,Q5266961,Devi Putrudu,2001,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Devi_Putrudu,2026-12-23
+nuvvu_naaku_nachav_2001,Q7070655,Nuvvu Naaku Nachav,2001,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Nuvvu_Naaku_Nachav,2026-12-23
+gemini_2002,Q5530622,Gemini,2002,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Gemeni_(film),2026-12-23
+vasu_2002,Q7917007,Vasu,2002,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Vasu_(film),2026-12-23
+vasantham_2003,Q7916360,Vasantham,2003,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Vasantam,2026-12-23
+gharshana_2004,Q5555796,Gharshana,2004,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Gharshana,2026-12-23
+malliswari_2004,Q16343343,Malliswari,2004,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Malliswari_(2004_film),2026-12-23
+sankranthi_2005,Q7418748,Sankranthi,2005,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Sankranti_(film),2026-12-23
+subash_chandra_bose_2005,Q7630833,Subash Chandra Bose,2005,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Subash_Chandra_Bose_(film),2026-12-23
+lakshmi_2006,Q6479855,Lakshmi,2006,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Lakshmi_(2006_film),2026-12-23
+film_2006,Q126093784,థ్రిల్,2006,Q5208551,Venkatesh,hero,cast,,,https://www.wikidata.org/wiki/Q126093784,2026-12-23
+aadavari_matalaku_arthale_verule_2007,Q2819997,Aadavari Matalaku Arthale Verule,2007,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Aadavari_Matalaku_Arthale_Verule,2026-12-23
+tulasi_2007,Q7851970,Tulasi,2007,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Tulasi_(2007_film),2026-12-23
+chintakayala_ravi_2008,Q12996703,Chintakayala Ravi,2008,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Chintakayala_Ravi,2026-12-23
+eeenadu_2009,Q5347033,Eeenadu,2009,Q5208551,Venkatesh,hero,cast,,,https://www.wikidata.org/wiki/Q5347033,2026-12-23
+nagavalli_2010,Q13000859,Nagavalli,2010,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Nagavalli_(film),2026-12-23
+namo_venkatesa_2010,Q6961976,Namo Venkatesa,2010,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Namo_Venkatesa,2026-12-23
+bodyguard_2012,Q4937001,Bodyguard,2012,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Bodyguard_(2012_film),2026-12-23
+masala_2013,Q16251470,Masala,2013,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Masala_(2013_film),2026-12-23
+seethamma_vakitlo_sirimalle_chettu_2013,Q12080483,Seethamma Vakitlo Sirimalle Chettu,2013,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Seethamma_Vakitlo_Sirimalle_Chettu,2026-12-23
+shadow_2013,Q4242547,Shadow,2013,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Shadow_(2013_film),2026-12-23
+drushyam_2014,Q16248158,Drushyam,2014,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Drushyam,2026-12-23
+gopala_gopala_2015,Q17264867,Gopala Gopala,2015,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Gopala_Gopala_(2015_film),2026-12-23
+babu_bangaram_2016,Q21647254,Babu Bangaram,2016,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Babu_Bangaram,2026-12-23
+guru_2017,Q27959514,Guru,2017,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Guru_(2017_film),2026-12-23
+adithya_varma_2018,Q43259962,Adithya Varma,2018,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Adithya_Varma,2026-12-23
+f2_fun_and_frustration_2019,Q55611328,F2 – Fun and Frustration,2019,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/F2:_Fun_and_Frustration,2026-12-23
+venky_mama_2019,Q60738435,Venky Mama,2019,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Venky_Mama,2026-12-23
+f3_2022,Q105145336,F3,2022,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/F3_(film),2026-12-23
+kisi_ka_bhai_kisi_ki_jaan_2022,Q112161059,Kisi Ka Bhai Kisi Ki Jaan,2022,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Kisi_Ka_Bhai_Kisi_Ki_Jaan,2026-12-23
+saindhav_2023,Q119846447,Saindhav,2023,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Saindhav,2026-12-23
+sankranthiki_vasthunam_2025,Q131548050,Sankranthiki Vasthunam,2025,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Sankranthiki_Vasthunam,2026-12-23
+krack_tba,Q85774973,Krack,,Q5208551,Venkatesh,hero,cast,,,https://en.wikipedia.org/wiki/Krack_(film),2026-12-23
+yevade_subramanyam_2015,Q19776564,Yevade Subramanyam,2015,Q20090578,Vijay Deverakonda,hero,cast,,,https://en.wikipedia.org/wiki/Yevade_Subramanyam,2026-12-23
+dwaraka_2016,Q27591334,Dwaraka,2016,Q20090578,Vijay Deverakonda,hero,cast,,,https://en.wikipedia.org/wiki/Dwaraka_(film),2026-12-23
+pellichoopulu_2016,Q25999819,Pellichoopulu,2016,Q20090578,Vijay Deverakonda,hero,cast,,,https://en.wikipedia.org/wiki/Pelli_Choopulu,2026-12-23
+arjun_reddy_2017,Q28419404,Arjun Reddy,2017,Q20090578,Vijay Deverakonda,hero,cast,,,https://en.wikipedia.org/wiki/Arjun_Reddy,2026-12-23
+geetha_govindam_2018,Q55639773,Geetha Govindam,2018,Q20090578,Vijay Deverakonda,hero,cast,,,https://en.wikipedia.org/wiki/Geetha_Govindam,2026-12-23
+mahanati_2018,Q39048745,Mahanati,2018,Q20090578,Vijay Deverakonda,hero,cast,Antony,,https://en.wikipedia.org/wiki/Mahanati,2026-12-23
+nota_2018,Q56290706,Nota,2018,Q20090578,Vijay Deverakonda,hero,cast,,,https://en.wikipedia.org/wiki/NOTA_(film),2026-12-23
+taxiwala_2018,Q55642221,Taxiwala,2018,Q20090578,Vijay Deverakonda,hero,cast,,,https://en.wikipedia.org/wiki/Taxiwaala,2026-12-23
+ye_mantram_vesave_2018,Q43302514,Ye Mantram Vesave,2018,Q20090578,Vijay Deverakonda,hero,cast,,,https://en.wikipedia.org/wiki/Ye_Mantram_Vesave,2026-12-23
+jathi_ratnalu_2020,Q85770972,Jathi Ratnalu,2020,Q20090578,Vijay Deverakonda,hero,cast,,,https://en.wikipedia.org/wiki/Jathi_Ratnalu,2026-12-23
+world_famous_lover_2020,Q85218154,World Famous Lover,2020,Q20090578,Vijay Deverakonda,hero,cast,,,https://en.wikipedia.org/wiki/World_Famous_Lover,2026-12-23
+liger_2022,Q104904706,Liger,2022,Q20090578,Vijay Deverakonda,hero,cast,,,https://en.wikipedia.org/wiki/Liger_(film),2026-12-23
+kushi_2023,Q112182731,Kushi,2023,Q20090578,Vijay Deverakonda,hero,cast,,,https://en.wikipedia.org/wiki/Kushi_(2023_film),2026-12-23
+kalki_2898_ad_2024,Q112430183,Kalki 2898 AD,2024,Q20090578,Vijay Deverakonda,hero,cast,,,https://en.wikipedia.org/wiki/Kalki_2898_AD,2026-12-23
+kingdom_2025,Q132240259,Kingdom,2025,Q20090578,Vijay Deverakonda,hero,cast,,,https://en.wikipedia.org/wiki/Kingdom_(2025_film),2026-12-23

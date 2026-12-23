@@ -1,0 +1,204 @@
+name,role,coin_cost,tier,active
+Prabhas,hero,36,1,true
+Allu Arjun,hero,36,1,true
+Jr. NTR,hero,33,1,true
+Ram Charan,hero,33,1,true
+Mahesh Babu,hero,32,1,true
+Pawan Kalyan,hero,30,1,true
+Chiranjeevi,hero,28,1,true
+Balakrishna,hero,22,2,true
+Nani,hero,20,2,true
+Venkatesh,hero,20,2,true
+Nagarjuna,hero,19,2,true
+Vijay Deverakonda,hero,18,2,true
+Ravi Teja,hero,16,2,true
+Ram Pothineni,hero,15,2,true
+Teja Sajja,hero,15,2,true
+Naga Chaitanya,hero,14,2,true
+Siddhu Jonnalagadda,hero,13,3,true
+Naveen Polishetty,hero,13,3,true
+Sai Durgha Tej,hero,12,3,true
+Adivi Sesh,hero,12,3,true
+Nikhil Siddhartha,hero,12,3,true
+Nithiin,hero,11,3,true
+Varun Tej,hero,11,3,true
+Kalyan Ram,hero,11,3,true
+Vishwak Sen,hero,10,3,true
+Sharwanand,hero,10,3,true
+Gopichand,hero,10,3,true
+Akhil Akkineni,hero,10,3,true
+Sree Vishnu,hero,9,3,true
+Kiran Abbavaram,hero,9,3,true
+Bellamkonda Sreenivas,hero,8,3,true
+Sundeep Kishan,hero,8,3,true
+Priyadarshi,hero,8,3,true
+Naga Shaurya,hero,7,3,true
+Anand Deverakonda,hero,7,3,true
+Suhas,hero,7,3,true
+Raj Tarun,hero,6,3,true
+Santosh Sobhan,hero,6,3,true
+Rashmika Mandanna,heroine,25,1,true
+Sai Pallavi,heroine,25,1,true
+Anushka Shetty,heroine,22,1,true
+Samantha,heroine,22,1,true
+Nayanthara,heroine,22,2,true
+Mrunal Thakur,heroine,19,2,true
+Trisha,heroine,19,2,true
+Janhvi Kapoor,heroine,19,2,true
+Sreeleela,heroine,16,2,true
+Keerthy Suresh,heroine,16,2,true
+Shruti Haasan,heroine,15,2,true
+Pooja Hegde,heroine,14,2,true
+Kajal Aggarwal,heroine,14,2,true
+Tamannaah,heroine,14,2,true
+Meenakshi Chaudhary,heroine,13,2,true
+Krithi Shetty,heroine,11,2,true
+Sobhita Dhulipala,heroine,11,2,true
+Nidhhi Agerwal,heroine,10,2,true
+Anupama Parameswaran,heroine,12,3,true
+Aishwarya Rajesh,heroine,11,3,true
+Samyuktha,heroine,11,3,true
+Bhagyashri Borse,heroine,10,3,true
+Priyanka Mohan,heroine,10,3,true
+Raashii Khanna,heroine,10,3,true
+Vaishnavi Chaitanya,heroine,9,3,true
+Nivetha Thomas,heroine,9,3,true
+Nabha Natesh,heroine,8,3,true
+Ashika Ranganath,heroine,8,3,true
+Faria Abdullah,heroine,8,3,true
+Neha Shetty,heroine,8,3,true
+Ritu Varma,heroine,8,3,true
+Ketika Sharma,heroine,7,3,true
+Fahadh Faasil,villain,20,1,true
+Prakash Raj,villain,17,1,true
+Rana Daggubati,villain,17,1,true
+Jagapathi Babu,villain,15,1,true
+Vijay Sethupathi,villain,19,2,true
+Sanjay Dutt,villain,16,2,true
+Bobby Deol,villain,15,2,true
+S. J. Suryah,villain,15,2,true
+Saif Ali Khan,villain,14,2,true
+Sudeep,villain,13,2,true
+Sonu Sood,villain,11,2,true
+Rao Ramesh,villain,9,2,true
+Murali Sharma,villain,8,2,true
+Aadhi Pinisetty,villain,10,3,true
+Arjun Das,villain,9,3,true
+Sunil,villain,9,3,true
+Ravi Kishan,villain,9,3,true
+Ashutosh Rana,villain,9,3,true
+Srikanth Meka,villain,9,3,true
+Simha,villain,8,3,true
+Tarun Arora,villain,7,3,true
+Sampath Raj,villain,7,3,true
+Ajay,villain,7,3,true
+Vinay Rai,villain,7,3,true
+Kabir Duhan Singh,villain,6,3,true
+S. S. Rajamouli,director,36,1,true
+Sukumar,director,30,1,true
+Prashanth Neel,director,28,1,true
+Sandeep Reddy Vanga,director,26,1,true
+Nag Ashwin,director,25,1,true
+Trivikram,director,24,1,true
+Anil Ravipudi,director,20,2,true
+Sekhar Kammula,director,19,2,true
+Koratala Siva,director,18,2,true
+Boyapati Srinu,director,18,2,true
+Sujeeth,director,18,2,true
+Vamshi Paidipally,director,17,2,true
+Buchi Babu Sana,director,17,2,true
+Srikanth Odela,director,15,2,true
+Bobby Kolli,director,15,2,true
+Puri Jagannadh,director,14,2,true
+Harish Shankar,director,14,2,true
+Gowtam Tinnanuri,director,14,2,true
+Chandoo Mondeti,director,14,2,true
+Parasuram,director,13,2,true
+Prasanth Varma,director,18,3,true
+Hanu Raghavapudi,director,15,3,true
+Gopichand Malineni,director,14,3,true
+Venky Atluri,director,13,3,true
+Tharun Bhascker,director,12,3,true
+Vivek Athreya,director,12,3,true
+Krish Jagarlamudi,director,12,3,true
+Maruthi,director,11,3,true
+Sailesh Kolanu,director,11,3,true
+Venu Yeldandi,director,10,3,true
+Shouryuv,director,9,3,true
+Kalyan Krishna,director,8,3,true
+M. M. Keeravani,music,24,1,true
+Devi Sri Prasad,music,23,1,true
+Thaman S,music,22,1,true
+Anirudh Ravichander,music,22,1,true
+A. R. Rahman,music,24,2,true
+Santhosh Narayanan,music,16,2,true
+Mani Sharma,music,15,2,true
+Ravi Basrur,music,15,2,true
+G. V. Prakash Kumar,music,14,2,true
+Bheems Ceciroleo,music,13,2,true
+Mickey J. Meyer,music,12,2,true
+Hesham Abdul Wahab,music,12,2,true
+Gopi Sundar,music,10,2,true
+Vishal Chandrasekhar,music,11,3,true
+Ajaneesh Loknath,music,11,3,true
+Vivek Sagar,music,10,3,true
+Sam C. S.,music,10,3,true
+Leon James,music,9,3,true
+Sricharan Pakala,music,8,3,true
+Radhan,music,8,3,true
+Chaitan Bharadwaj,music,8,3,true
+Anup Rubens,music,8,3,true
+Vijai Bulganin,music,8,3,true
+Brahmanandam,comedian,10,1,true
+Vennela Kishore,comedian,8,1,true
+Satya,comedian,6,2,true
+Sunil,comedian,6,2,true
+Priyadarshi,comedian,5,2,true
+Ali,comedian,5,2,true
+Posani Krishna Murali,comedian,5,2,true
+Rahul Ramakrishna,comedian,4,2,true
+Srinivasa Reddy,comedian,4,2,true
+Prudhvi Raj,comedian,4,2,true
+Saptagiri,comedian,3,2,true
+Harsha Chemudu,comedian,4,3,true
+Abhinav Gomatam,comedian,4,3,true
+Hyper Aadi,comedian,4,3,true
+Sudigali Sudheer,comedian,4,3,true
+Sathyam Rajesh,comedian,4,3,true
+Raghu Babu,comedian,4,3,true
+Racha Ravi,comedian,3,3,true
+Getup Srinu,comedian,3,3,true
+Shakalaka Shankar,comedian,3,3,true
+Krishna Bhagavaan,comedian,3,3,true
+Ramya Krishnan,supporting,10,1,true
+Sathyaraj,supporting,9,1,true
+Prakash Raj,supporting,11,2,true
+Jagapathi Babu,supporting,10,2,true
+Rao Ramesh,supporting,8,2,true
+Rajendra Prasad,supporting,7,2,true
+Nassar,supporting,6,2,true
+Murali Sharma,supporting,6,2,true
+Revathi,supporting,6,2,true
+Nadhiya,supporting,6,2,true
+Khushbu,supporting,6,2,true
+Naresh,supporting,5,2,true
+Jayasudha,supporting,5,2,true
+Rohini,supporting,4,2,true
+Easwari Rao,supporting,4,2,true
+Saranya Ponvannan,supporting,4,2,true
+Varalaxmi Sarathkumar,supporting,7,3,true
+Sai Kumar,supporting,6,3,true
+Tanikella Bharani,supporting,5,3,true
+Brahmaji,supporting,5,3,true
+Sivaji,supporting,5,3,true
+Anasuya Bharadwaj,supporting,5,3,true
+Rajiv Kanakala,supporting,4,3,true
+Ajay Ghosh,supporting,4,3,true
+Subbaraju,supporting,4,3,true
+Indraja,supporting,4,3,true
+Tulasi,supporting,3,3,true
+Pragathi,supporting,3,3,true
+Surekha Vani,supporting,3,3,true
+Pavitra Lokesh,supporting,3,3,true
+Aamani,supporting,3,3,true
+Goparaju Ramana,supporting,3,3,true

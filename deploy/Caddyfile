@@ -1,0 +1,13 @@
+# Replace YOUR_DOMAIN with your real domain (DNS A/AAAA pointed at this VPS).
+# Caddy obtains and renews Let's Encrypt HTTPS certificates automatically.
+{$DOMAIN} {
+  encode zstd gzip
+
+  header {
+    Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+    -Server
+  }
+
+  # WebSocket upgrade and API/frontend go through nginx frontend container.
+  reverse_proxy frontend:80
+}

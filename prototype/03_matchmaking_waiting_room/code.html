@@ -1,0 +1,218 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TFI Yuvatha — Matchmaking</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cream': '#F6EBD4',
+        'light-card': '#FFF8EA',
+        'ink-brown': '#2A1410',
+        'muted-ink': '#5C403A',
+        'poster-red': '#B3261E',
+        'on-poster-red': '#FFF8EA',
+        'deep-teal': '#0E5E5C',
+        'on-deep-teal': '#FFF8EA',
+        'mustard': '#F2B11F',
+        'on-mustard': '#2A1410',
+        'success': '#0E5E5C',
+        'on-success': '#FFF8EA',
+        'error': '#B3261E',
+        'on-error': '#FFF8EA',
+        'light-primary': '#F2B11F',
+        'light-on-primary': '#2A1410',
+        'light-secondary': '#B3261E',
+        'light-on-secondary': '#FFF8EA',
+        'light-tertiary': '#0E5E5C',
+        'light-on-tertiary': '#FFF8EA',
+        'light-surface': '#F6EBD4',
+        'light-on-surface': '#2A1410',
+        'light-surface-container': '#FFF8EA',
+        'light-on-surface-container': '#2A1410',
+        'light-outline': '#2A1410',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Anton"', 'sans-serif'],
+        'headline': ['"Anton"', 'sans-serif'],
+        'title': ['"Hind Guntur"', 'sans-serif'],
+        'body': ['"Hind Guntur"', 'sans-serif'],
+        'label': ['"Hind Guntur"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '58px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg': ['44px', { lineHeight: '46px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '38px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-sm': ['22px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.75px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'poster-slam': '280ms',
+        'stamp-impact': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'poster-slam': '0ms',
+        'stamp-impact': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'poster-slam': 'cubic-bezier(0.2, 0, 0, 1)',
+        'stamp-impact': 'cubic-bezier(0.25, 1, 0.5, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Guntur:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .ink-shadow { box-shadow: 4px 4px 0 #2A1410; }
+    .ink-shadow-sm { box-shadow: 3px 3px 0 #2A1410; }
+    @keyframes reelPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    .anim-reel { animation: reelPulse 1.4s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-reel { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-mustard text-on-mustard font-body antialiased overflow-x-hidden">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-mustard flex flex-col justify-between p-gutter-lg border-x-2 border-ink-brown" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Strip -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <a href="../02_hero_select_cut_outs/code.html" class="min-h-[48px] px-gutter-md bg-light-card text-ink-brown border-2 border-ink-brown ink-shadow-sm inline-flex items-center gap-gutter-xs font-label uppercase" aria-label="Cancel matchmaking">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">CANCEL</span>
+      </a>
+      <span class="bg-ink-brown text-light-card px-gutter-md py-gutter-xs font-label text-label-sm uppercase tracking-wider" data-design-text-token="label-sm">WAITING FOR THE SHOW</span>
+    </header>
+
+    <!-- Center: Film Countdown Circle & Banter -->
+    <main class="flex-1 flex flex-col items-center justify-center gap-gutter-xl py-gutter-xl text-center">
+      <!-- Film Countdown Circle -->
+      <div class="anim-reel relative w-44 h-44 bg-light-card border-[4px] border-ink-brown rounded-full ink-shadow flex items-center justify-center">
+        <div class="w-36 h-36 border-2 border-dashed border-ink-brown rounded-full flex flex-col items-center justify-center">
+          <span id="reelNumber" class="font-headline text-display-xl uppercase leading-none text-ink-brown tabular-nums" data-design-text-token="display-xl">08</span>
+          <span class="font-label text-label-sm uppercase text-poster-red mt-gutter-xs" data-design-text-token="label-sm">REEL QUEUE</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm w-full">
+        <h1 class="font-headline text-display-lg uppercase text-ink-brown" data-design-text-token="display-lg">
+          FINDING YOUR RIVAL...
+        </h1>
+        <div class="bg-light-card border-2 border-ink-brown ink-shadow-sm px-gutter-md py-gutter-sm flex items-center gap-gutter-md text-left">
+          <img id="stateMeme" src="images/image_1.png" alt="Popcorn watcher cartoon fan" class="w-14 h-14 object-cover border-2 border-ink-brown shrink-0">
+          <p id="banterLine" class="font-body text-body-lg font-bold text-ink-brown" data-design-text-token="body-lg">
+            Nee range rival kosam chustunnam.
+          </p>
+        </div>
+      </div>
+
+      <!-- Queue Number on a Ticket -->
+      <article class="w-full bg-light-card border-2 border-ink-brown ink-shadow p-gutter-lg text-left">
+        <div class="flex items-center justify-between pb-gutter-sm border-b-2 border-dashed border-ink-brown mb-gutter-sm">
+          <span class="font-label text-label-sm uppercase text-muted-ink" data-design-text-token="label-sm">MATINEE ADMIT ONE</span>
+          <span class="font-label text-label-sm uppercase bg-poster-red text-on-poster-red px-gutter-sm py-gutter-xs" data-design-text-token="label-sm">PRABHAS SIDE</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="font-label text-label-sm uppercase text-muted-ink" data-design-text-token="label-sm">TICKET QUEUE NO.</p>
+            <p class="font-headline text-headline-lg tabular-nums text-ink-brown" data-design-text-token="headline-lg">#TFI-042</p>
+          </div>
+          <div class="text-right">
+            <p class="font-label text-label-sm uppercase text-muted-ink" data-design-text-token="label-sm">SHOW FORMAT</p>
+            <p class="font-headline text-headline-sm uppercase text-ink-brown" data-design-text-token="headline-sm">5 ROUNDS</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Interactive State Preview Switcher (for testing all 3 states) -->
+      <section aria-label="Matchmaking states" class="w-full flex flex-col gap-gutter-sm">
+        <p class="font-label text-label-sm uppercase text-ink-brown" data-design-text-token="label-sm">PREVIEW STATE</p>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <button type="button" data-state="searching" class="state-btn min-h-[48px] bg-ink-brown text-light-card border-2 border-ink-brown font-label text-label-sm uppercase px-gutter-xs">
+            <span data-design-text-token="label-sm">SEARCHING</span>
+          </button>
+          <button type="button" data-state="wait" class="state-btn min-h-[48px] bg-light-card text-ink-brown border-2 border-ink-brown font-label text-label-sm uppercase px-gutter-xs">
+            <span data-design-text-token="label-sm">LONG WAIT</span>
+          </button>
+          <button type="button" data-state="found" class="state-btn min-h-[48px] bg-light-card text-ink-brown border-2 border-ink-brown font-label text-label-sm uppercase px-gutter-xs">
+            <span data-design-text-token="label-sm">FOUND</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Action -->
+    <footer>
+      <a href="../04_face_off_title_card/code.html" class="min-h-[48px] w-full bg-poster-red text-on-poster-red border-2 border-ink-brown ink-shadow font-label uppercase inline-flex items-center justify-center gap-gutter-sm">
+        <span class="font-headline text-headline-sm uppercase" data-design-text-token="headline-sm">ENTER FACE-OFF</span>
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <script data-stitch-original-script="11e7a52b55eee4bc===../../images/cartoon_popcorn_watcher.jpg|||6adcff11180f799f===../../images/cartoon_sleeping_rival.jpg|||45debb5205d45db5===../../images/cartoon_whistling_fan.jpg">
+    (function () {
+      var lines = {
+        searching: { text: 'Nee range rival kosam chustunnam.', num: '08', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAQd5BMXQ5Ev7qIYNmXXSELoLeu6xD7mnY8GFd4mrQanqZWYbjKOuA33hWV_iaEAjhQHf96_ZtI9VK2lFjJUstFTB_VWfToYtbB7MIHyLqc_oKWQygl141dIyYLPv5euRi9tbPXsNth_DRCadndNEvSx9h7wEhULfNPZNCnLO1anTG9Kyi2kmjL66892RvTYLKS3y9OO9-TZl4Bjyca2Z1a2cR1wOIpjM3Re6h8angJ5UFhBEWS59v8LKMrg8VwHu3w' },
+        wait: { text: 'Konchem aagu, vasthunnadu.', num: '14', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBZDJCO0eKRk4ASUCAQL0SvlopD5Ao-jtYN7ScL0YTcNsiCk16OW9zi5ypOZoxXkjpKu3D0h1qImyNhXTQq2yxJaravsUaLk7U7QkQgSErDfq4dWyRzuHVThp1DeDw8W8H3-k8-Cz3yModxEcguQoNrWEuNFWbONk38xf5E0TL2_j5CTs_al18UUG6iyVijlnHcHFK19NCn5e2HVZc5LYHvz_xwaVyIktrNqiYGsOkaevw_xrTbYGNB49lFP_AaCT8' },
+        found: { text: 'Dorikadu.', num: '00', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBtakYU1KSngrPx-6wfm3U89AETOLqaFYzEkHFjLdl5nSwHvxu0m4RJ1Upyw7YwALTmpX-VJRo-jrN26QMBL9IR5TOOZo7MmzsTH3reeZm4kHjCW-6wIVfihFYXix0r_PlYeTd4sfHDu1BsM-4C0BEJu1BxLB0pxCe8UqFfa49l_xhYxKkpgERirlIiLQnSzhwmwoqUWKEfZQFwOtNgUlan5-dQGPtzpmJ4mhltJay-B8T95bNCFii19WFcl4cV' }
+      };
+      var btns = document.querySelectorAll('.state-btn');
+      var banter = document.getElementById('banterLine');
+      var reel = document.getElementById('reelNumber');
+      var meme = document.getElementById('stateMeme');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-state');
+          banter.textContent = lines[key].text;
+          reel.textContent = lines[key].num;
+          meme.src = lines[key].img;
+          btns.forEach(function (b) {
+            b.classList.remove('bg-ink-brown', 'text-light-card');
+            b.classList.add('bg-light-card', 'text-ink-brown');
+          });
+          btn.classList.remove('bg-light-card', 'text-ink-brown');
+          btn.classList.add('bg-ink-brown', 'text-light-card');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

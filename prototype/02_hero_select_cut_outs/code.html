@@ -1,0 +1,371 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TFI Yuvatha — Hero Select</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cream': '#F6EBD4',
+        'light-card': '#FFF8EA',
+        'ink-brown': '#2A1410',
+        'muted-ink': '#5C403A',
+        'poster-red': '#B3261E',
+        'on-poster-red': '#FFF8EA',
+        'deep-teal': '#0E5E5C',
+        'on-deep-teal': '#FFF8EA',
+        'mustard': '#F2B11F',
+        'on-mustard': '#2A1410',
+        'success': '#0E5E5C',
+        'on-success': '#FFF8EA',
+        'error': '#B3261E',
+        'on-error': '#FFF8EA',
+        'light-primary': '#F2B11F',
+        'light-on-primary': '#2A1410',
+        'light-secondary': '#B3261E',
+        'light-on-secondary': '#FFF8EA',
+        'light-tertiary': '#0E5E5C',
+        'light-on-tertiary': '#FFF8EA',
+        'light-surface': '#F6EBD4',
+        'light-on-surface': '#2A1410',
+        'light-surface-container': '#FFF8EA',
+        'light-on-surface-container': '#2A1410',
+        'light-outline': '#2A1410',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Anton"', 'sans-serif'],
+        'headline': ['"Anton"', 'sans-serif'],
+        'title': ['"Hind Guntur"', 'sans-serif'],
+        'body': ['"Hind Guntur"', 'sans-serif'],
+        'label': ['"Hind Guntur"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '58px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg': ['44px', { lineHeight: '46px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '38px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-sm': ['22px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.75px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'poster-slam': '280ms',
+        'stamp-impact': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'poster-slam': '0ms',
+        'stamp-impact': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'poster-slam': 'cubic-bezier(0.2, 0, 0, 1)',
+        'stamp-impact': 'cubic-bezier(0.25, 1, 0.5, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Guntur:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .ink-shadow { box-shadow: 4px 4px 0 #2A1410; }
+    .ink-shadow-sm { box-shadow: 3px 3px 0 #2A1410; }
+    .paper-grain {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    }
+  </style>
+</head>
+<body class="bg-cream text-ink-brown font-body antialiased overflow-x-hidden">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-cream paper-grain flex flex-col pb-[148px] border-x-2 border-ink-brown" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-light-card border-b-2 border-ink-brown px-gutter-lg py-gutter-md flex items-center justify-between">
+      <a href="../01_home_poster_wall/code.html" class="min-h-[48px] min-w-[48px] bg-cream border-2 border-ink-brown ink-shadow-sm inline-flex items-center justify-center" aria-label="Back to Home">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <span class="font-label text-label-sm uppercase bg-poster-red text-on-poster-red border border-ink-brown px-gutter-sm py-gutter-xs" data-design-text-token="label-sm">PICK YOUR CUT-OUT</span>
+    </header>
+
+    <main class="flex-1 px-gutter-lg pt-gutter-lg pb-gutter-xl flex flex-col gap-gutter-lg">
+      <section class="flex flex-col gap-gutter-sm">
+        <h1 class="font-headline text-display-lg uppercase text-ink-brown text-balance" data-design-text-token="display-lg">
+          WHOM DO YOU REPRESENT?
+        </h1>
+        <p class="font-body text-body-lg text-muted-ink border-l-4 border-poster-red pl-gutter-md" data-design-text-token="body-lg">
+          Nee hero evaro cheppu.
+        </p>
+      </section>
+
+      <!-- Oath Banner after picking a hero -->
+      <section aria-label="Hero oath" class="bg-light-card border-2 border-ink-brown ink-shadow-sm p-gutter-md flex items-center gap-gutter-md">
+        <img src="images/image_1.png" alt="Shocked uncle cartoon fan" class="w-14 h-14 object-cover border-2 border-ink-brown shrink-0">
+        <div class="min-w-0">
+          <p id="oathLine" class="font-body text-body-lg font-bold text-ink-brown" data-design-text-token="body-lg">
+            [username] ane nenu...
+          </p>
+          <p class="font-label text-label-sm uppercase text-muted-ink" data-design-text-token="label-sm">
+            Bharat Ane Nenu
+          </p>
+        </div>
+      </section>
+
+      <!-- Two-Column Hero Posters -->
+      <section aria-label="Hero cut-outs" class="grid grid-cols-2 gap-gutter-md" id="heroGrid">
+        <!-- 1. Prabhas (Selected by default) -->
+        <button type="button" data-hero="PRABHAS" class="hero-card text-left bg-mustard text-on-mustard border-[3px] border-ink-brown ink-shadow p-gutter-md flex flex-col justify-between transition-transform duration-state-change active:translate-x-[2px] active:translate-y-[2px]">
+          <div class="flex items-center justify-between mb-gutter-sm">
+            <span class="font-label text-label-sm uppercase bg-ink-brown text-light-card px-gutter-xs py-gutter-xs tabular-nums" data-design-text-token="label-sm">#01</span>
+            <span class="font-label text-label-sm uppercase bg-poster-red text-on-poster-red border border-ink-brown px-gutter-xs py-gutter-xs" data-design-text-token="label-sm">SELECTED</span>
+          </div>
+          <div class="bg-light-card text-ink-brown border-2 border-ink-brown rounded-t-full pt-gutter-md pb-gutter-sm px-gutter-xs text-center mb-gutter-sm">
+            <span class="font-headline text-headline-lg uppercase" data-design-text-token="headline-lg">PRB</span>
+          </div>
+          <div>
+            <h2 class="font-headline text-headline-sm uppercase leading-tight" data-design-text-token="headline-sm">PRABHAS</h2>
+            <p class="font-label text-label-sm uppercase text-ink-brown" data-design-text-token="label-sm">REBEL STAR</p>
+            <p class="font-body text-body-md text-ink-brown tabular-nums mt-gutter-xs pt-gutter-xs border-t border-dashed border-ink-brown" data-design-text-token="body-md">42.8K Fans</p>
+          </div>
+        </button>
+
+        <!-- 2. Jr. NTR -->
+        <button type="button" data-hero="JR. NTR" class="hero-card text-left bg-light-card text-ink-brown border-2 border-ink-brown ink-shadow-sm p-gutter-md flex flex-col justify-between transition-transform duration-state-change active:translate-x-[2px] active:translate-y-[2px]">
+          <div class="flex items-center justify-between mb-gutter-sm">
+            <span class="font-label text-label-sm uppercase bg-cream border border-ink-brown px-gutter-xs py-gutter-xs tabular-nums" data-design-text-token="label-sm">#02</span>
+          </div>
+          <div class="bg-cream text-ink-brown border-2 border-ink-brown rounded-t-full pt-gutter-md pb-gutter-sm px-gutter-xs text-center mb-gutter-sm">
+            <span class="font-headline text-headline-lg uppercase" data-design-text-token="headline-lg">NTR</span>
+          </div>
+          <div>
+            <h2 class="font-headline text-headline-sm uppercase leading-tight" data-design-text-token="headline-sm">JR. NTR</h2>
+            <p class="font-label text-label-sm uppercase text-deep-teal" data-design-text-token="label-sm">MAN OF MASSES</p>
+            <p class="font-body text-body-md text-muted-ink tabular-nums mt-gutter-xs pt-gutter-xs border-t border-dashed border-ink-brown" data-design-text-token="body-md">39.4K Fans</p>
+          </div>
+        </button>
+
+        <!-- 3. Ram Charan -->
+        <button type="button" data-hero="RAM CHARAN" class="hero-card text-left bg-light-card text-ink-brown border-2 border-ink-brown ink-shadow-sm p-gutter-md flex flex-col justify-between transition-transform duration-state-change active:translate-x-[2px] active:translate-y-[2px]">
+          <div class="flex items-center justify-between mb-gutter-sm">
+            <span class="font-label text-label-sm uppercase bg-cream border border-ink-brown px-gutter-xs py-gutter-xs tabular-nums" data-design-text-token="label-sm">#04</span>
+          </div>
+          <div class="bg-cream text-ink-brown border-2 border-ink-brown rounded-t-full pt-gutter-md pb-gutter-sm px-gutter-xs text-center mb-gutter-sm">
+            <span class="font-headline text-headline-lg uppercase" data-design-text-token="headline-lg">RC</span>
+          </div>
+          <div>
+            <h2 class="font-headline text-headline-sm uppercase leading-tight" data-design-text-token="headline-sm">RAM CHARAN</h2>
+            <p class="font-label text-label-sm uppercase text-poster-red" data-design-text-token="label-sm">MEGA POWER STAR</p>
+            <p class="font-body text-body-md text-muted-ink tabular-nums mt-gutter-xs pt-gutter-xs border-t border-dashed border-ink-brown" data-design-text-token="body-md">35.1K Fans</p>
+          </div>
+        </button>
+
+        <!-- 4. Allu Arjun -->
+        <button type="button" data-hero="ALLU ARJUN" class="hero-card text-left bg-light-card text-ink-brown border-2 border-ink-brown ink-shadow-sm p-gutter-md flex flex-col justify-between transition-transform duration-state-change active:translate-x-[2px] active:translate-y-[2px]">
+          <div class="flex items-center justify-between mb-gutter-sm">
+            <span class="font-label text-label-sm uppercase bg-cream border border-ink-brown px-gutter-xs py-gutter-xs tabular-nums" data-design-text-token="label-sm">#03</span>
+          </div>
+          <div class="bg-cream text-ink-brown border-2 border-ink-brown rounded-t-full pt-gutter-md pb-gutter-sm px-gutter-xs text-center mb-gutter-sm">
+            <span class="font-headline text-headline-lg uppercase" data-design-text-token="headline-lg">AA</span>
+          </div>
+          <div>
+            <h2 class="font-headline text-headline-sm uppercase leading-tight" data-design-text-token="headline-sm">ALLU ARJUN</h2>
+            <p class="font-label text-label-sm uppercase text-deep-teal" data-design-text-token="label-sm">ICON STAR</p>
+            <p class="font-body text-body-md text-muted-ink tabular-nums mt-gutter-xs pt-gutter-xs border-t border-dashed border-ink-brown" data-design-text-token="body-md">37.6K Fans</p>
+          </div>
+        </button>
+
+        <!-- 5. Mahesh Babu -->
+        <button type="button" data-hero="MAHESH BABU" class="hero-card text-left bg-light-card text-ink-brown border-2 border-ink-brown ink-shadow-sm p-gutter-md flex flex-col justify-between transition-transform duration-state-change active:translate-x-[2px] active:translate-y-[2px]">
+          <div class="flex items-center justify-between mb-gutter-sm">
+            <span class="font-label text-label-sm uppercase bg-cream border border-ink-brown px-gutter-xs py-gutter-xs tabular-nums" data-design-text-token="label-sm">#05</span>
+          </div>
+          <div class="bg-cream text-ink-brown border-2 border-ink-brown rounded-t-full pt-gutter-md pb-gutter-sm px-gutter-xs text-center mb-gutter-sm">
+            <span class="font-headline text-headline-lg uppercase" data-design-text-token="headline-lg">MB</span>
+          </div>
+          <div>
+            <h2 class="font-headline text-headline-sm uppercase leading-tight" data-design-text-token="headline-sm">MAHESH BABU</h2>
+            <p class="font-label text-label-sm uppercase text-poster-red" data-design-text-token="label-sm">SUPER STAR</p>
+            <p class="font-body text-body-md text-muted-ink tabular-nums mt-gutter-xs pt-gutter-xs border-t border-dashed border-ink-brown" data-design-text-token="body-md">34.9K Fans</p>
+          </div>
+        </button>
+
+        <!-- 6. Pawan Kalyan -->
+        <button type="button" data-hero="PAWAN KALYAN" class="hero-card text-left bg-light-card text-ink-brown border-2 border-ink-brown ink-shadow-sm p-gutter-md flex flex-col justify-between transition-transform duration-state-change active:translate-x-[2px] active:translate-y-[2px]">
+          <div class="flex items-center justify-between mb-gutter-sm">
+            <span class="font-label text-label-sm uppercase bg-cream border border-ink-brown px-gutter-xs py-gutter-xs tabular-nums" data-design-text-token="label-sm">#06</span>
+          </div>
+          <div class="bg-cream text-ink-brown border-2 border-ink-brown rounded-t-full pt-gutter-md pb-gutter-sm px-gutter-xs text-center mb-gutter-sm">
+            <span class="font-headline text-headline-lg uppercase" data-design-text-token="headline-lg">PK</span>
+          </div>
+          <div>
+            <h2 class="font-headline text-headline-sm uppercase leading-tight" data-design-text-token="headline-sm">PAWAN KALYAN</h2>
+            <p class="font-label text-label-sm uppercase text-deep-teal" data-design-text-token="label-sm">POWER STAR</p>
+            <p class="font-body text-body-md text-muted-ink tabular-nums mt-gutter-xs pt-gutter-xs border-t border-dashed border-ink-brown" data-design-text-token="body-md">33.2K Fans</p>
+          </div>
+        </button>
+
+        <!-- 7. Chiranjeevi -->
+        <button type="button" data-hero="CHIRANJEEVI" class="hero-card text-left bg-light-card text-ink-brown border-2 border-ink-brown ink-shadow-sm p-gutter-md flex flex-col justify-between transition-transform duration-state-change active:translate-x-[2px] active:translate-y-[2px]">
+          <div class="flex items-center justify-between mb-gutter-sm">
+            <span class="font-label text-label-sm uppercase bg-cream border border-ink-brown px-gutter-xs py-gutter-xs tabular-nums" data-design-text-token="label-sm">#07</span>
+          </div>
+          <div class="bg-cream text-ink-brown border-2 border-ink-brown rounded-t-full pt-gutter-md pb-gutter-sm px-gutter-xs text-center mb-gutter-sm">
+            <span class="font-headline text-headline-lg uppercase" data-design-text-token="headline-lg">CHIRU</span>
+          </div>
+          <div>
+            <h2 class="font-headline text-headline-sm uppercase leading-tight" data-design-text-token="headline-sm">CHIRANJEEVI</h2>
+            <p class="font-label text-label-sm uppercase text-poster-red" data-design-text-token="label-sm">MEGA STAR</p>
+            <p class="font-body text-body-md text-muted-ink tabular-nums mt-gutter-xs pt-gutter-xs border-t border-dashed border-ink-brown" data-design-text-token="body-md">29.7K Fans</p>
+          </div>
+        </button>
+
+        <!-- 8. Balakrishna -->
+        <button type="button" data-hero="BALAKRISHNA" class="hero-card text-left bg-light-card text-ink-brown border-2 border-ink-brown ink-shadow-sm p-gutter-md flex flex-col justify-between transition-transform duration-state-change active:translate-x-[2px] active:translate-y-[2px]">
+          <div class="flex items-center justify-between mb-gutter-sm">
+            <span class="font-label text-label-sm uppercase bg-cream border border-ink-brown px-gutter-xs py-gutter-xs tabular-nums" data-design-text-token="label-sm">#08</span>
+          </div>
+          <div class="bg-cream text-ink-brown border-2 border-ink-brown rounded-t-full pt-gutter-md pb-gutter-sm px-gutter-xs text-center mb-gutter-sm">
+            <span class="font-headline text-headline-lg uppercase" data-design-text-token="headline-lg">NBK</span>
+          </div>
+          <div>
+            <h2 class="font-headline text-headline-sm uppercase leading-tight" data-design-text-token="headline-sm">BALAKRISHNA</h2>
+            <p class="font-label text-label-sm uppercase text-deep-teal" data-design-text-token="label-sm">NATASIMHAM</p>
+            <p class="font-body text-body-md text-muted-ink tabular-nums mt-gutter-xs pt-gutter-xs border-t border-dashed border-ink-brown" data-design-text-token="body-md">26.4K Fans</p>
+          </div>
+        </button>
+
+        <!-- 9. Nani -->
+        <button type="button" data-hero="NANI" class="hero-card text-left bg-light-card text-ink-brown border-2 border-ink-brown ink-shadow-sm p-gutter-md flex flex-col justify-between transition-transform duration-state-change active:translate-x-[2px] active:translate-y-[2px]">
+          <div class="flex items-center justify-between mb-gutter-sm">
+            <span class="font-label text-label-sm uppercase bg-cream border border-ink-brown px-gutter-xs py-gutter-xs tabular-nums" data-design-text-token="label-sm">#09</span>
+          </div>
+          <div class="bg-cream text-ink-brown border-2 border-ink-brown rounded-t-full pt-gutter-md pb-gutter-sm px-gutter-xs text-center mb-gutter-sm">
+            <span class="font-headline text-headline-lg uppercase" data-design-text-token="headline-lg">NANI</span>
+          </div>
+          <div>
+            <h2 class="font-headline text-headline-sm uppercase leading-tight" data-design-text-token="headline-sm">NANI</h2>
+            <p class="font-label text-label-sm uppercase text-poster-red" data-design-text-token="label-sm">NATURAL STAR</p>
+            <p class="font-body text-body-md text-muted-ink tabular-nums mt-gutter-xs pt-gutter-xs border-t border-dashed border-ink-brown" data-design-text-token="body-md">24.1K Fans</p>
+          </div>
+        </button>
+
+        <!-- 10. Ravi Teja -->
+        <button type="button" data-hero="RAVI TEJA" class="hero-card text-left bg-light-card text-ink-brown border-2 border-ink-brown ink-shadow-sm p-gutter-md flex flex-col justify-between transition-transform duration-state-change active:translate-x-[2px] active:translate-y-[2px]">
+          <div class="flex items-center justify-between mb-gutter-sm">
+            <span class="font-label text-label-sm uppercase bg-cream border border-ink-brown px-gutter-xs py-gutter-xs tabular-nums" data-design-text-token="label-sm">#10</span>
+          </div>
+          <div class="bg-cream text-ink-brown border-2 border-ink-brown rounded-t-full pt-gutter-md pb-gutter-sm px-gutter-xs text-center mb-gutter-sm">
+            <span class="font-headline text-headline-lg uppercase" data-design-text-token="headline-lg">RT</span>
+          </div>
+          <div>
+            <h2 class="font-headline text-headline-sm uppercase leading-tight" data-design-text-token="headline-sm">RAVI TEJA</h2>
+            <p class="font-label text-label-sm uppercase text-deep-teal" data-design-text-token="label-sm">MASS MAHARAJA</p>
+            <p class="font-body text-body-md text-muted-ink tabular-nums mt-gutter-xs pt-gutter-xs border-t border-dashed border-ink-brown" data-design-text-token="body-md">21.5K Fans</p>
+          </div>
+        </button>
+      </section>
+    </main>
+
+    <!-- Fixed Action Bar above Bottom Nav -->
+    <div class="fixed bottom-14 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-cream border-t-2 border-x-2 border-ink-brown px-gutter-lg py-gutter-sm z-20 flex items-center justify-between gap-gutter-sm">
+      <div class="min-w-0">
+        <p id="selectedLabel" class="font-headline text-headline-sm uppercase leading-tight text-ink-brown" data-design-text-token="headline-sm">YOU REPRESENT PRABHAS</p>
+      </div>
+      <a href="../03_matchmaking_waiting_room/code.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="min-h-[48px] px-gutter-lg py-gutter-sm bg-mustard text-on-mustard border-2 border-ink-brown ink-shadow-sm font-label uppercase shrink-0 inline-flex items-center justify-center transition-transform duration-state-change active:translate-x-[2px] active:translate-y-[2px]">
+        <span data-design-text-token="label-lg">FIND MY RIVAL</span>
+      </a>
+    </div>
+
+    <!-- Persistent Bottom Nav -->
+    <nav aria-label="Main navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-light-card border-t-2 border-x-2 border-ink-brown z-30">
+      <div class="grid grid-cols-5">
+        <a href="../01_home_poster_wall/code.html" class="min-h-[56px] bg-light-card text-ink-brown border-r-2 border-ink-brown flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+          <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Home</span>
+        </a>
+        <a href="../02_hero_select_cut_outs/code.html" aria-current="page" class="min-h-[56px] bg-mustard text-on-mustard border-r-2 border-ink-brown flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">swords</span>
+          <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Battle</span>
+        </a>
+        <a href="../09_studio_home_director_s_wall/code.html" class="min-h-[56px] bg-light-card text-ink-brown border-r-2 border-ink-brown flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">theaters</span>
+          <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Studio</span>
+        </a>
+        <a href="../07_rankings_box_office/code.html" class="min-h-[56px] bg-light-card text-ink-brown border-r-2 border-ink-brown flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">leaderboard</span>
+          <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Rankings</span>
+        </a>
+        <a href="../08_profile_history/code.html" class="min-h-[56px] bg-light-card text-ink-brown flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">confirmation_number</span>
+          <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Profile</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var cards = document.querySelectorAll('.hero-card');
+      var label = document.getElementById('selectedLabel');
+      var oathLine = document.getElementById('oathLine');
+      var oathMovie = oathLine ? oathLine.nextElementSibling : null;
+      cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          cards.forEach(function (c) {
+            c.classList.remove('bg-mustard', 'text-on-mustard', 'border-[3px]', 'ink-shadow');
+            c.classList.add('bg-light-card', 'text-ink-brown', 'border-2', 'ink-shadow-sm');
+            var tag = c.querySelector('[data-design-text-token="label-sm"].bg-poster-red');
+            if (tag) tag.remove();
+          });
+          card.classList.remove('bg-light-card', 'text-ink-brown', 'border-2', 'ink-shadow-sm');
+          card.classList.add('bg-mustard', 'text-on-mustard', 'border-[3px]', 'ink-shadow');
+          var topRow = card.querySelector('div');
+          var badge = document.createElement('span');
+          badge.className = 'font-label text-label-sm uppercase bg-poster-red text-on-poster-red border border-ink-brown px-gutter-xs py-gutter-xs';
+          badge.setAttribute('data-design-text-token', 'label-sm');
+          badge.textContent = 'SELECTED';
+          topRow.appendChild(badge);
+          var hero = card.getAttribute('data-hero');
+          label.textContent = 'YOU REPRESENT ' + hero;
+          if (oathLine) {
+            if (hero === 'BALAKRISHNA') {
+              oathLine.textContent = 'Jai Balayya!';
+              if (oathMovie) oathMovie.classList.add('hidden');
+            } else {
+              oathLine.textContent = '[username] ane nenu...';
+              if (oathMovie) oathMovie.classList.remove('hidden');
+            }
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

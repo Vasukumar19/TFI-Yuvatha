@@ -1,0 +1,307 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TFI Yuvatha — Studio Home</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cream': '#F6EBD4',
+        'light-card': '#FFF8EA',
+        'ink-brown': '#2A1410',
+        'muted-ink': '#5C403A',
+        'poster-red': '#B3261E',
+        'on-poster-red': '#FFF8EA',
+        'deep-teal': '#0E5E5C',
+        'on-deep-teal': '#FFF8EA',
+        'mustard': '#F2B11F',
+        'on-mustard': '#2A1410',
+        'success': '#0E5E5C',
+        'on-success': '#FFF8EA',
+        'error': '#B3261E',
+        'on-error': '#FFF8EA',
+        'light-primary': '#F2B11F',
+        'light-on-primary': '#2A1410',
+        'light-secondary': '#B3261E',
+        'light-on-secondary': '#FFF8EA',
+        'light-tertiary': '#0E5E5C',
+        'light-on-tertiary': '#FFF8EA',
+        'light-surface': '#F6EBD4',
+        'light-on-surface': '#2A1410',
+        'light-surface-container': '#FFF8EA',
+        'light-on-surface-container': '#2A1410',
+        'light-outline': '#2A1410',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Anton"', 'sans-serif'],
+        'headline': ['"Anton"', 'sans-serif'],
+        'title': ['"Hind Guntur"', 'sans-serif'],
+        'body': ['"Hind Guntur"', 'sans-serif'],
+        'label': ['"Hind Guntur"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '58px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg': ['44px', { lineHeight: '46px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '38px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-sm': ['22px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.75px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'poster-slam': '280ms',
+        'stamp-impact': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'poster-slam': '0ms',
+        'stamp-impact': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'poster-slam': 'cubic-bezier(0.2, 0, 0, 1)',
+        'stamp-impact': 'cubic-bezier(0.25, 1, 0.5, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Guntur:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .ink-shadow { box-shadow: 4px 4px 0 #2A1410; }
+    .ink-shadow-sm { box-shadow: 3px 3px 0 #2A1410; }
+    .paper-grain {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    }
+  </style>
+</head>
+<body class="bg-cream text-ink-brown font-body antialiased overflow-x-hidden">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-cream paper-grain flex flex-col border-x-2 border-ink-brown pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Theatre Strip -->
+    <header class="bg-poster-red text-on-poster-red border-b-2 border-ink-brown px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="bg-mustard text-on-mustard border border-ink-brown px-gutter-sm py-gutter-xs font-label text-label-sm uppercase" data-design-text-token="label-sm">FAN STUDIO</span>
+        <span class="font-headline text-headline-sm uppercase tracking-wide" data-design-text-token="headline-sm">TFI YUVATHA</span>
+      </div>
+      <span class="font-label text-label-sm uppercase tabular-nums" data-design-text-token="label-sm">184 CREATIONS</span>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-lg p-gutter-lg">
+
+      <!-- Director Headline -->
+      <section class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-display-xl uppercase leading-none text-ink-brown text-balance" data-design-text-token="display-xl">
+          DIRECTOR&#39;S WALL
+        </h1>
+        <p class="font-body text-body-lg font-bold text-poster-red" data-design-text-token="body-lg">
+          Ikkada nuvve director.
+        </p>
+      </section>
+
+      <!-- Large RELEASE CLASH Banner with Countdown -->
+      <a href="../16_release_clash_friday_box_office/code.html" class="block bg-mustard text-on-mustard border-[3px] border-ink-brown ink-shadow p-gutter-lg transition-transform duration-state-change active:translate-x-[2px] active:translate-y-[2px]">
+        <div class="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
+          <span class="bg-poster-red text-on-poster-red border border-ink-brown px-gutter-sm py-gutter-xs font-label text-label-sm uppercase" data-design-text-token="label-sm">FRIDAY EVENT</span>
+          <span class="bg-ink-brown text-light-card px-gutter-sm py-gutter-xs font-label text-label-sm uppercase tabular-nums" data-design-text-token="label-sm">04H 18M LEFT</span>
+        </div>
+        <div class="flex items-end justify-between gap-gutter-md">
+          <div>
+            <h2 class="font-headline text-display-lg uppercase leading-none text-ink-brown" data-design-text-token="display-lg">RELEASE CLASH</h2>
+            <p class="font-body text-body-md text-ink-brown mt-gutter-xs" data-design-text-token="body-md">Two fan films drop Friday. Vote for the real Housefull.</p>
+          </div>
+          <span class="min-h-[48px] px-gutter-md bg-ink-brown text-light-card border-2 border-ink-brown inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+          </span>
+        </div>
+      </a>
+
+      <!-- Six Poster Tiles for the Other Modes -->
+      <section aria-label="Studio modes" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md uppercase" data-design-text-token="headline-md">PICK YOUR UNIT</h2>
+          <span class="font-label text-label-sm uppercase text-muted-ink" data-design-text-token="label-sm">6 MODES</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+          <!-- 1. Dream Cast -->
+          <a href="../10_dream_cast_100_coin_budget/code.html" class="h-full bg-light-card border-2 border-ink-brown ink-shadow-sm p-gutter-md flex flex-col justify-between gap-gutter-sm transition-transform duration-state-change active:translate-x-[2px] active:translate-y-[2px]">
+            <div class="flex items-center justify-between">
+              <span class="bg-poster-red text-on-poster-red border border-ink-brown px-gutter-xs py-gutter-xs font-label text-label-sm uppercase" data-design-text-token="label-sm">100 COINS</span>
+              <span class="material-symbols-outlined text-title-lg text-ink-brown" aria-hidden="true">movie_filter</span>
+            </div>
+            <div>
+              <h3 class="font-headline text-headline-sm uppercase leading-tight" data-design-text-token="headline-sm">DREAM CAST</h3>
+              <p class="font-body text-body-md text-muted-ink mt-gutter-xs" data-design-text-token="body-md">Build a blockbuster cast &amp; print poster.</p>
+            </div>
+          </a>
+
+          <!-- 2. Fanbase Draft -->
+          <a href="../11_fanbase_draft_1v1_snake_pick/code.html" class="h-full bg-light-card border-2 border-ink-brown ink-shadow-sm p-gutter-md flex flex-col justify-between gap-gutter-sm transition-transform duration-state-change active:translate-x-[2px] active:translate-y-[2px]">
+            <div class="flex items-center justify-between">
+              <span class="bg-deep-teal text-on-deep-teal border border-ink-brown px-gutter-xs py-gutter-xs font-label text-label-sm uppercase" data-design-text-token="label-sm">1 VS 1</span>
+              <span class="material-symbols-outlined text-title-lg text-ink-brown" aria-hidden="true">style</span>
+            </div>
+            <div>
+              <h3 class="font-headline text-headline-sm uppercase leading-tight" data-design-text-token="headline-sm">FANBASE DRAFT</h3>
+              <p class="font-body text-body-md text-muted-ink mt-gutter-xs" data-design-text-token="body-md">Pick in turns before rival snatches it.</p>
+            </div>
+          </a>
+
+          <!-- 3. Dialogue Factory -->
+          <a href="../12_dialogue_factory_punch_writer/code.html" class="h-full bg-light-card border-2 border-ink-brown ink-shadow-sm p-gutter-md flex flex-col justify-between gap-gutter-sm transition-transform duration-state-change active:translate-x-[2px] active:translate-y-[2px]">
+            <div class="flex items-center justify-between">
+              <span class="bg-mustard text-on-mustard border border-ink-brown px-gutter-xs py-gutter-xs font-label text-label-sm uppercase" data-design-text-token="label-sm">80 CHARS</span>
+              <span class="material-symbols-outlined text-title-lg text-ink-brown" aria-hidden="true">edit_note</span>
+            </div>
+            <div>
+              <h3 class="font-headline text-headline-sm uppercase leading-tight" data-design-text-token="headline-sm">DIALOGUE FACTORY</h3>
+              <p class="font-body text-body-md text-muted-ink mt-gutter-xs" data-design-text-token="body-md">Write the punchline. Crowd votes.</p>
+            </div>
+          </a>
+
+          <!-- 4. Multiverse Casting -->
+          <a href="../13_multiverse_casting_hero_swap/code.html" class="h-full bg-light-card border-2 border-ink-brown ink-shadow-sm p-gutter-md flex flex-col justify-between gap-gutter-sm transition-transform duration-state-change active:translate-x-[2px] active:translate-y-[2px]">
+            <div class="flex items-center justify-between">
+              <span class="bg-ink-brown text-light-card border border-ink-brown px-gutter-xs py-gutter-xs font-label text-label-sm uppercase" data-design-text-token="label-sm">RECAST</span>
+              <span class="material-symbols-outlined text-title-lg text-ink-brown" aria-hidden="true">swap_horiz</span>
+            </div>
+            <div>
+              <h3 class="font-headline text-headline-sm uppercase leading-tight" data-design-text-token="headline-sm">MULTIVERSE CASTING</h3>
+              <p class="font-body text-body-md text-muted-ink mt-gutter-xs" data-design-text-token="body-md">Swap a classic hero &amp; defend it.</p>
+            </div>
+          </a>
+
+          <!-- 5. Flop Doctor -->
+          <a href="../14_flop_doctor_script_fix/code.html" class="h-full bg-light-card border-2 border-ink-brown ink-shadow-sm p-gutter-md flex flex-col justify-between gap-gutter-sm transition-transform duration-state-change active:translate-x-[2px] active:translate-y-[2px]">
+            <div class="flex items-center justify-between">
+              <span class="bg-deep-teal text-on-deep-teal border border-ink-brown px-gutter-xs py-gutter-xs font-label text-label-sm uppercase" data-design-text-token="label-sm">FIX IT</span>
+              <span class="material-symbols-outlined text-title-lg text-ink-brown" aria-hidden="true">medical_services</span>
+            </div>
+            <div>
+              <h3 class="font-headline text-headline-sm uppercase leading-tight" data-design-text-token="headline-sm">FLOP DOCTOR</h3>
+              <p class="font-body text-body-md text-muted-ink mt-gutter-xs" data-design-text-token="body-md">Rescue a bombed script in one fix.</p>
+            </div>
+          </a>
+
+          <!-- 6. Fan Court -->
+          <a href="../15_fan_court_mass_entry_trial/code.html" class="h-full bg-light-card border-2 border-ink-brown ink-shadow-sm p-gutter-md flex flex-col justify-between gap-gutter-sm transition-transform duration-state-change active:translate-x-[2px] active:translate-y-[2px]">
+            <div class="flex items-center justify-between">
+              <span class="bg-poster-red text-on-poster-red border border-ink-brown px-gutter-xs py-gutter-xs font-label text-label-sm uppercase" data-design-text-token="label-sm">TRIAL</span>
+              <span class="material-symbols-outlined text-title-lg text-ink-brown" aria-hidden="true">gavel</span>
+            </div>
+            <div>
+              <h3 class="font-headline text-headline-sm uppercase leading-tight" data-design-text-token="headline-sm">FAN COURT</h3>
+              <p class="font-body text-body-md text-muted-ink mt-gutter-xs" data-design-text-token="body-md">Settle mass debates before Judge Aunty.</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- My Creations Row -->
+      <section aria-label="My creations" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md uppercase" data-design-text-token="headline-md">MY CREATIONS</h2>
+          <span class="font-label text-label-sm uppercase text-muted-ink" data-design-text-token="label-sm">Banter ok. Abuse no.</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <article class="bg-light-card border-2 border-ink-brown ink-shadow-sm p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <span class="bg-mustard text-on-mustard border border-ink-brown px-gutter-xs py-gutter-xs font-label text-label-sm uppercase" data-design-text-token="label-sm">DREAM CAST</span>
+                <h3 class="font-headline text-headline-sm uppercase mt-gutter-xs" data-design-text-token="headline-sm">MASS JATHARA 2026</h3>
+                <p class="font-body text-body-md text-muted-ink" data-design-text-token="body-md">96/100 coins • 42 votes</p>
+              </div>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <button type="button" class="min-h-[48px] px-gutter-md bg-mustard text-on-mustard border-2 border-ink-brown font-label text-label-sm uppercase inline-flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">share</span>
+                  <span data-design-text-token="label-sm">SHARE</span>
+                </button>
+                <button type="button" class="min-h-[48px] px-gutter-sm bg-light-card text-ink-brown border-2 border-ink-brown font-label text-label-sm uppercase inline-flex items-center justify-center" aria-label="Report creation">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">flag</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-light-card border-2 border-ink-brown ink-shadow-sm p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <span class="bg-deep-teal text-on-deep-teal border border-ink-brown px-gutter-xs py-gutter-xs font-label text-label-sm uppercase" data-design-text-token="label-sm">DIALOGUE FACTORY</span>
+                <h3 class="font-headline text-headline-sm uppercase mt-gutter-xs" data-design-text-token="headline-sm">&#34;CHALLAN PETTAVU GAANI...&#34;</h3>
+                <p class="font-body text-body-md text-muted-ink" data-design-text-token="body-md">19 votes • Leading</p>
+              </div>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <button type="button" class="min-h-[48px] px-gutter-md bg-mustard text-on-mustard border-2 border-ink-brown font-label text-label-sm uppercase inline-flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">share</span>
+                  <span data-design-text-token="label-sm">SHARE</span>
+                </button>
+                <button type="button" class="min-h-[48px] px-gutter-sm bg-light-card text-ink-brown border-2 border-ink-brown font-label text-label-sm uppercase inline-flex items-center justify-center" aria-label="Report creation">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">flag</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Persistent 5-Tab Bottom Nav -->
+    <nav aria-label="Main navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-light-card border-t-2 border-x-2 border-ink-brown z-30">
+      <div class="grid grid-cols-5">
+        <a href="../01_home_poster_wall/code.html" class="min-h-[56px] bg-light-card text-ink-brown border-r-2 border-ink-brown flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+          <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Home</span>
+        </a>
+        <a href="../02_hero_select_cut_outs/code.html" class="min-h-[56px] bg-light-card text-ink-brown border-r-2 border-ink-brown flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">swords</span>
+          <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Battle</span>
+        </a>
+        <a href="../09_studio_home_director_s_wall/code.html" aria-current="page" class="min-h-[56px] bg-mustard text-on-mustard border-r-2 border-ink-brown flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">theaters</span>
+          <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Studio</span>
+        </a>
+        <a href="../07_rankings_box_office/code.html" class="min-h-[56px] bg-light-card text-ink-brown border-r-2 border-ink-brown flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">leaderboard</span>
+          <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Rankings</span>
+        </a>
+        <a href="../08_profile_history/code.html" class="min-h-[56px] bg-light-card text-ink-brown flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">confirmation_number</span>
+          <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Profile</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>
