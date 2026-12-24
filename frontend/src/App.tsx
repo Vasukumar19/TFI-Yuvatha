@@ -113,6 +113,7 @@ export function App() {
           <Route path="/studio/fan-court" element={<FanCourtPage />} />
           <Route path="/studio/fan-court/new" element={<CreateFanCourtPage />} />
           <Route path="/studio/buzz" element={<MovieBuzzPage />} />
+          <Route path="/studio/buzz/:movieId" element={<MovieBuzzPage />} />
           <Route path="/studio/dream-cast" element={<DreamCastPage />} />
           <Route path="/studio/draft" element={<FanbaseDraftPage />} />
           <Route path="/studio/draft/:id" element={<FanbaseDraftPage />} />

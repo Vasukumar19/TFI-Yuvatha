@@ -107,6 +107,7 @@ func (h *Handler) Register(api *gin.RouterGroup, requireAuth gin.HandlerFunc) {
 
 	// Movie Buzz: fan-submitted upcoming movies + interested/not-interested ranking.
 	api.GET("/buzz", h.PublicListMovieBuzz)
+	api.GET("/buzz/:id", h.PublicGetMovieBuzz)
 	api.POST("/buzz", requireAuth, auth.RequireSavedAccount(), h.SubmitMovieBuzz)
 	api.POST("/buzz/:id/vote", requireAuth, h.VoteMovieBuzz)
 	adm.GET("/buzz", h.AdminListMovieBuzz)
@@ -548,6 +549,15 @@ func (h *Handler) PublicListMovieBuzz(c *gin.Context) {
 		return
 	}
 	c.JSON(http.StatusOK, gin.H{"items": items})
+}
+
+func (h *Handler) PublicGetMovieBuzz(c *gin.Context) {
+	item, err := h.svc.GetMovieBuzz(c.Request.Context(), h.optionalUserID(c), c.Param("id"))
+	if err != nil {
+		writeErr(c, err)
+		return
+	}
+	c.JSON(http.StatusOK, item)
 }
 
 func (h *Handler) SubmitMovieBuzz(c *gin.Context) {

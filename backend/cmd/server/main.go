@@ -4,6 +4,8 @@ import (
 	"context"
 	"crypto/subtle"
 	"errors"
+	"fmt"
+	"html"
 	"log/slog"
 	"net/http"
 	"os"
@@ -229,8 +231,10 @@ func main() {
 	studioHandler := studio.NewHandler(studioSvc, authSvc)
 	studioHandler.SetRateLimiter(limiter)
 	studioHandler.Register(api, authHandler.RequireAuth())
+	var admSvc *admin.Service
 	if pgPool != nil {
-		admHandler := admin.NewHandler(admin.NewService(pgPool, modFilter))
+		admSvc = admin.NewService(pgPool, modFilter)
+		admHandler := admin.NewHandler(admSvc)
 		admHandler.SetRateLimiter(limiter)
 		admHandler.SetAuthService(authSvc)
 		admHandler.Register(api, authHandler.RequireAuth())
@@ -242,6 +246,7 @@ func main() {
 		api.GET("/dialogues", unavailAdm)
 		api.GET("/question-categories", unavailAdm)
 		api.GET("/buzz", unavailAdm)
+		api.GET("/buzz/:id", unavailAdm)
 	}
 
 	// Protected ops metrics endpoint (X-Metrics-Token header OR admin session).
@@ -265,6 +270,13 @@ func main() {
 	// Optional single-container SPA hosting (used on Render free tier so /, /api, and /ws share one origin).
 	if cfg.StaticDir != "" {
 		staticRoot := filepath.Clean(cfg.StaticDir)
+		indexHTMLPath := filepath.Join(staticRoot, "index.html")
+		indexTemplateBytes, _ := os.ReadFile(indexHTMLPath)
+		indexTemplate := string(indexTemplateBytes)
+		publicOrigin := "https://tfi-yuvatha.onrender.com"
+		if len(cfg.CORSAllowedOrigins) > 0 && cfg.CORSAllowedOrigins[0] != "" {
+			publicOrigin = strings.TrimRight(cfg.CORSAllowedOrigins[0], "/")
+		}
 		const spaCSP = "default-src 'self'; script-src 'self' https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com; frame-src https://accounts.google.com; connect-src 'self' ws: wss: https://accounts.google.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 		router.NoRoute(func(c *gin.Context) {
 			p := c.Request.URL.Path
@@ -291,7 +303,31 @@ func main() {
 			}
 			c.Header("Cache-Control", "no-cache")
 			c.Header("Content-Security-Policy", spaCSP)
-			c.File(filepath.Join(staticRoot, "index.html"))
+			if admSvc != nil && indexTemplate != "" && strings.HasPrefix(p, "/studio/buzz/") {
+				movieID := strings.TrimSuffix(strings.TrimPrefix(p, "/studio/buzz/"), "/")
+				if movieID != "" && !strings.Contains(movieID, "/") && len(movieID) <= 64 {
+					lookupCtx, cancel := context.WithTimeout(c.Request.Context(), 2*time.Second)
+					item, lookupErr := admSvc.GetMovieBuzz(lookupCtx, "", movieID)
+					cancel()
+					if lookupErr == nil && item != nil {
+						ogTitle := html.EscapeString(item.Title + " — Movie Buzz | TFI Yuvatha")
+						parts := []string{item.ReleaseLabel}
+						if item.LeadTag != nil && strings.TrimSpace(*item.LeadTag) != "" {
+							parts = append(parts, strings.TrimSpace(*item.LeadTag))
+						}
+						parts = append(parts, fmt.Sprintf("%d Interested · %d Not Interested. Vote on TFI Yuvatha!", item.InterestedCount, item.NotInterestedCount))
+						ogDesc := html.EscapeString(strings.Join(parts, " • "))
+						ogURL := html.EscapeString(publicOrigin + "/studio/buzz/" + item.ID)
+						patched := strings.Replace(indexTemplate, `<meta property="og:title" content="TFI Yuvatha" />`, `<meta property="og:title" content="`+ogTitle+`" />`, 1)
+						patched = strings.Replace(patched, `<meta property="og:description" content="Telugu cinema 1v1 quiz battles, daily trivia show, fanbase rankings, and Fan Studio." />`, `<meta property="og:description" content="`+ogDesc+`" />`, 1)
+						patched = strings.Replace(patched, `<meta property="og:url" content="https://tfi-yuvatha.onrender.com/" />`, `<meta property="og:url" content="`+ogURL+`" />`, 1)
+						patched = strings.Replace(patched, `<title>TFI Yuvatha</title>`, `<title>`+ogTitle+`</title>`, 1)
+						c.Data(http.StatusOK, "text/html; charset=utf-8", []byte(patched))
+						return
+					}
+				}
+			}
+			c.File(indexHTMLPath)
 		})
 	}
 

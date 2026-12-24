@@ -234,6 +234,8 @@ export const adminApi = {
   // Movie Buzz
   listMovieBuzz: (sort: 'ranked' | 'newest' = 'ranked') =>
     req<{ items: MovieBuzzItem[] }>(`/api/v1/buzz?sort=${sort}`),
+  getMovieBuzz: (id: string) =>
+    req<MovieBuzzItem>(`/api/v1/buzz/${encodeURIComponent(id)}`),
   submitMovieBuzz: (b: { title: string; releaseLabel: string; leadTag?: string; pitch?: string }) =>
     req<MovieBuzzItem>('/api/v1/buzz', { method: 'POST', body: JSON.stringify(b) }),
   voteMovieBuzz: (id: string, vote: MovieBuzzVote) =>

@@ -332,11 +332,20 @@ func TestAdminSecuritySnapshotsAndAudit(t *testing.T) {
 	if w := do("GET", "/api/v1/buzz", "", nil); strings.Contains(w.Body.String(), "TEST_Buzz_Alpha") {
 		t.Fatalf("pending buzz leaked publicly")
 	}
+	if w := do("GET", "/api/v1/buzz/"+b1.ID, "", nil); w.Code != 404 {
+		t.Fatalf("pending buzz detail expected 404, got %d", w.Code)
+	}
+	if w := do("GET", "/api/v1/buzz/not-a-uuid", "", nil); w.Code != 404 {
+		t.Fatalf("invalid buzz detail expected 404, got %d", w.Code)
+	}
 	if w := do("POST", "/api/v1/buzz/"+b1.ID+"/vote", tGuest, map[string]any{"vote": "interested"}); w.Code != 404 {
 		t.Fatalf("voting pending buzz expected 404, got %d", w.Code)
 	}
 	if w := do("PATCH", "/api/v1/admin/buzz/"+b1.ID, tAdmin, map[string]any{"status": "approved", "reason": "ok"}); w.Code != 200 {
 		t.Fatalf("approve buzz failed: %d %s", w.Code, w.Body.String())
+	}
+	if w := do("GET", "/api/v1/buzz/"+b1.ID, "", nil); w.Code != 200 || !strings.Contains(w.Body.String(), "TEST_Buzz_Alpha") {
+		t.Fatalf("approved buzz detail failed: %d %s", w.Code, w.Body.String())
 	}
 	wb2 := do("POST", "/api/v1/buzz", tAdmin, map[string]any{"title": "TEST_Buzz_Beta", "releaseLabel": "Sankranthi 2027"})
 	if wb2.Code != 201 {

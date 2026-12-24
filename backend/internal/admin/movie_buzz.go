@@ -80,6 +80,37 @@ func (s *Service) ListMovieBuzz(ctx context.Context, viewerID, sortMode string, 
 	return items, rows.Err()
 }
 
+// GetMovieBuzz fetches a single approved Movie Buzz item for share links and OG previews.
+func (s *Service) GetMovieBuzz(ctx context.Context, viewerID, movieID string) (*MovieBuzzItem, error) {
+	id := strings.TrimSpace(movieID)
+	if id == "" || len(id) > 64 {
+		return nil, ErrNotFound
+	}
+	var it MovieBuzzItem
+	err := s.pool.QueryRow(ctx, `
+		SELECT
+			m.id::text, m.title, m.release_label, m.lead_tag, m.pitch,
+			COALESCE(u.handle, 'TFI Fan'), m.status, m.interested_count, m.not_interested_count,
+			(m.interested_count - m.not_interested_count) AS net_score,
+			COALESCE(v.vote, '') AS my_vote, m.created_at, m.approved_at
+		FROM movie_buzz m
+		LEFT JOIN users u ON u.id = m.submitted_by
+		LEFT JOIN movie_buzz_votes v ON v.movie_id = m.id AND v.user_id::text = $1
+		WHERE m.id::text = $2 AND m.status = 'approved'
+	`, viewerID, id).Scan(
+		&it.ID, &it.Title, &it.ReleaseLabel, &it.LeadTag, &it.Pitch,
+		&it.SubmittedBy, &it.Status, &it.InterestedCount, &it.NotInterestedCount,
+		&it.NetScore, &it.MyVote, &it.CreatedAt, &it.ApprovedAt,
+	)
+	if err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return nil, ErrNotFound
+		}
+		return nil, err
+	}
+	return &it, nil
+}
+
 type SubmitBuzzInput struct {
 	Title        string
 	ReleaseLabel string
