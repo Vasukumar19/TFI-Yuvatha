@@ -53,8 +53,8 @@ export function HomePage() {
   const onlineCount = onlineQ.data ?? home?.onlineCount ?? 0;
   const user = meQuery.data ?? null;
   const war = home?.fanbaseWar;
-  const sideA = war?.heroA ?? home?.top3Heroes?.[0] ?? null;
-  const sideB = war?.heroB ?? home?.top3Heroes?.[1] ?? null;
+  const sideA = war?.heroA ?? null;
+  const sideB = war?.heroB ?? null;
   const aPts = war?.heroA?.points ?? 0;
   const bPts = war?.heroB?.points ?? 0;
   const pairTotal = aPts + bPts;
@@ -101,49 +101,109 @@ export function HomePage() {
           </p>
         </section>
 
-        {/* Side A vs Side B Split Cut-Out Banner (Personalized for signed-in users; global #1 vs #2 for visitors) */}
-        <section aria-label="Featured rivalry" className="relative grid grid-cols-2 gap-gutter-xs">
-          <article className="bg-poster-red text-on-poster-red border-2 border-ink-brown ink-shadow p-gutter-sm flex flex-col gap-gutter-xs min-w-0">
-            <div className="flex items-center justify-between gap-1 font-label text-[10px] font-bold uppercase">
-              <span className="truncate">{war?.isPersonalized ? 'YOU' : 'SIDE A'}</span>
-              <span className="tabular-nums shrink-0">{sideA ? `#${String(sideA.displayOrder).padStart(2, '0')}` : '--'}</span>
-            </div>
-            <ArchSlot monogram={sideA?.monogram ?? '--'} size="sm" bgClass="bg-light-card" />
-            <div className="border-t-2 border-dashed border-on-poster-red/70 pt-1 min-w-0">
-              <p className="font-headline text-headline-sm uppercase leading-none truncate">
-                {sideA?.name ?? 'LOADING'}
-              </p>
-              <p className="font-label text-[10px] font-bold uppercase opacity-90 truncate">
-                {sideA?.epithet ?? '---'}
-              </p>
-            </div>
-          </article>
+        {/* Side A vs Side B Split Cut-Out Banner (logged-in user's hero & rival; empty prompt otherwise) */}
+        <section aria-label="Featured rivalry" className="flex flex-col gap-gutter-xs">
+          <div className="relative grid grid-cols-2 gap-gutter-xs">
+            {sideA ? (
+              <article className="bg-poster-red text-on-poster-red border-2 border-ink-brown ink-shadow p-gutter-sm flex flex-col gap-gutter-xs min-w-0">
+                <div className="flex items-center justify-between gap-1 font-label text-[10px] font-bold uppercase">
+                  <span className="truncate">YOU</span>
+                  <span className="tabular-nums shrink-0">#{String(sideA.displayOrder).padStart(2, '0')}</span>
+                </div>
+                <ArchSlot monogram={sideA.monogram} size="sm" bgClass="bg-light-card" />
+                <div className="border-t-2 border-dashed border-on-poster-red/70 pt-1 min-w-0">
+                  <p className="font-headline text-headline-sm uppercase leading-none truncate">
+                    {sideA.name}
+                  </p>
+                  <p className="font-label text-[10px] font-bold uppercase opacity-90 truncate min-h-[14px]">
+                    {sideA.epithet}
+                  </p>
+                </div>
+              </article>
+            ) : (
+              <Link
+                to="/heroes"
+                className="bg-poster-red text-on-poster-red border-2 border-ink-brown ink-shadow p-gutter-sm flex flex-col gap-gutter-xs min-w-0"
+              >
+                <div className="flex items-center justify-between gap-1 font-label text-[10px] font-bold uppercase">
+                  <span className="truncate">SIDE A</span>
+                  <span className="shrink-0">--</span>
+                </div>
+                <ArchSlot monogram="?" size="sm" bgClass="bg-light-card" />
+                <div className="border-t-2 border-dashed border-on-poster-red/70 pt-1 min-w-0">
+                  <p className="font-headline text-headline-sm uppercase leading-none truncate">
+                    YOUR HERO
+                  </p>
+                  <p className="font-label text-[10px] font-bold uppercase opacity-90 truncate">
+                    PICK NOW
+                  </p>
+                </div>
+              </Link>
+            )}
 
-          <article className="bg-deep-teal text-on-deep-teal border-2 border-ink-brown ink-shadow p-gutter-sm flex flex-col gap-gutter-xs min-w-0">
-            <div className="flex items-center justify-between gap-1 font-label text-[10px] font-bold uppercase">
-              <span className="tabular-nums shrink-0">{sideB ? `#${String(sideB.displayOrder).padStart(2, '0')}` : '--'}</span>
-              <span className="truncate">
-                {war?.isPersonalized
-                  ? war.rivalSource === 'match_history'
-                    ? 'TOP RIVAL'
-                    : 'WEEKLY RIVAL'
-                  : 'SIDE B'}
-              </span>
-            </div>
-            <ArchSlot monogram={sideB?.monogram ?? '--'} size="sm" bgClass="bg-light-card" />
-            <div className="border-t-2 border-dashed border-on-deep-teal/70 pt-1 min-w-0 text-right">
-              <p className="font-headline text-headline-sm uppercase leading-none truncate">
-                {sideB?.name ?? 'LOADING'}
-              </p>
-              <p className="font-label text-[10px] font-bold uppercase opacity-90 truncate">
-                {sideB?.epithet ?? '---'}
-              </p>
-            </div>
-          </article>
+            {sideB ? (
+              <article className="bg-deep-teal text-on-deep-teal border-2 border-ink-brown ink-shadow p-gutter-sm flex flex-col gap-gutter-xs min-w-0">
+                <div className="flex items-center justify-between gap-1 font-label text-[10px] font-bold uppercase">
+                  <span className="tabular-nums shrink-0">#{String(sideB.displayOrder).padStart(2, '0')}</span>
+                  <span className="truncate">
+                    {war?.rivalSource === 'match_history' ? 'TOP RIVAL' : 'WEEKLY RIVAL'}
+                  </span>
+                </div>
+                <ArchSlot monogram={sideB.monogram} size="sm" bgClass="bg-light-card" />
+                <div className="border-t-2 border-dashed border-on-deep-teal/70 pt-1 min-w-0 text-right">
+                  <p className="font-headline text-headline-sm uppercase leading-none truncate">
+                    {sideB.name}
+                  </p>
+                  <p className="font-label text-[10px] font-bold uppercase opacity-90 truncate min-h-[14px]">
+                    {sideB.epithet}
+                  </p>
+                </div>
+              </article>
+            ) : (
+              <Link
+                to={user ? '/matchmaking' : '/heroes'}
+                className="bg-deep-teal text-on-deep-teal border-2 border-ink-brown ink-shadow p-gutter-sm flex flex-col gap-gutter-xs min-w-0"
+              >
+                <div className="flex items-center justify-between gap-1 font-label text-[10px] font-bold uppercase">
+                  <span className="shrink-0">--</span>
+                  <span className="truncate">{sideA ? 'RIVAL' : 'SIDE B'}</span>
+                </div>
+                <ArchSlot monogram="?" size="sm" bgClass="bg-light-card" />
+                <div className="border-t-2 border-dashed border-on-deep-teal/70 pt-1 min-w-0 text-right">
+                  <p className="font-headline text-headline-sm uppercase leading-none truncate">
+                    {sideA ? 'SET RIVAL' : 'YOUR RIVAL'}
+                  </p>
+                  <p className="font-label text-[10px] font-bold uppercase opacity-90 truncate">
+                    {sideA ? 'PLAY 1V1' : 'CHOOSE RIVALRY'}
+                  </p>
+                </div>
+              </Link>
+            )}
 
-          <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-mustard text-on-mustard border-[3px] border-ink-brown ink-shadow-sm flex items-center justify-center">
-            <span className="font-headline text-label-lg uppercase">VS</span>
+            <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-mustard text-on-mustard border-[3px] border-ink-brown ink-shadow-sm flex items-center justify-center">
+              <span className="font-headline text-label-lg uppercase">VS</span>
+            </div>
           </div>
+
+          {!homeQuery.isLoading && (!sideA || !sideB) && (
+            <p className="font-label text-[10px] font-bold uppercase text-center text-muted-ink">
+              {!sideA ? (
+                <>
+                  No rivalry set yet —{' '}
+                  <Link to="/heroes" className="text-poster-red underline">
+                    choose your hero &amp; rivalry
+                  </Link>
+                </>
+              ) : (
+                <>
+                  No rival faced yet —{' '}
+                  <Link to="/matchmaking" className="text-deep-teal underline">
+                    play a 1v1 battle to lock your rival
+                  </Link>
+                </>
+              )}
+            </p>
+          )}
         </section>
 
         <section className="flex flex-col gap-gutter-xs">

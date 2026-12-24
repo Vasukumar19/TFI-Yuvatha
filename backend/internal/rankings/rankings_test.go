@@ -280,25 +280,27 @@ func TestPostgresRankingsPrivacyAndDailyRound(t *testing.T) {
 		_, _ = pool.Exec(ctx, `DELETE FROM users WHERE id::text = ANY($1)`, []string{uD, uE})
 	}()
 
-	// Visitor -> global #1 vs #2 (not personalized).
+	// Signed-out visitor -> empty rivalry (prompts user to choose their hero/rivalry).
 	wAnon := req(http.MethodGet, "/api/v1/home", "", "")
 	if wAnon.Code != 200 {
 		t.Fatalf("home anon status %d", wAnon.Code)
 	}
 	var homeAnon HomeResponse
 	_ = json.Unmarshal(wAnon.Body.Bytes(), &homeAnon)
-	if homeAnon.FanbaseWar.IsPersonalized || homeAnon.FanbaseWar.RivalSource != "global_top2" {
-		t.Fatalf("expected global_top2 for visitor, got %+v", homeAnon.FanbaseWar)
+	if homeAnon.FanbaseWar.IsPersonalized || homeAnon.FanbaseWar.RivalSource != "none" ||
+		homeAnon.FanbaseWar.HeroA != nil || homeAnon.FanbaseWar.HeroB != nil {
+		t.Fatalf("expected empty rivalry for visitor, got %+v", homeAnon.FanbaseWar)
 	}
 
-	// Signed-in user with no battles -> their hero vs highest weekly other hero.
+	// Signed-in user with no rival battles -> their hero on Side A; Side B is weekly_leader only if points > 0, else empty.
 	wNoHist := req(http.MethodGet, "/api/v1/home", tokD, "")
 	var homeNoHist HomeResponse
 	_ = json.Unmarshal(wNoHist.Body.Bytes(), &homeNoHist)
-	if !homeNoHist.FanbaseWar.IsPersonalized || homeNoHist.FanbaseWar.RivalSource != "weekly_leader" ||
-		homeNoHist.FanbaseWar.HeroA == nil || homeNoHist.FanbaseWar.HeroA.HeroID != h3 ||
-		homeNoHist.FanbaseWar.HeroB == nil || homeNoHist.FanbaseWar.HeroB.HeroID == h3 {
-		t.Fatalf("expected personalized weekly_leader for uD, got %+v", homeNoHist.FanbaseWar)
+	if !homeNoHist.FanbaseWar.IsPersonalized || homeNoHist.FanbaseWar.HeroA == nil || homeNoHist.FanbaseWar.HeroA.HeroID != h3 {
+		t.Fatalf("expected personalized heroA=h3 for uD, got %+v", homeNoHist.FanbaseWar)
+	}
+	if homeNoHist.FanbaseWar.HeroB != nil && homeNoHist.FanbaseWar.RivalSource != "weekly_leader" {
+		t.Fatalf("unexpected rivalSource without match history: %+v", homeNoHist.FanbaseWar)
 	}
 
 	// Record a finished non-bot battle between uD (h3) and uE (h4) -> Side B becomes h4 (match_history).

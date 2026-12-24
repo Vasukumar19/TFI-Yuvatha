@@ -135,20 +135,13 @@ func (s *Service) GetHome(ctx context.Context, viewerUserID string) (*HomeRespon
 }
 
 func (s *Service) pickHomeRivalry(ctx context.Context, viewerUserID string, weekly []HeroRankItem, now time.Time) (heroA, heroB *HeroRankItem, isPersonalized bool, rivalSource string) {
-	if len(weekly) >= 2 {
-		a := weekly[0]
-		b := weekly[1]
-		heroA = &a
-		heroB = &b
-		rivalSource = "global_top2"
-	}
-	if viewerUserID == "" || len(weekly) < 2 {
-		return heroA, heroB, false, rivalSource
+	if viewerUserID == "" || len(weekly) == 0 {
+		return nil, nil, false, "none"
 	}
 
 	var viewerHeroID string
 	if err := s.pool.QueryRow(ctx, `SELECT selected_hero_id::text FROM users WHERE id = $1::uuid`, viewerUserID).Scan(&viewerHeroID); err != nil || viewerHeroID == "" {
-		return heroA, heroB, false, rivalSource
+		return nil, nil, false, "none"
 	}
 
 	byID := make(map[string]HeroRankItem, len(weekly))
@@ -157,7 +150,7 @@ func (s *Service) pickHomeRivalry(ctx context.Context, viewerUserID string, week
 	}
 	mine, ok := byID[viewerHeroID]
 	if !ok {
-		return heroA, heroB, false, rivalSource
+		return nil, nil, false, "none"
 	}
 	heroA = &mine
 	isPersonalized = true
@@ -188,15 +181,15 @@ func (s *Service) pickHomeRivalry(ctx context.Context, viewerUserID string, week
 		}
 	}
 
-	// Fallback for signed-in user with no rival battle history: highest-ranked other hero this week.
+	// Only show a weekly leader rival if ranked weekly points actually exist (never default to #1 display order).
 	for i := range weekly {
-		if weekly[i].HeroID != viewerHeroID {
+		if weekly[i].HeroID != viewerHeroID && weekly[i].Points > 0 {
 			r := weekly[i]
 			heroB = &r
 			return heroA, heroB, true, "weekly_leader"
 		}
 	}
-	return heroA, heroB, false, rivalSource
+	return heroA, nil, true, "none"
 }
 
 func (s *Service) GetRankings(ctx context.Context, tab string) (*RankingsResponse, error) {
