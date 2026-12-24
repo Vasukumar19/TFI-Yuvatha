@@ -26,7 +26,8 @@ export function HomePage() {
   const homeQuery = useQuery({
     queryKey: ['home', meQuery.data?.id ?? 'anon', meQuery.data?.selectedHero?.id ?? 'none'],
     queryFn: api.getHome,
-    refetchInterval: 15000,
+    refetchInterval: 60_000,
+    refetchIntervalInBackground: false,
   });
 
   const inviteMut = useMutation({

@@ -9,7 +9,7 @@ export function useLiveDialogues() {
   const q = useQuery({
     queryKey: ['liveDialogues'],
     queryFn: adminApi.getLiveDialogues,
-    staleTime: 30_000,
+    staleTime: 5 * 60_000,
   });
   const map = q.data?.dialogues ?? {};
   return {

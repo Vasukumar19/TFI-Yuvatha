@@ -35,7 +35,7 @@ export function StudioHeader({
         <BackIcon className="w-3.5 h-3.5" />
         <span>{backLabel}</span>
       </Link>
-      <span className="font-headline text-headline-sm uppercase leading-none truncate">{title}</span>
+      <h1 className="font-headline text-headline-sm uppercase leading-none truncate">{title}</h1>
       <span className="bg-mustard text-on-mustard border border-ink-brown px-1.5 py-[2px] font-label text-[10px] font-bold uppercase shrink-0">
         {badge}
       </span>

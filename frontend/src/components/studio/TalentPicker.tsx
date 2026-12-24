@@ -42,7 +42,7 @@ export function TalentPicker({
   const q = useQuery({
     queryKey: ['publicTalent'],
     queryFn: () => adminApi.listPublicTalent({}),
-    staleTime: 60_000,
+    staleTime: 5 * 60_000,
   });
 
   const filtered = useMemo(() => {

@@ -259,10 +259,20 @@ func main() {
 			candidate := filepath.Join(staticRoot, rel)
 			if rel != "" && strings.HasPrefix(candidate, staticRoot+string(os.PathSeparator)) {
 				if info, statErr := os.Stat(candidate); statErr == nil && !info.IsDir() {
+					if strings.HasPrefix(rel, "assets"+string(os.PathSeparator)) {
+						c.Header("Cache-Control", "public, max-age=31536000, immutable")
+					} else {
+						c.Header("Cache-Control", "public, max-age=86400")
+					}
 					c.File(candidate)
 					return
 				}
 			}
+			if rel == "favicon.ico" {
+				c.Status(http.StatusNoContent)
+				return
+			}
+			c.Header("Cache-Control", "no-cache")
 			c.Header("Content-Security-Policy", spaCSP)
 			c.File(filepath.Join(staticRoot, "index.html"))
 		})

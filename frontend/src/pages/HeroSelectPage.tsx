@@ -28,6 +28,7 @@ export function HeroSelectPage() {
   const heroesQuery = useQuery({
     queryKey: ['heroes'],
     queryFn: api.listHeroes,
+    staleTime: 5 * 60_000,
   });
 
   const meQuery = useQuery({
