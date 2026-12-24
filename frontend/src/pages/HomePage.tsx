@@ -5,7 +5,7 @@ import whistlingFan from '../assets/whistling_fan.jpg';
 import { ArchSlot } from '../components/ArchPodium';
 import { LegalFooterLinks } from '../components/AppGuards';
 import { PosterScreen } from '../components/PosterScreen';
-import { SupportTicket } from '../components/SupportTicket';
+import { SupportBadgeLink } from '../components/SupportTicket';
 import { TicketCard, TicketDivider } from '../components/TicketCard';
 import { DIALOGUES } from '../data/dialogues';
 import { useLiveDialogues } from '../lib/liveDialogues';
@@ -83,8 +83,11 @@ export function HomePage() {
 
       <main className="flex-1 px-gutter-md pt-gutter-md pb-gutter-lg flex flex-col gap-gutter-md">
         <section className="flex flex-col gap-gutter-xs">
-          <div className="inline-flex self-start bg-mustard text-on-mustard border-2 border-ink-brown px-gutter-sm py-[2px] ink-shadow-sm">
-            <span className="font-headline text-label-lg uppercase tracking-wide">TFI YUVATHA</span>
+          <div className="flex items-center justify-between gap-2">
+            <div className="inline-flex bg-mustard text-on-mustard border-2 border-ink-brown px-gutter-sm py-[2px] ink-shadow-sm">
+              <span className="font-headline text-label-lg uppercase tracking-wide">TFI YUVATHA</span>
+            </div>
+            <SupportBadgeLink />
           </div>
           <h1 className="font-headline text-display-lg uppercase text-ink-brown leading-[1.02]">
             TELUGU CINEMA. NO NEUTRAL FANS.
@@ -460,7 +463,6 @@ export function HomePage() {
             </div>
           )}
         </TicketCard>
-        <SupportTicket />
         <LegalFooterLinks />
       </main>
     </PosterScreen>

@@ -2,7 +2,7 @@ import { TicketCard } from './TicketCard';
 
 const DEFAULT_COFFEE_URL = 'https://buymeacoffee.com/kitkat19';
 
-function getSafeCoffeeUrl(): string | null {
+export function getSafeCoffeeUrl(): string | null {
   const raw = (import.meta.env.VITE_BUY_ME_A_COFFEE_URL ?? DEFAULT_COFFEE_URL).trim();
   if (!raw || raw.toLowerCase() === 'off') return null;
   try {
@@ -14,6 +14,24 @@ function getSafeCoffeeUrl(): string | null {
   }
 }
 
+export function SupportBadgeLink() {
+  const href = getSafeCoffeeUrl();
+  if (!href) return null;
+
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Buy me a coffee"
+      className="inline-flex items-center gap-1 bg-light-card text-ink-brown border-2 border-ink-brown px-2 py-[2px] ink-shadow-sm font-label text-[10px] font-bold uppercase shrink-0 active:translate-x-[1px] active:translate-y-[1px]"
+    >
+      <span aria-hidden="true">☕</span>
+      <span>COFFEE</span>
+    </a>
+  );
+}
+
 export function SupportTicket() {
   const href = getSafeCoffeeUrl();
   if (!href) return null;
@@ -22,7 +40,7 @@ export function SupportTicket() {
     <TicketCard bgClass="bg-cream text-ink-brown" className="p-gutter-md flex flex-col gap-gutter-xs">
       <div className="flex items-center justify-between gap-2">
         <h2 className="font-headline text-headline-sm uppercase leading-none">
-          BUY THE PRODUCERS A CHAI
+          BUY THE PRODUCERS A COFFEE
         </h2>
         <span className="bg-ink-brown text-mustard px-gutter-xs py-[2px] font-label text-[9px] font-bold uppercase shrink-0">
           NO ADS
