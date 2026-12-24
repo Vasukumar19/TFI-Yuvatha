@@ -134,7 +134,12 @@ func (p *RedisPresence) Touch(ctx context.Context, userID string, ttl time.Durat
 	if p.rdb == nil {
 		return nil
 	}
-	return p.rdb.Set(ctx, "presence:"+userID, "1", ttl).Err()
+	pipe := p.rdb.Pipeline()
+	pipe.Set(ctx, "presence:"+userID, "1", ttl)
+	pipe.ZAdd(ctx, "site_online_users", redis.Z{Score: float64(time.Now().UTC().Unix()), Member: "u:" + userID})
+	pipe.Expire(ctx, "site_online_users", 5*time.Minute)
+	_, err := pipe.Exec(ctx)
+	return err
 }
 
 func (p *RedisPresence) Clear(ctx context.Context, userID string) error {

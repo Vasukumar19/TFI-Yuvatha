@@ -223,6 +223,7 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
 
 export const api = {
   getHealth: () => request<{ status: string; service: string }>('/healthz'),
+  pingPresence: () => request<{ onlineCount: number }>('/api/v1/presence', { method: 'POST' }),
   getReady: () => request<{ status: string; postgres: string; redis: string }>('/readyz'),
   listHeroes: () => request<{ heroes: Hero[] }>('/api/v1/heroes'),
   getMe: () => request<UserProfile>('/api/v1/me'),

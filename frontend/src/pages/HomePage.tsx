@@ -44,7 +44,13 @@ export function HomePage() {
     onError: (err) => setInviteErr(err instanceof ApiError ? err.message : 'Sign in first to create an invite.'),
   });
 
+  const onlineQ = useQuery<number>({
+    queryKey: ['onlineCount'],
+    queryFn: async () => (await api.pingPresence()).onlineCount,
+    enabled: false,
+  });
   const home = homeQuery.data;
+  const onlineCount = onlineQ.data ?? home?.onlineCount ?? 0;
   const user = meQuery.data ?? null;
   const war = home?.fanbaseWar;
   const sideA = war?.heroA ?? home?.top3Heroes?.[0] ?? null;
@@ -78,7 +84,7 @@ export function HomePage() {
           <span className="font-label text-[11px] font-bold uppercase tracking-wider">NOW SHOWING</span>
         </div>
         <span className="font-label text-[11px] font-bold uppercase tabular-nums">
-          {home?.onlineCount ?? 0} FANS ONLINE
+          {onlineCount} FANS ONLINE
         </span>
       </header>
 
@@ -310,7 +316,7 @@ export function HomePage() {
           </div>
           <div className="grid grid-cols-3 gap-gutter-xs text-center pt-1">
             <div className="border-r-2 border-dashed border-ink-brown pr-1">
-              <p className="font-headline text-headline-md tabular-nums leading-none">{home?.onlineCount ?? 0}</p>
+              <p className="font-headline text-headline-md tabular-nums leading-none">{onlineCount}</p>
               <p className="font-label text-[10px] font-bold uppercase text-muted-ink mt-1">ONLINE NOW</p>
             </div>
             <div className="border-r-2 border-dashed border-ink-brown pr-1">

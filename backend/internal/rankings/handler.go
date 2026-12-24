@@ -21,6 +21,7 @@ func NewHandler(svc *Service, authSvc *auth.Service) *Handler {
 
 func (h *Handler) Register(api *gin.RouterGroup, requireAuth gin.HandlerFunc) {
 	api.GET("/home", h.Home)
+	api.POST("/presence", h.Presence)
 	api.GET("/rankings", h.Rankings)
 	api.GET("/battles/:id/share.png", h.SharePNG)
 
@@ -46,6 +47,16 @@ func (h *Handler) optionalUserID(c *gin.Context) string {
 		return ""
 	}
 	return u.ID
+}
+
+func (h *Handler) Presence(c *gin.Context) {
+	if h.svc == nil {
+		c.JSON(http.StatusOK, gin.H{"onlineCount": 0})
+		return
+	}
+	member := PresenceMemberKey(h.optionalUserID(c), c.ClientIP(), c.Request.UserAgent())
+	count := h.svc.TouchAndCountOnline(c.Request.Context(), member)
+	c.JSON(http.StatusOK, gin.H{"onlineCount": count})
 }
 
 func (h *Handler) Home(c *gin.Context) {

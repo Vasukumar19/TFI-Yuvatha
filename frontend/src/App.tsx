@@ -1,5 +1,7 @@
+import { useQueryClient } from '@tanstack/react-query';
 import { Suspense, lazy, useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
+import { api } from './lib/api';
 import { BattlePage } from './pages/BattlePage';
 import { DailyRoundPage } from './pages/DailyRoundPage';
 import { HeroSelectPage } from './pages/HeroSelectPage';
@@ -34,6 +36,36 @@ const TermsPage = lazy(() => import('./pages/LegalPages').then((m) => ({ default
 const CommunityRulesPage = lazy(() => import('./pages/LegalPages').then((m) => ({ default: m.CommunityRulesPage })));
 const DeleteAccountPage = lazy(() => import('./pages/LegalPages').then((m) => ({ default: m.DeleteAccountPage })));
 
+function PresenceHeartbeat() {
+  const qc = useQueryClient();
+  useEffect(() => {
+    let active = true;
+    const ping = () => {
+      if (document.hidden) return;
+      api
+        .pingPresence()
+        .then((res) => {
+          if (active && typeof res.onlineCount === 'number') {
+            qc.setQueryData(['onlineCount'], res.onlineCount);
+          }
+        })
+        .catch(() => undefined);
+    };
+    ping();
+    const id = window.setInterval(ping, 45_000);
+    const onVis = () => {
+      if (!document.hidden) ping();
+    };
+    document.addEventListener('visibilitychange', onVis);
+    return () => {
+      active = false;
+      window.clearInterval(id);
+      document.removeEventListener('visibilitychange', onVis);
+    };
+  }, [qc]);
+  return null;
+}
+
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -56,6 +88,7 @@ export function App() {
   return (
     <>
       <ScrollToTop />
+      <PresenceHeartbeat />
       <Suspense fallback={<RouteFallback />}>
         <Routes>
           <Route path="/" element={<HomePage />} />

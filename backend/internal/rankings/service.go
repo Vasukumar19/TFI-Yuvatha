@@ -6,6 +6,8 @@ import (
 	"errors"
 	"fmt"
 	"strconv"
+	"crypto/sha256"
+	"encoding/hex"
 	"strings"
 	"time"
 
@@ -33,24 +35,41 @@ func NewService(pool *pgxpool.Pool, rdb *redis.Client, qRepo questions.Repositor
 	return &Service{pool: pool, rdb: rdb, qRepo: qRepo, clock: clock}
 }
 
-func (s *Service) countOnline(ctx context.Context) int {
+const (
+	SiteOnlineKey    = "site_online_users"
+	SiteOnlineWindow = 120 * time.Second
+)
+
+// PresenceMemberKey returns a privacy-safe Redis sorted-set member (never stores raw IP or UA).
+func PresenceMemberKey(userID, clientIP, userAgent string) string {
+	if userID != "" {
+		return "u:" + userID
+	}
+	sum := sha256.Sum256([]byte(clientIP + "|" + userAgent))
+	return "a:" + hex.EncodeToString(sum[:8])
+}
+
+func (s *Service) TouchAndCountOnline(ctx context.Context, memberKey string) int {
 	if s.rdb == nil {
 		return 0
 	}
-	var cursor uint64
-	count := 0
-	for {
-		keys, next, err := s.rdb.Scan(ctx, cursor, "presence:*", 100).Result()
-		if err != nil {
-			return count
-		}
-		count += len(keys)
-		cursor = next
-		if cursor == 0 {
-			break
-		}
+	now := s.clock.Now().UTC().Unix()
+	cutoff := now - int64(SiteOnlineWindow.Seconds())
+	pipe := s.rdb.Pipeline()
+	if memberKey != "" {
+		pipe.ZAdd(ctx, SiteOnlineKey, redis.Z{Score: float64(now), Member: memberKey})
 	}
-	return count
+	pipe.ZRemRangeByScore(ctx, SiteOnlineKey, "-inf", fmt.Sprintf("%d", cutoff))
+	pipe.Expire(ctx, SiteOnlineKey, 5*time.Minute)
+	card := pipe.ZCard(ctx, SiteOnlineKey)
+	if _, err := pipe.Exec(ctx); err != nil {
+		return 0
+	}
+	return int(card.Val())
+}
+
+func (s *Service) countOnline(ctx context.Context) int {
+	return s.TouchAndCountOnline(ctx, "")
 }
 
 func (s *Service) GetHome(ctx context.Context, viewerUserID string) (*HomeResponse, error) {
@@ -92,7 +111,12 @@ func (s *Service) GetHome(ctx context.Context, viewerUserID string) (*HomeRespon
 	}
 
 	return &HomeResponse{
-		OnlineCount: s.countOnline(ctx),
+		OnlineCount: func() int {
+			if viewerUserID != "" {
+				return s.TouchAndCountOnline(ctx, "u:"+viewerUserID)
+			}
+			return s.countOnline(ctx)
+		}(),
 		FanbaseWar: FanbaseWarSummary{
 			WeekStart:      weekStart,
 			IsEmpty:        totalWeeklyPts == 0,
