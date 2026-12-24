@@ -91,6 +91,17 @@ export function StudioHomePage() {
           <p className="font-body text-body-md font-bold text-poster-red">{liveD.getText('studioTagline', DIALOGUES.studioTagline)}</p>
         </section>
 
+        <Link to="/studio/buzz" className="block">
+          <TicketCard bgClass="bg-deep-teal text-on-deep-teal" thick className="p-gutter-md flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <span className="inline-block bg-mustard text-on-mustard border border-ink-brown px-1.5 py-[1px] font-label text-[9px] font-bold uppercase">NEW • RANKED</span>
+              <h2 className="font-headline text-headline-lg uppercase leading-none mt-1">MOVIE BUZZ</h2>
+              <p className="font-body text-[12px] leading-tight mt-1 opacity-95">Promote upcoming films &amp; vote Interested or Not Interested.</p>
+            </div>
+            <span className="w-10 h-10 bg-mustard text-on-mustard border-2 border-ink-brown font-headline text-headline-sm inline-flex items-center justify-center shrink-0">→</span>
+          </TicketCard>
+        </Link>
+
         {/* Mustard Release Clash Event Ticket */}
         <Link to="/studio/release-clash" className="block">
           <TicketCard bgClass="bg-mustard text-on-mustard" thick className="p-gutter-md flex flex-col gap-gutter-xs">

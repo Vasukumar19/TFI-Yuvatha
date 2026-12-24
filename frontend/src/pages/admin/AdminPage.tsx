@@ -5,18 +5,20 @@ import { PosterScreen } from '../../components/PosterScreen';
 import { TicketCard } from '../../components/TicketCard';
 import { StudioHeader } from '../../components/studio/StudioParts';
 import { api, ApiError } from '../../lib/api';
+import { BuzzTab } from './AdminBuzzTab';
 import { FeedbackTab } from './AdminFeedbackTab';
 import { QuestionsTab, StudioTab } from './AdminQuestionsStudioTabs';
 import { HeroesTab, TalentTab } from './AdminTalentHeroesTabs';
 import { AuditTab, DialoguesTab, UsersTab } from './AdminUsersDialoguesAuditTabs';
 
-type Tab = 'talent' | 'heroes' | 'questions' | 'studio' | 'users' | 'dialogues' | 'feedback' | 'audit';
+type Tab = 'talent' | 'heroes' | 'questions' | 'studio' | 'buzz' | 'users' | 'dialogues' | 'feedback' | 'audit';
 
 const TABS: { key: Tab; label: string }[] = [
   { key: 'talent', label: 'TALENT' },
   { key: 'heroes', label: 'HEROES' },
   { key: 'questions', label: 'QUIZ' },
   { key: 'studio', label: 'STUDIO' },
+  { key: 'buzz', label: 'BUZZ' },
   { key: 'users', label: 'USERS' },
   { key: 'dialogues', label: 'LINES' },
   { key: 'feedback', label: 'FEEDBACK' },
@@ -75,6 +77,7 @@ export function AdminPage() {
             {tab === 'heroes' && <HeroesTab />}
             {tab === 'questions' && <QuestionsTab />}
             {tab === 'studio' && <StudioTab />}
+            {tab === 'buzz' && <BuzzTab />}
             {tab === 'users' && <UsersTab />}
             {tab === 'dialogues' && <DialoguesTab />}
             {tab === 'feedback' && <FeedbackTab />}

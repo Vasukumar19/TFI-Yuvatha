@@ -89,6 +89,25 @@ export interface DialogueAdminItem {
   updatedAt: string;
 }
 
+export type MovieBuzzStatus = 'pending' | 'approved' | 'hidden' | 'rejected';
+export type MovieBuzzVote = 'interested' | 'not_interested' | 'none';
+
+export interface MovieBuzzItem {
+  id: string;
+  title: string;
+  releaseLabel: string;
+  leadTag: string | null;
+  pitch: string | null;
+  submittedBy: string;
+  status: MovieBuzzStatus;
+  interestedCount: number;
+  notInterestedCount: number;
+  netScore: number;
+  myVote: '' | 'interested' | 'not_interested';
+  createdAt: string;
+  approvedAt: string | null;
+}
+
 export type FeedbackCategory = 'bug' | 'idea' | 'question_fix' | 'other';
 export type FeedbackStatus = 'new' | 'read' | 'done' | 'dismissed';
 
@@ -211,6 +230,18 @@ export const adminApi = {
   listDialogues: () => req<{ items: DialogueAdminItem[] }>('/api/v1/admin/dialogues'),
   updateDialogue: (key: string, text: string, movie: string | null, reason = '') =>
     req<DialogueAdminItem>(`/api/v1/admin/dialogues/${encodeURIComponent(key)}`, { method: 'PATCH', body: JSON.stringify({ text, movie, reason }) }),
+
+  // Movie Buzz
+  listMovieBuzz: (sort: 'ranked' | 'newest' = 'ranked') =>
+    req<{ items: MovieBuzzItem[] }>(`/api/v1/buzz?sort=${sort}`),
+  submitMovieBuzz: (b: { title: string; releaseLabel: string; leadTag?: string; pitch?: string }) =>
+    req<MovieBuzzItem>('/api/v1/buzz', { method: 'POST', body: JSON.stringify(b) }),
+  voteMovieBuzz: (id: string, vote: MovieBuzzVote) =>
+    req<MovieBuzzItem>(`/api/v1/buzz/${id}/vote`, { method: 'POST', body: JSON.stringify({ vote }) }),
+  adminListMovieBuzz: () =>
+    req<{ items: MovieBuzzItem[] }>('/api/v1/admin/buzz'),
+  adminUpdateMovieBuzzStatus: (id: string, status: MovieBuzzStatus, reason = '') =>
+    req<MovieBuzzItem>(`/api/v1/admin/buzz/${id}`, { method: 'PATCH', body: JSON.stringify({ status, reason }) }),
 
   // Feedback
   submitFeedback: (b: { category: FeedbackCategory; message: string; pagePath?: string }) =>

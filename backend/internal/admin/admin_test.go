@@ -49,6 +49,7 @@ func TestAdminSecuritySnapshotsAndAudit(t *testing.T) {
 	var qIDs []string
 	var heroIDs []string
 	var feedbackIDs []string
+	var buzzIDs []string
 	mkUser := func(handle, acct, role string) (string, string) {
 		var uid string
 		_, _ = pool.Exec(ctx, `DELETE FROM users WHERE handle_lower = LOWER($1)`, handle)
@@ -71,6 +72,7 @@ func TestAdminSecuritySnapshotsAndAudit(t *testing.T) {
 	defer func() {
 		_, _ = pool.Exec(ctx, `UPDATE app_dialogues SET text_value = $1, movie = $2 WHERE key = 'studioTagline'`, origTagline, origMovie)
 		_, _ = pool.Exec(ctx, `DELETE FROM admin_audit_log WHERE admin_id::text = ANY($1)`, userIDs)
+		_, _ = pool.Exec(ctx, `DELETE FROM movie_buzz WHERE id::text = ANY($1) OR title LIKE 'TEST_Buzz_%'`, buzzIDs)
 		_, _ = pool.Exec(ctx, `DELETE FROM user_feedback WHERE id::text = ANY($1) OR user_id::text = ANY($2)`, feedbackIDs, userIDs)
 		_, _ = pool.Exec(ctx, `DELETE FROM score_ledger WHERE user_id::text = ANY($1)`, userIDs)
 		_, _ = pool.Exec(ctx, `DELETE FROM dream_cast_picks WHERE creation_id::text = ANY($1)`, creationIDs)
@@ -99,6 +101,7 @@ func TestAdminSecuritySnapshotsAndAudit(t *testing.T) {
 	api := r.Group("/api/v1")
 	admH := NewHandler(admSvc)
 	admH.SetRateLimiter(&memRL{counts: map[string]int{}})
+	admH.SetAuthService(authSvc)
 	admH.Register(api, authH.RequireAuth())
 	studio.NewHandler(stSvc, authSvc).Register(api, authH.RequireAuth())
 
@@ -134,6 +137,7 @@ func TestAdminSecuritySnapshotsAndAudit(t *testing.T) {
 		{"GET", "/api/v1/admin/users"},
 		{"GET", "/api/v1/admin/dialogues"},
 		{"GET", "/api/v1/admin/feedback"},
+		{"GET", "/api/v1/admin/buzz"},
 		{"GET", "/api/v1/admin/moderation/queue"},
 	}
 	for _, rt := range adminRoutes {
@@ -300,6 +304,62 @@ func TestAdminSecuritySnapshotsAndAudit(t *testing.T) {
 	wfl := do("GET", "/api/v1/admin/feedback?status=done", tAdmin, nil)
 	if !strings.Contains(wfl.Body.String(), "TEST feedback note R3 lagged") {
 		t.Fatalf("expected updated feedback in done list: %s", wfl.Body.String())
+	}
+
+	// 8c. Movie Buzz lifecycle
+	if w := do("POST", "/api/v1/buzz", tGuest, map[string]any{"title": "TEST_Buzz_Guest", "releaseLabel": "2027"}); w.Code != 403 {
+		t.Fatalf("guest buzz submit expected 403, got %d", w.Code)
+	}
+	if w := do("POST", "/api/v1/buzz", tMod, map[string]any{"title": "TEST_Buzz_Bad", "releaseLabel": "2027", "pitch": "caste war"}); w.Code != 422 {
+		t.Fatalf("blocked buzz expected 422, got %d", w.Code)
+	}
+	if w := do("POST", "/api/v1/buzz", tMod, map[string]any{"title": "TEST_Buzz_Link", "releaseLabel": "2027", "pitch": "visit https://spam.invalid"}); w.Code != 400 {
+		t.Fatalf("link in buzz pitch expected 400, got %d", w.Code)
+	}
+	wb1 := do("POST", "/api/v1/buzz", tMod, map[string]any{"title": "TEST_Buzz_Alpha", "releaseLabel": "Summer 2027", "leadTag": "TEST Star", "pitch": "Action thriller"})
+	if wb1.Code != 201 {
+		t.Fatalf("saved buzz submit expected 201, got %d: %s", wb1.Code, wb1.Body.String())
+	}
+	var b1 MovieBuzzItem
+	_ = json.Unmarshal(wb1.Body.Bytes(), &b1)
+	buzzIDs = append(buzzIDs, b1.ID)
+	if b1.Status != "pending" {
+		t.Fatalf("saved user buzz should start pending, got %s", b1.Status)
+	}
+	if w := do("POST", "/api/v1/buzz", tMod, map[string]any{"title": "  test_buzz_alpha  ", "releaseLabel": "2027"}); w.Code != 409 {
+		t.Fatalf("duplicate buzz title expected 409, got %d", w.Code)
+	}
+	if w := do("GET", "/api/v1/buzz", "", nil); strings.Contains(w.Body.String(), "TEST_Buzz_Alpha") {
+		t.Fatalf("pending buzz leaked publicly")
+	}
+	if w := do("POST", "/api/v1/buzz/"+b1.ID+"/vote", tGuest, map[string]any{"vote": "interested"}); w.Code != 404 {
+		t.Fatalf("voting pending buzz expected 404, got %d", w.Code)
+	}
+	if w := do("PATCH", "/api/v1/admin/buzz/"+b1.ID, tAdmin, map[string]any{"status": "approved", "reason": "ok"}); w.Code != 200 {
+		t.Fatalf("approve buzz failed: %d %s", w.Code, w.Body.String())
+	}
+	wb2 := do("POST", "/api/v1/buzz", tAdmin, map[string]any{"title": "TEST_Buzz_Beta", "releaseLabel": "Sankranthi 2027"})
+	if wb2.Code != 201 {
+		t.Fatalf("admin buzz create expected 201, got %d", wb2.Code)
+	}
+	var b2 MovieBuzzItem
+	_ = json.Unmarshal(wb2.Body.Bytes(), &b2)
+	buzzIDs = append(buzzIDs, b2.ID)
+	_ = do("POST", "/api/v1/buzz/"+b1.ID+"/vote", tGuest, map[string]any{"vote": "interested"})
+	_ = do("POST", "/api/v1/buzz/"+b1.ID+"/vote", tGuest, map[string]any{"vote": "not_interested"})
+	_ = do("POST", "/api/v1/buzz/"+b2.ID+"/vote", tGuest, map[string]any{"vote": "interested"})
+	_ = do("POST", "/api/v1/buzz/"+b2.ID+"/vote", tMod, map[string]any{"vote": "interested"})
+	wbl := do("GET", "/api/v1/buzz", tGuest, nil)
+	var bl struct{ Items []MovieBuzzItem }
+	_ = json.Unmarshal(wbl.Body.Bytes(), &bl)
+	if len(bl.Items) < 2 || bl.Items[0].ID != b2.ID || bl.Items[0].NetScore != 2 || bl.Items[0].MyVote != "interested" {
+		t.Fatalf("expected Beta #1 net=2, got %+v", bl.Items)
+	}
+	wtv := do("POST", "/api/v1/buzz/"+b1.ID+"/vote", tGuest, map[string]any{"vote": "none"})
+	var b1After MovieBuzzItem
+	_ = json.Unmarshal(wtv.Body.Bytes(), &b1After)
+	if b1After.InterestedCount != 0 || b1After.NotInterestedCount != 0 || b1After.MyVote != "" {
+		t.Fatalf("expected vote cleared 0/0, got %+v", b1After)
 	}
 
 	// 9. Audit log populated with who/what/old/new/time!

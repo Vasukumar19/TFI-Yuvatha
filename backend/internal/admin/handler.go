@@ -15,6 +15,7 @@ import (
 type Handler struct {
 	svc     *Service
 	limiter auth.RateLimiter
+	authSvc *auth.Service
 }
 
 func NewHandler(svc *Service) *Handler {
@@ -23,6 +24,25 @@ func NewHandler(svc *Service) *Handler {
 
 func (h *Handler) SetRateLimiter(l auth.RateLimiter) {
 	h.limiter = l
+}
+
+func (h *Handler) SetAuthService(a *auth.Service) {
+	h.authSvc = a
+}
+
+func (h *Handler) optionalUserID(c *gin.Context) string {
+	if h.authSvc == nil {
+		return ""
+	}
+	raw, err := c.Cookie(auth.SessionCookieName)
+	if err != nil || raw == "" {
+		return ""
+	}
+	u, err := h.authSvc.Authenticate(c.Request.Context(), raw)
+	if err != nil {
+		return ""
+	}
+	return u.ID
 }
 
 // RequireAdmin enforces role == 'admin' strictly from the DB-authenticated user.
@@ -84,6 +104,13 @@ func (h *Handler) Register(api *gin.RouterGroup, requireAuth gin.HandlerFunc) {
 	api.POST("/feedback", requireAuth, h.SubmitFeedback)
 	adm.GET("/feedback", h.ListFeedback)
 	adm.PATCH("/feedback/:id", h.UpdateFeedback)
+
+	// Movie Buzz: fan-submitted upcoming movies + interested/not-interested ranking.
+	api.GET("/buzz", h.PublicListMovieBuzz)
+	api.POST("/buzz", requireAuth, auth.RequireSavedAccount(), h.SubmitMovieBuzz)
+	api.POST("/buzz/:id/vote", requireAuth, h.VoteMovieBuzz)
+	adm.GET("/buzz", h.AdminListMovieBuzz)
+	adm.PATCH("/buzz/:id", h.AdminUpdateMovieBuzzStatus)
 }
 
 func (h *Handler) PublicListTalent(c *gin.Context) {
@@ -507,6 +534,111 @@ func (h *Handler) UpdateFeedback(c *gin.Context) {
 		return
 	}
 	item, err := h.svc.UpdateFeedback(c.Request.Context(), adm, c.Param("id"), req.Status, req.AdminNote)
+	if err != nil {
+		writeErr(c, err)
+		return
+	}
+	c.JSON(http.StatusOK, item)
+}
+
+func (h *Handler) PublicListMovieBuzz(c *gin.Context) {
+	items, err := h.svc.ListMovieBuzz(c.Request.Context(), h.optionalUserID(c), c.Query("sort"), false)
+	if err != nil {
+		writeErr(c, err)
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"items": items})
+}
+
+func (h *Handler) SubmitMovieBuzz(c *gin.Context) {
+	u, ok := auth.UserFromContext(c)
+	if !ok {
+		httputil.WriteError(c, http.StatusUnauthorized, "UNAUTHENTICATED", "Session required.", nil)
+		return
+	}
+	if h.limiter != nil && u.Role != "admin" {
+		allowed, err := h.limiter.Allow(c.Request.Context(), "rl:buzz:"+u.ID, 5, time.Hour)
+		if err != nil {
+			httputil.WriteError(c, http.StatusInternalServerError, "INTERNAL_ERROR", "Rate limit check failed.", nil)
+			return
+		}
+		if !allowed {
+			httputil.WriteError(c, http.StatusTooManyRequests, "RATE_LIMITED", "Too many movie submissions. Try again later.", nil)
+			return
+		}
+	}
+	var req struct {
+		Title        string `json:"title"`
+		ReleaseLabel string `json:"releaseLabel"`
+		LeadTag      string `json:"leadTag"`
+		Pitch        string `json:"pitch"`
+	}
+	if err := c.ShouldBindJSON(&req); err != nil {
+		httputil.WriteError(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid JSON payload.", nil)
+		return
+	}
+	item, err := h.svc.SubmitMovieBuzz(c.Request.Context(), u, SubmitBuzzInput{
+		Title: req.Title, ReleaseLabel: req.ReleaseLabel, LeadTag: req.LeadTag, Pitch: req.Pitch,
+	})
+	if err != nil {
+		writeErr(c, err)
+		return
+	}
+	c.JSON(http.StatusCreated, item)
+}
+
+func (h *Handler) VoteMovieBuzz(c *gin.Context) {
+	u, ok := auth.UserFromContext(c)
+	if !ok {
+		httputil.WriteError(c, http.StatusUnauthorized, "UNAUTHENTICATED", "Session required.", nil)
+		return
+	}
+	if h.limiter != nil {
+		allowed, err := h.limiter.Allow(c.Request.Context(), "rl:bvote:"+u.ID, 30, time.Minute)
+		if err != nil {
+			httputil.WriteError(c, http.StatusInternalServerError, "INTERNAL_ERROR", "Rate limit check failed.", nil)
+			return
+		}
+		if !allowed {
+			httputil.WriteError(c, http.StatusTooManyRequests, "RATE_LIMITED", "Slow down! Too many votes.", nil)
+			return
+		}
+	}
+	var req struct {
+		Vote string `json:"vote"`
+	}
+	if err := c.ShouldBindJSON(&req); err != nil {
+		httputil.WriteError(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid JSON payload.", nil)
+		return
+	}
+	item, err := h.svc.VoteMovieBuzz(c.Request.Context(), u, c.Param("id"), req.Vote)
+	if err != nil {
+		writeErr(c, err)
+		return
+	}
+	c.JSON(http.StatusOK, item)
+}
+
+func (h *Handler) AdminListMovieBuzz(c *gin.Context) {
+	items, err := h.svc.ListMovieBuzz(c.Request.Context(), "", "newest", true)
+	if err != nil {
+		writeErr(c, err)
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"items": items})
+}
+
+func (h *Handler) AdminUpdateMovieBuzzStatus(c *gin.Context) {
+	adm, _ := auth.UserFromContext(c)
+	var req struct {
+		Status string `json:"status"`
+		Reason string `json:"reason"`
+	}
+	if err := c.ShouldBindJSON(&req); err != nil {
+		httputil.WriteError(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid JSON payload.", nil)
+		return
+	}
+	item, err := h.svc.AdminUpdateMovieBuzzStatus(c.Request.Context(), adm, c.Param("id"), req.Status, req.Reason)
 	if err != nil {
 		writeErr(c, err)
 		return

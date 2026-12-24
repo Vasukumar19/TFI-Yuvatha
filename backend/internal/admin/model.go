@@ -38,6 +38,22 @@ type TalentItem struct {
 	UpdatedAt     time.Time `json:"updatedAt"`
 }
 
+type MovieBuzzItem struct {
+	ID                 string     `json:"id"`
+	Title              string     `json:"title"`
+	ReleaseLabel       string     `json:"releaseLabel"`
+	LeadTag            *string    `json:"leadTag"`
+	Pitch              *string    `json:"pitch"`
+	SubmittedBy        string     `json:"submittedBy"`
+	Status             string     `json:"status"`
+	InterestedCount    int        `json:"interestedCount"`
+	NotInterestedCount int        `json:"notInterestedCount"`
+	NetScore           int        `json:"netScore"`
+	MyVote             string     `json:"myVote"`
+	CreatedAt          time.Time  `json:"createdAt"`
+	ApprovedAt         *time.Time `json:"approvedAt"`
+}
+
 type FeedbackItem struct {
 	ID          string    `json:"id"`
 	UserHandle  string    `json:"userHandle"`

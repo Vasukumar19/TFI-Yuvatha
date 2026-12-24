@@ -151,6 +151,7 @@ export function AuditTab() {
         <option value="score_ledger">LEDGER</option>
         <option value="dialogue">DIALOGUE</option>
         <option value="feedback">FEEDBACK</option>
+        <option value="movie_buzz">MOVIE BUZZ</option>
       </select>
       {(q.data?.items ?? []).length === 0 ? (
         <TicketCard className="p-gutter-md text-center text-[12px] text-muted-ink">No audit entries yet.</TicketCard>

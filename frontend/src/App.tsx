@@ -18,6 +18,7 @@ const TalentBrowserPage = lazy(() => import('./pages/studio/TalentBrowserPage').
 const CreateDialoguePage = lazy(() => import('./pages/studio/CreateDialoguePage').then((m) => ({ default: m.CreateDialoguePage })));
 const CreateReleaseClashPage = lazy(() => import('./pages/studio/CreateReleaseClashPage').then((m) => ({ default: m.CreateReleaseClashPage })));
 const DreamCastPage = lazy(() => import('./pages/studio/DreamCastPage').then((m) => ({ default: m.DreamCastPage })));
+const MovieBuzzPage = lazy(() => import('./pages/studio/MovieBuzzPage').then((m) => ({ default: m.MovieBuzzPage })));
 const FanbaseDraftPage = lazy(() => import('./pages/studio/FanbaseDraftPage').then((m) => ({ default: m.FanbaseDraftPage })));
 const ReleaseClashPage = lazy(() => import('./pages/studio/ReleaseClashPage').then((m) => ({ default: m.ReleaseClashPage })));
 const CreateFanCourtPage = lazy(() => import('./pages/studio/CreateFanCourtPage').then((m) => ({ default: m.CreateFanCourtPage })));
@@ -111,6 +112,7 @@ export function App() {
           <Route path="/studio/flop-doctor/new" element={<CreateFlopDoctorPage />} />
           <Route path="/studio/fan-court" element={<FanCourtPage />} />
           <Route path="/studio/fan-court/new" element={<CreateFanCourtPage />} />
+          <Route path="/studio/buzz" element={<MovieBuzzPage />} />
           <Route path="/studio/dream-cast" element={<DreamCastPage />} />
           <Route path="/studio/draft" element={<FanbaseDraftPage />} />
           <Route path="/studio/draft/:id" element={<FanbaseDraftPage />} />
