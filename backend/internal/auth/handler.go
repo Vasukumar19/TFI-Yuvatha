@@ -28,6 +28,7 @@ func (h *Handler) Register(rg *gin.RouterGroup) {
 	grp := rg.Group("/auth")
 	grp.POST("/guest", h.CreateGuest)
 	grp.POST("/google/login", RateLimitByIP(h.limiter, "glogin", 10, time.Minute), h.LoginGoogle)
+	grp.POST("/google/register", h.RegisterGoogle)
 	grp.POST("/google/link", h.RequireAuth(), RateLimitByIP(h.limiter, "glink", 10, time.Minute), h.LinkGoogle)
 	grp.POST("/logout", h.Logout)
 }
@@ -73,6 +74,29 @@ func (h *Handler) LinkGoogle(c *gin.Context) {
 		return
 	}
 	c.JSON(http.StatusOK, gin.H{"user": updated})
+}
+
+func (h *Handler) RegisterGoogle(c *gin.Context) {
+	if h.svc == nil {
+		httputil.WriteError(c, http.StatusServiceUnavailable, "DB_UNAVAILABLE", "Database is not available.", nil)
+		return
+	}
+	var req struct {
+		IDToken string `json:"idToken"`
+		Handle  string `json:"handle"`
+		HeroID  string `json:"heroId"`
+	}
+	if err := c.ShouldBindJSON(&req); err != nil {
+		httputil.WriteError(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid JSON payload.", nil)
+		return
+	}
+	user, rawToken, err := h.svc.RegisterGoogle(c.Request.Context(), req.IDToken, req.Handle, req.HeroID, c.ClientIP(), c.Request.UserAgent())
+	if err != nil {
+		writeAuthError(c, err)
+		return
+	}
+	h.setSessionCookie(c, rawToken, int(SessionTTL.Seconds()))
+	c.JSON(http.StatusCreated, gin.H{"user": user})
 }
 
 func (h *Handler) LoginGoogle(c *gin.Context) {

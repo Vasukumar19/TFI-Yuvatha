@@ -1,6 +1,6 @@
 import { LegalFooterLinks } from '../components/AppGuards';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { GoogleSignInButton } from '../components/GoogleSignInButton';
 import { BadgeIcon } from '../components/Icons';
@@ -27,17 +27,83 @@ export function ProfilePage() {
   const [editing, setEditing] = useState(false);
   const [handleDraft, setHandleDraft] = useState('');
   const [avatarDraft, setAvatarDraft] = useState<AvatarKey>('popcorn_watcher');
+  const [showCreateAccount, setShowCreateAccount] = useState(false);
+  const [pendingGoogleToken, setPendingGoogleToken] = useState('');
+  const [createHandle, setCreateHandle] = useState('');
+  const [createHeroId, setCreateHeroId] = useState('');
+  const [feedback, setFeedback] = useState<{ kind: 'ok' | 'err'; msg: string } | null>(null);
+
+  const isUnauth = meQuery.isError && meQuery.error instanceof ApiError && meQuery.error.status === 401;
+
+  const heroesQuery = useQuery({
+    queryKey: ['heroes'],
+    queryFn: api.listHeroes,
+    enabled: isUnauth && showCreateAccount,
+  });
+
+  useEffect(() => {
+    if (!createHeroId && heroesQuery.data?.heroes?.length) {
+      setCreateHeroId(heroesQuery.data.heroes[0].id);
+    }
+  }, [createHeroId, heroesQuery.data]);
+
+  const registerGoogleMutation = useMutation({
+    mutationFn: (args: { idToken: string; handle: string; heroId: string }) =>
+      api.registerGoogle(args.idToken, args.handle.trim(), args.heroId),
+    onSuccess: async () => {
+      setPendingGoogleToken('');
+      setShowCreateAccount(false);
+      setCreateHandle('');
+      setFeedback({ kind: 'ok', msg: 'Account created and saved!' });
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: ['me'] }),
+        qc.invalidateQueries({ queryKey: ['heroes'] }),
+      ]);
+    },
+    onError: (err) => {
+      if (err instanceof ApiError && (err.status === 401 || err.code === 'GOOGLE_ALREADY_LINKED')) {
+        setPendingGoogleToken('');
+      }
+      setFeedback({ kind: 'err', msg: err instanceof ApiError ? err.message : 'Could not create account.' });
+    },
+  });
+
   const loginGoogleMutation = useMutation({
     mutationFn: (idToken: string) => api.loginGoogle(idToken),
     onSuccess: async () => {
+      setPendingGoogleToken('');
+      setShowCreateAccount(false);
       setFeedback({ kind: 'ok', msg: 'Signed in with Google!' });
       await qc.invalidateQueries({ queryKey: ['me'] });
     },
-    onError: (err) => {
+    onError: (err, idToken) => {
+      if (err instanceof ApiError && err.code === 'ACCOUNT_NOT_FOUND') {
+        setPendingGoogleToken(idToken);
+        setShowCreateAccount(true);
+        setFeedback({ kind: 'ok', msg: 'Google verified! Pick your nickname and hero to create your account.' });
+        return;
+      }
       setFeedback({ kind: 'err', msg: err instanceof ApiError ? err.message : 'Could not sign in with Google.' });
     },
   });
-  const [feedback, setFeedback] = useState<{ kind: 'ok' | 'err'; msg: string } | null>(null);
+
+  const handleCreateAccountSubmit = () => {
+    setFeedback(null);
+    const trimmed = createHandle.trim();
+    if (trimmed.length < 3 || trimmed.length > 20) {
+      setFeedback({ kind: 'err', msg: 'Nickname must be 3-20 characters (letters, numbers, underscore).' });
+      return;
+    }
+    if (!createHeroId) {
+      setFeedback({ kind: 'err', msg: 'Pick a hero cut-out first.' });
+      return;
+    }
+    if (!pendingGoogleToken) {
+      setFeedback({ kind: 'err', msg: 'Tap Continue with Google below to finish creating your account.' });
+      return;
+    }
+    registerGoogleMutation.mutate({ idToken: pendingGoogleToken, handle: trimmed, heroId: createHeroId });
+  };
   const [extraHistory, setExtraHistory] = useState<PaginatedHistoryStub[]>([]);
   const [extraCursor, setExtraCursor] = useState<string | null | undefined>(undefined);
   const historyQuery = useQuery({ queryKey: ['myBattles'], queryFn: () => api.getMyBattles('', 10), enabled: Boolean(meQuery.data) });
@@ -84,56 +150,189 @@ export function ProfilePage() {
     );
   }
 
-  const isUnauth = meQuery.isError && meQuery.error instanceof ApiError && meQuery.error.status === 401;
   if (isUnauth) {
+    const heroes = heroesQuery.data?.heroes ?? [];
     return (
       <MobileShell>
         <header className="bg-ink-brown text-light-card border-b-2 border-ink-brown px-gutter-md py-gutter-sm flex items-center justify-between">
           <span className="font-label text-label-sm uppercase tracking-wider">SEASON FAN PASS</span>
         </header>
-        <main className="flex-1 px-gutter-md py-gutter-xl flex flex-col items-center justify-center gap-gutter-md text-center">
-          <div className="bg-light-card border-[3px] border-ink-brown ink-shadow p-gutter-lg w-full flex flex-col gap-gutter-md">
-            <h1 className="font-headline text-headline-md uppercase">NO FAN PASS YET</h1>
-            <p className="font-body text-body-md text-muted-ink">
-              Pick your nickname and hero cut-out to start playing. No login required.
-            </p>
-            <Link
-              to="/heroes"
-              className="min-h-[48px] w-full bg-mustard text-on-mustard border-2 border-ink-brown ink-shadow-sm font-headline text-headline-sm uppercase inline-flex items-center justify-center"
-            >
-              PICK YOUR HERO
-            </Link>
-            {GOOGLE_CLIENT_ID && (
-              <div className="pt-gutter-xs border-t-2 border-dashed border-ink-brown flex flex-col gap-2">
-                <p className="font-label text-[10px] font-bold uppercase text-muted-ink">
-                  RETURNING SAVED ACCOUNT?
+        <main className="flex-1 px-gutter-md py-gutter-lg flex flex-col items-center justify-center gap-gutter-md text-center">
+          <div className="bg-light-card border-[3px] border-ink-brown ink-shadow p-gutter-md w-full flex flex-col gap-gutter-md">
+            {showCreateAccount ? (
+              <>
+                <div className="flex items-center justify-between gap-2">
+                  <h1 className="font-headline text-headline-md uppercase">CREATE ACCOUNT</h1>
+                  {pendingGoogleToken && (
+                    <span className="bg-deep-teal text-on-deep-teal border border-ink-brown px-1.5 py-0.5 font-label text-[10px] font-bold uppercase shrink-0">
+                      GOOGLE OK
+                    </span>
+                  )}
+                </div>
+                <p className="font-body text-[13px] text-muted-ink leading-snug text-left">
+                  {pendingGoogleToken
+                    ? 'Google verified. Pick a nickname and hero to create your saved account.'
+                    : 'Choose your nickname and hero, then continue with Google to create a saved account.'}
                 </p>
-                <p className="font-body text-[12px] text-muted-ink leading-snug">
-                  New players: pick a hero first, then link Google here to save progress.
-                </p>
-                <GoogleSignInButton
-                  clientId={GOOGLE_CLIENT_ID}
-                  text="signin_with"
-                  onCredential={(tok) => loginGoogleMutation.mutate(tok)}
-                />
-                {loginGoogleMutation.isPending && (
-                  <p className="font-label text-[10px] font-bold uppercase text-deep-teal">SIGNING IN...</p>
-                )}
+                <div className="flex flex-col gap-1 text-left">
+                  <label htmlFor="createHandle" className="font-label text-[11px] font-bold uppercase">
+                    NICKNAME
+                  </label>
+                  <input
+                    id="createHandle"
+                    type="text"
+                    maxLength={20}
+                    value={createHandle}
+                    onChange={(e) => setCreateHandle(e.target.value)}
+                    placeholder="e.g. MassFan_99"
+                    className="w-full min-h-[44px] bg-cream text-ink-brown border-2 border-ink-brown px-gutter-sm font-body text-body-md"
+                  />
+                </div>
+                <div className="flex flex-col gap-1.5 text-left">
+                  <p className="font-label text-[11px] font-bold uppercase">PICK YOUR HERO</p>
+                  {heroesQuery.isLoading && (
+                    <p className="font-label text-[10px] font-bold uppercase text-muted-ink">LOADING HEROES...</p>
+                  )}
+                  {heroesQuery.isError && (
+                    <button
+                      type="button"
+                      onClick={() => heroesQuery.refetch()}
+                      className="min-h-[40px] bg-mustard text-on-mustard border-2 border-ink-brown font-label text-[10px] font-bold uppercase"
+                    >
+                      RETRY HEROES
+                    </button>
+                  )}
+                  {heroes.length > 0 && (
+                    <div className="grid grid-cols-2 gap-1.5 max-h-[220px] overflow-y-auto pr-0.5">
+                      {heroes.map((h) => {
+                        const selected = h.id === createHeroId;
+                        return (
+                          <button
+                            key={h.id}
+                            type="button"
+                            onClick={() => setCreateHeroId(h.id)}
+                            className={`min-h-[42px] px-2 py-1 border-2 border-ink-brown text-left flex items-center gap-1.5 min-w-0 ${
+                              selected ? 'bg-mustard text-on-mustard ink-shadow-sm' : 'bg-cream text-ink-brown'
+                            }`}
+                          >
+                            <span className="font-headline text-[12px] uppercase bg-light-card border border-ink-brown px-1 leading-tight shrink-0">
+                              {h.monogram}
+                            </span>
+                            <span className="font-label text-[10px] font-bold uppercase truncate">{h.name}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
                 {feedback && (
                   <p
                     role={feedback.kind === 'err' ? 'alert' : 'status'}
-                    className={`font-label text-[11px] font-bold uppercase ${
+                    className={`font-label text-[11px] font-bold uppercase text-left ${
                       feedback.kind === 'err' ? 'text-poster-red' : 'text-deep-teal'
                     }`}
                   >
                     {feedback.msg}
                   </p>
                 )}
-              </div>
+                {pendingGoogleToken ? (
+                  <button
+                    type="button"
+                    disabled={registerGoogleMutation.isPending || !createHeroId}
+                    onClick={handleCreateAccountSubmit}
+                    className="min-h-[48px] w-full bg-deep-teal text-on-deep-teal border-2 border-ink-brown ink-shadow-sm font-headline text-headline-sm uppercase disabled:opacity-50"
+                  >
+                    {registerGoogleMutation.isPending ? 'CREATING...' : 'CREATE ACCOUNT'}
+                  </button>
+                ) : GOOGLE_CLIENT_ID ? (
+                  <div className="flex flex-col gap-1.5">
+                    <GoogleSignInButton
+                      clientId={GOOGLE_CLIENT_ID}
+                      text="continue_with"
+                      onCredential={(tok) => {
+                        setFeedback(null);
+                        const trimmed = createHandle.trim();
+                        if (trimmed.length >= 3 && trimmed.length <= 20 && createHeroId) {
+                          setPendingGoogleToken(tok);
+                          registerGoogleMutation.mutate({ idToken: tok, handle: trimmed, heroId: createHeroId });
+                        } else {
+                          setPendingGoogleToken(tok);
+                          setFeedback({
+                            kind: 'ok',
+                            msg: 'Google verified! Enter a nickname (3-20 chars) and tap Create Account.',
+                          });
+                        }
+                      }}
+                    />
+                    {registerGoogleMutation.isPending && (
+                      <p className="font-label text-[10px] font-bold uppercase text-deep-teal">CREATING ACCOUNT...</p>
+                    )}
+                  </div>
+                ) : null}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowCreateAccount(false);
+                    setPendingGoogleToken('');
+                    setFeedback(null);
+                  }}
+                  className="min-h-[42px] w-full bg-cream text-ink-brown border-2 border-ink-brown font-label text-label-sm uppercase"
+                >
+                  CANCEL
+                </button>
+              </>
+            ) : (
+              <>
+                <h1 className="font-headline text-headline-md uppercase">NO FAN PASS YET</h1>
+                <p className="font-body text-body-md text-muted-ink">
+                  Pick your nickname and hero cut-out to start playing. No login required.
+                </p>
+                <Link
+                  to="/heroes"
+                  className="min-h-[48px] w-full bg-mustard text-on-mustard border-2 border-ink-brown ink-shadow-sm font-headline text-headline-sm uppercase inline-flex items-center justify-center"
+                >
+                  PICK YOUR HERO
+                </Link>
+                {GOOGLE_CLIENT_ID && (
+                  <div className="pt-gutter-sm border-t-2 border-dashed border-ink-brown flex flex-col gap-2">
+                    <p className="font-label text-[10px] font-bold uppercase text-muted-ink">
+                      SIGN IN OR CREATE SAVED ACCOUNT
+                    </p>
+                    <GoogleSignInButton
+                      clientId={GOOGLE_CLIENT_ID}
+                      text="continue_with"
+                      onCredential={(tok) => loginGoogleMutation.mutate(tok)}
+                    />
+                    {loginGoogleMutation.isPending && (
+                      <p className="font-label text-[10px] font-bold uppercase text-deep-teal">SIGNING IN...</p>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setFeedback(null);
+                        setShowCreateAccount(true);
+                      }}
+                      className="min-h-[44px] w-full bg-cream text-ink-brown border-2 border-ink-brown font-label text-label-sm uppercase"
+                    >
+                      CREATE ACCOUNT
+                    </button>
+                    {feedback && (
+                      <p
+                        role={feedback.kind === 'err' ? 'alert' : 'status'}
+                        className={`font-label text-[11px] font-bold uppercase ${
+                          feedback.kind === 'err' ? 'text-poster-red' : 'text-deep-teal'
+                        }`}
+                      >
+                        {feedback.msg}
+                      </p>
+                    )}
+                  </div>
+                )}
+              </>
             )}
           </div>
           <LegalFooterLinks />
-      </main>
+        </main>
       </MobileShell>
     );
   }

@@ -54,6 +54,7 @@ type GoogleIdentity struct {
 type Repository interface {
 	HeroExists(ctx context.Context, heroID string) (bool, error)
 	CreateGuestUserAndSession(ctx context.Context, handle, heroID string, tokenHash []byte, userAgent string, expiresAt time.Time, now time.Time) (*User, error)
+	CreateSavedUserAndSession(ctx context.Context, handle, heroID string, ident GoogleIdentity, tokenHash []byte, userAgent string, expiresAt time.Time, now time.Time) (*User, error)
 	GetUserBySessionHash(ctx context.Context, tokenHash []byte, now time.Time) (*User, string, error)
 	RevokeSession(ctx context.Context, tokenHash []byte, now time.Time) error
 	LinkGoogleAccount(ctx context.Context, userID string, ident GoogleIdentity) (*User, error)

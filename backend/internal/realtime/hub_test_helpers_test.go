@@ -73,6 +73,9 @@ func (r *fakeAuthRepo) HeroExists(context.Context, string) (bool, error) { retur
 func (r *fakeAuthRepo) CreateGuestUserAndSession(context.Context, string, string, []byte, string, time.Time, time.Time) (*auth.User, error) {
 	return nil, nil
 }
+func (r *fakeAuthRepo) CreateSavedUserAndSession(context.Context, string, string, auth.GoogleIdentity, []byte, string, time.Time, time.Time) (*auth.User, error) {
+	return nil, nil
+}
 func (r *fakeAuthRepo) GetUserBySessionHash(_ context.Context, tokenHash []byte, _ time.Time) (*auth.User, string, error) {
 	r.mu.Lock()
 	defer r.mu.Unlock()

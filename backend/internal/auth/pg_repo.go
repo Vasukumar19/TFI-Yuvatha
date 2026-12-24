@@ -68,6 +68,61 @@ func (r *PgRepository) CreateGuestUserAndSession(
 	return &u, nil
 }
 
+func (r *PgRepository) CreateSavedUserAndSession(
+	ctx context.Context,
+	handle, heroID string,
+	ident GoogleIdentity,
+	tokenHash []byte,
+	userAgent string,
+	expiresAt, now time.Time,
+) (*User, error) {
+	tx, err := r.pool.Begin(ctx)
+	if err != nil {
+		return nil, err
+	}
+	defer func() { _ = tx.Rollback(ctx) }()
+
+	var u User
+	err = tx.QueryRow(ctx, `
+		INSERT INTO users (handle, handle_lower, selected_hero_id, hero_changed_at, account_type, role, status, created_at, updated_at)
+		VALUES ($1, $2, $3::uuid, $4, 'saved', 'user', 'active', $4, $4)
+		RETURNING id::text, handle, avatar_key, selected_hero_id::text, hero_changed_at, account_type, role, status, xp, daily_streak, loss_streak, created_at
+	`, handle, strings.ToLower(handle), heroID, now).Scan(
+		&u.ID, &u.Handle, &u.AvatarKey, &u.SelectedHeroID, &u.HeroChangedAt,
+		&u.AccountType, &u.Role, &u.Status, &u.XP, &u.DailyStreak, &u.LossStreak, &u.CreatedAt,
+	)
+	if err != nil {
+		if isUniqueViolation(err) {
+			return nil, ErrHandleTaken
+		}
+		return nil, err
+	}
+
+	_, err = tx.Exec(ctx, `
+		INSERT INTO oauth_accounts (user_id, provider, provider_subject, email)
+		VALUES ($1::uuid, 'google', $2, $3)
+	`, u.ID, ident.Subject, ident.Email)
+	if err != nil {
+		if isUniqueViolation(err) {
+			return nil, ErrGoogleAlreadyLinked
+		}
+		return nil, err
+	}
+
+	_, err = tx.Exec(ctx, `
+		INSERT INTO sessions (user_id, token_hash, user_agent, expires_at, created_at)
+		VALUES ($1::uuid, $2, $3, $4, $5)
+	`, u.ID, tokenHash, userAgent, expiresAt, now)
+	if err != nil {
+		return nil, err
+	}
+
+	if err := tx.Commit(ctx); err != nil {
+		return nil, err
+	}
+	return &u, nil
+}
+
 func (r *PgRepository) GetUserBySessionHash(ctx context.Context, tokenHash []byte, now time.Time) (*User, string, error) {
 	var u User
 	var sessionID string

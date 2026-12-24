@@ -241,6 +241,11 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ idToken }),
     }),
+  registerGoogle: (idToken: string, handle: string, heroId: string) =>
+    request<{ user: { id: string; accountType: string } }>('/api/v1/auth/google/register', {
+      method: 'POST',
+      body: JSON.stringify({ idToken, handle, heroId }),
+    }),
   logout: () => request<{ ok: boolean }>('/api/v1/auth/logout', { method: 'POST' }),
   updateMe: (patch: { handle?: string; avatarKey?: string }) =>
     request<UserProfile>('/api/v1/me', {

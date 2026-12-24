@@ -129,6 +129,50 @@ func (s *Service) LinkGoogle(ctx context.Context, userID, idToken string) (*User
 	return s.repo.LinkGoogleAccount(ctx, userID, *ident)
 }
 
+func (s *Service) RegisterGoogle(ctx context.Context, idToken, handle, heroID, clientIP, userAgent string) (*User, string, error) {
+	if s.google == nil {
+		return nil, "", ErrGoogleNotConfigured
+	}
+	if s.limiter != nil {
+		allowed, err := s.limiter.Allow(ctx, "rl:gregister:"+clientIP, s.guestRateLimitPerHour, time.Hour)
+		if err != nil {
+			return nil, "", err
+		}
+		if !allowed {
+			return nil, "", ErrRateLimited
+		}
+	}
+	ident, err := s.google.VerifyIDToken(ctx, idToken)
+	if err != nil {
+		return nil, "", err
+	}
+	cleanHandle, err := ValidateHandle(handle, s.filter)
+	if err != nil {
+		return nil, "", err
+	}
+	heroID = strings.TrimSpace(heroID)
+	if heroID == "" {
+		return nil, "", ErrInvalidHero
+	}
+	exists, err := s.repo.HeroExists(ctx, heroID)
+	if err != nil {
+		return nil, "", err
+	}
+	if !exists {
+		return nil, "", ErrInvalidHero
+	}
+	rawToken, hash, err := GenerateSessionToken()
+	if err != nil {
+		return nil, "", err
+	}
+	now := s.now()
+	user, err := s.repo.CreateSavedUserAndSession(ctx, cleanHandle, heroID, *ident, hash, userAgent, now.Add(SessionTTL), now)
+	if err != nil {
+		return nil, "", err
+	}
+	return user, rawToken, nil
+}
+
 func (s *Service) LoginGoogle(ctx context.Context, idToken, userAgent string) (*User, string, error) {
 	if s.google == nil {
 		return nil, "", ErrGoogleNotConfigured

@@ -58,6 +58,28 @@ func (f *fakeRepo) CreateGuestUserAndSession(_ context.Context, handle, heroID s
 	return &cp, nil
 }
 
+func (f *fakeRepo) CreateSavedUserAndSession(_ context.Context, handle, heroID string, ident GoogleIdentity, tokenHash []byte, _ string, _, now time.Time) (*User, error) {
+	lower := strings.ToLower(handle)
+	if _, exists := f.usersByLower[lower]; exists {
+		return nil, ErrHandleTaken
+	}
+	if _, exists := f.googleSubs[ident.Subject]; exists {
+		return nil, ErrGoogleAlreadyLinked
+	}
+	id := "u-" + lower
+	t := now
+	u := &User{
+		ID: id, Handle: handle, AvatarKey: "popcorn_watcher", SelectedHeroID: heroID,
+		HeroChangedAt: &t, AccountType: AccountTypeSaved, Role: RoleUser, Status: StatusActive, CreatedAt: now,
+	}
+	f.usersByID[id] = u
+	f.usersByLower[lower] = id
+	f.googleSubs[ident.Subject] = id
+	f.sessions[hex.EncodeToString(tokenHash)] = id
+	cp := *u
+	return &cp, nil
+}
+
 func (f *fakeRepo) GetUserBySessionHash(_ context.Context, tokenHash []byte, _ time.Time) (*User, string, error) {
 	k := hex.EncodeToString(tokenHash)
 	if f.revoked[k] {
@@ -233,6 +255,64 @@ func TestAuthFlowHTTP(t *testing.T) {
 	w = doJSON(http.MethodPost, "/api/v1/auth/google/login", gin.H{"idToken": "good-token"}, nil)
 	if w.Code != http.StatusOK {
 		t.Fatalf("expected 200 on google login, got %d: %s", w.Code, w.Body.String())
+	}
+}
+
+func TestRegisterGoogleHTTP(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	repo := newFakeRepo()
+	google := &fakeGoogle{tokens: map[string]*GoogleIdentity{
+		"new-token": {Subject: "g-sub-new", Email: "new@example.com"},
+	}}
+	svc := NewService(repo, moderation.DefaultFilter(), &fakeLimiter{remaining: 10}, google, 10)
+	h := NewHandler(svc, false)
+
+	r := gin.New()
+	h.Register(r.Group("/api/v1"))
+
+	doJSON := func(path string, body any) *httptest.ResponseRecorder {
+		b, _ := json.Marshal(body)
+		req := httptest.NewRequest(http.MethodPost, path, bytes.NewReader(b))
+		req.Header.Set("Content-Type", "application/json")
+		w := httptest.NewRecorder()
+		r.ServeHTTP(w, req)
+		return w
+	}
+
+	// Login before register returns 404 ACCOUNT_NOT_FOUND
+	if w := doJSON("/api/v1/auth/google/login", gin.H{"idToken": "new-token"}); w.Code != http.StatusNotFound {
+		t.Fatalf("expected 404 before register, got %d: %s", w.Code, w.Body.String())
+	}
+	// Bad token rejected 401
+	if w := doJSON("/api/v1/auth/google/register", gin.H{"idToken": "bad", "handle": "NewFan", "heroId": "hero-prabhas"}); w.Code != http.StatusUnauthorized {
+		t.Fatalf("expected 401 for invalid token, got %d", w.Code)
+	}
+	// Blocked handle rejected 422
+	if w := doJSON("/api/v1/auth/google/register", gin.H{"idToken": "new-token", "handle": "caste_king", "heroId": "hero-prabhas"}); w.Code != http.StatusUnprocessableEntity {
+		t.Fatalf("expected 422 for blocked handle, got %d", w.Code)
+	}
+	// Valid register creates saved user + sets HttpOnly cookie (never admin)
+	w := doJSON("/api/v1/auth/google/register", gin.H{"idToken": "new-token", "handle": "MassFan_99", "heroId": "hero-ntr"})
+	if w.Code != http.StatusCreated {
+		t.Fatalf("expected 201 on register, got %d: %s", w.Code, w.Body.String())
+	}
+	var resp struct {
+		User User `json:"user"`
+	}
+	_ = json.Unmarshal(w.Body.Bytes(), &resp)
+	if resp.User.AccountType != AccountTypeSaved || resp.User.Role != RoleUser {
+		t.Fatalf("expected saved user role, got %+v", resp.User)
+	}
+	if len(w.Result().Cookies()) != 1 || !w.Result().Cookies()[0].HttpOnly {
+		t.Fatalf("expected HttpOnly session cookie")
+	}
+	// Duplicate google sub rejected 409
+	if w := doJSON("/api/v1/auth/google/register", gin.H{"idToken": "new-token", "handle": "AnotherFan", "heroId": "hero-prabhas"}); w.Code != http.StatusConflict {
+		t.Fatalf("expected 409 for already linked google account, got %d: %s", w.Code, w.Body.String())
+	}
+	// Subsequent login succeeds 200
+	if w := doJSON("/api/v1/auth/google/login", gin.H{"idToken": "new-token"}); w.Code != http.StatusOK {
+		t.Fatalf("expected 200 on login after register, got %d: %s", w.Code, w.Body.String())
 	}
 }
 
