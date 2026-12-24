@@ -4,12 +4,17 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"regexp"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	"tfi-yuvatha/backend/internal/battle"
 	"tfi-yuvatha/backend/internal/matchmaking"
+	"tfi-yuvatha/backend/internal/moderation"
 )
+
+var chatPhoneRe = regexp.MustCompile(`\d{10,}`)
 
 func (h *Hub) handleEnvelope(ctx context.Context, c *clientConn, env Envelope) {
 	switch env.Type {
@@ -40,6 +45,8 @@ func (h *Hub) handleEnvelope(ctx context.Context, c *clientConn, env Envelope) {
 		h.handleBattleAnswer(ctx, c, env)
 	case "battle.sticker":
 		h.handleBattleSticker(ctx, c, env)
+	case "battle.chat":
+		h.handleBattleChat(ctx, c, env)
 	case "battle.claim_win":
 		h.handleBattleClaimWin(ctx, c, env)
 	case "battle.rematch":
@@ -282,6 +289,75 @@ func (h *Hub) handleBattleSticker(ctx context.Context, c *clientConn, env Envelo
 		})
 	}
 	h.sendToClient(c, "ack", env.EventID, env.RoomID, map[string]any{"stickerId": p.StickerID})
+}
+
+// handleBattleChat relays short ephemeral post-match messages directly over WebSocket.
+// Zero database writes, zero Redis message storage, zero plaintext logging.
+func (h *Hub) handleBattleChat(ctx context.Context, c *clientConn, env Envelope) {
+	if env.RoomID == "" {
+		h.sendErrorToClient(c, env.EventID, "", ErrInvalidPayload, "roomId is required.")
+		return
+	}
+	var p ChatPayload
+	if err := json.Unmarshal(env.Payload, &p); err != nil {
+		h.sendErrorToClient(c, env.EventID, env.RoomID, ErrInvalidPayload, "Invalid chat payload.")
+		return
+	}
+	text := strings.TrimSpace(p.Text)
+	n := utf8.RuneCountInString(text)
+	if n < 1 || n > 80 {
+		h.sendErrorToClient(c, env.EventID, env.RoomID, ErrInvalidPayload, "Message must be 1-80 characters.")
+		return
+	}
+	low := strings.ToLower(text)
+	if strings.Contains(low, "http://") || strings.Contains(low, "https://") || strings.Contains(low, "www.") || chatPhoneRe.MatchString(text) {
+		h.sendErrorToClient(c, env.EventID, env.RoomID, ErrInvalidPayload, "Links and phone numbers are not allowed.")
+		return
+	}
+
+	st, err := h.engine.LoadStateForServer(ctx, env.RoomID)
+	if err != nil || st.PlayerIndex(c.user.ID) < 0 {
+		h.sendErrorToClient(c, env.EventID, env.RoomID, ErrForbidden, "Not a player in this battle.")
+		return
+	}
+	if st.Battle.IsBot {
+		h.sendErrorToClient(c, env.EventID, env.RoomID, ErrWrongState, "Post-match chat is unavailable for bot matches.")
+		return
+	}
+	if !battle.IsTerminalState(st.Battle.State) || st.Battle.State == battle.StateCancelled {
+		h.sendErrorToClient(c, env.EventID, env.RoomID, ErrWrongState, "Chat opens after the 5 rounds finish.")
+		return
+	}
+
+	if !h.allow(ctx, "rl:chat:"+c.user.ID, limitChatBurstMax, limitChatBurstWindow) {
+		h.sendErrorToClient(c, env.EventID, env.RoomID, ErrRateLimited, "Wait 2 seconds before sending again.")
+		return
+	}
+	if !h.allow(ctx, "rl:chatb:"+env.RoomID+":"+c.user.ID, limitChatBattleMax, limitChatBattleWindow) {
+		h.sendErrorToClient(c, env.EventID, env.RoomID, ErrRateLimited, "Max 10 messages per match.")
+		return
+	}
+
+	h.mu.Lock()
+	flt := h.filter
+	h.mu.Unlock()
+	if flt == nil {
+		flt = moderation.DefaultFilter()
+	}
+	if res := flt.Check(text); !res.Allowed {
+		h.sendErrorToClient(c, env.EventID, env.RoomID, ErrSafetyBlocked, "Message blocked by safety filter.")
+		return
+	}
+
+	oppID := otherPlayerID(st, c.user.ID)
+	if oppID != "" {
+		h.sendEvent(oppID, "battle.chat", "", env.RoomID, map[string]any{
+			"senderHandle": c.user.Handle,
+			"text":         text,
+			"ts":           h.cfg.Clock.Now().UTC().Format(time.RFC3339Nano),
+		})
+	}
+	h.sendToClient(c, "ack", env.EventID, env.RoomID, map[string]any{"sent": true})
 }
 
 func (h *Hub) handleBattleClaimWin(ctx context.Context, c *clientConn, env Envelope) {

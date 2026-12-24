@@ -1,7 +1,18 @@
+import { useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { DIALOGUES } from '../../data/dialogues';
 import { useLiveDialogues } from '../../lib/liveDialogues';
 import type { FinishedPayload, PlayerCard, RematchView } from '../../lib/api';
+import { AVATAR_OPTIONS, getAvatarSrc } from '../../lib/avatars';
+import { TicketCard } from '../TicketCard';
+import { STICKER_MAP } from './IntervalView';
+
+export interface ChatBubble {
+  id: string;
+  fromMe: boolean;
+  senderHandle: string;
+  text: string;
+}
 
 interface Props {
   battleId: string;
@@ -11,9 +22,49 @@ interface Props {
   rematch: RematchView | null;
   rematchBusy: boolean;
   onRematch: (action: 'request' | 'accept' | 'decline') => void;
+  chatMessages: ChatBubble[];
+  chatMuted: boolean;
+  chatError: string;
+  chatSentCount: number;
+  chatConnected: boolean;
+  incomingSticker: { senderHandle: string; stickerId: string } | null;
+  stickerNotice: string;
+  onToggleMute: () => void;
+  onSendChat: (text: string) => void;
+  onSendSticker: (stickerId: string) => void;
 }
 
-export function BattleSummaryView({ battleId, me, opponent, result, rematch, rematchBusy, onRematch }: Props) {
+export function BattleSummaryView({
+  battleId,
+  me,
+  opponent,
+  result,
+  rematch,
+  rematchBusy,
+  onRematch,
+  chatMessages,
+  chatMuted,
+  chatError,
+  chatSentCount,
+  chatConnected,
+  incomingSticker,
+  stickerNotice,
+  onToggleMute,
+  onSendChat,
+  onSendSticker,
+}: Props) {
+  const [draft, setDraft] = useState('');
+  useEffect(() => {
+    if (chatSentCount > 0) setDraft('');
+  }, [chatSentCount]);
+  const incomingMeta = incomingSticker
+    ? STICKER_MAP.find((s) => s.id === incomingSticker.stickerId)
+    : null;
+  const handleChatSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!draft.trim() || chatMuted || !chatConnected) return;
+    onSendChat(draft);
+  };
   const liveD = useLiveDialogues();
   const stripSum = result.roundStrip.reduce((a, r) => a + r.points, 0);
   const diff = Math.abs(result.scores.me - result.scores.rival);
@@ -179,6 +230,133 @@ export function BattleSummaryView({ battleId, me, opponent, result, rematch, rem
       </div>
 
       <Link to={`/battle/${battleId}/result`} className="min-h-[48px] w-full bg-mustard text-on-mustard border-2 border-ink-brown ink-shadow-sm font-headline text-headline-sm uppercase inline-flex items-center justify-center">FULL REPORT &amp; SHARE CARD</Link>
+
+      {!result.isBot && (
+        <TicketCard className="p-gutter-sm flex flex-col gap-gutter-xs" aria-label="Post-match banter">
+          <div className="flex items-center justify-between gap-gutter-xs">
+            <div className="min-w-0">
+              <p className="font-headline text-label-lg uppercase leading-none text-ink-brown">
+                POST-MATCH BANTER
+              </p>
+              <p className="font-label text-[10px] font-bold uppercase text-muted-ink mt-0.5">
+                Messages vanish after 10s • Not saved
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onToggleMute}
+              className={`min-h-[36px] px-gutter-sm border-2 border-ink-brown font-label text-[10px] font-bold uppercase shrink-0 ${
+                chatMuted ? 'bg-poster-red text-on-poster-red' : 'bg-cream text-ink-brown'
+              }`}
+            >
+              {chatMuted ? 'UNMUTE' : 'MUTE'}
+            </button>
+          </div>
+
+          {!chatMuted && incomingSticker && incomingMeta && (
+            <div className="bg-mustard text-on-mustard border-2 border-ink-brown px-gutter-sm py-1 flex items-center gap-gutter-xs">
+              <img
+                src={getAvatarSrc(incomingMeta.key)}
+                alt={incomingMeta.label}
+                className="w-8 h-8 object-cover border border-ink-brown shrink-0"
+              />
+              <p className="font-label text-[11px] font-bold uppercase truncate">
+                {incomingSticker.senderHandle}: {incomingMeta.label}
+              </p>
+            </div>
+          )}
+
+          <div className="bg-cream border-2 border-dashed border-ink-brown p-gutter-xs flex flex-col gap-1 min-h-[56px] max-h-[180px] overflow-y-auto">
+            {chatMuted ? (
+              <p className="font-label text-[11px] uppercase text-muted-ink text-center py-2">
+                Banter muted.
+              </p>
+            ) : chatMessages.length === 0 ? (
+              <p className="font-label text-[10px] uppercase text-muted-ink text-center py-2">
+                No messages yet. Tap a sticker or say GG.
+              </p>
+            ) : (
+              chatMessages.map((msg) => (
+                <div
+                  key={msg.id}
+                  className={`px-2 py-1 border-2 border-ink-brown text-[12px] leading-snug max-w-[90%] break-words ${
+                    msg.fromMe
+                      ? 'self-end bg-mustard text-on-mustard'
+                      : 'self-start bg-light-card text-ink-brown'
+                  }`}
+                >
+                  <span className="font-label text-[9px] font-bold uppercase opacity-80 block">
+                    {msg.senderHandle}
+                  </span>
+                  <span className="font-body font-semibold">{msg.text}</span>
+                </div>
+              ))
+            )}
+          </div>
+
+          <div className="flex flex-col gap-1">
+            <div className="flex items-center justify-between gap-gutter-xs">
+              <span className="font-label text-[10px] font-bold uppercase text-muted-ink">
+                QUICK STICKERS
+              </span>
+              {stickerNotice && (
+                <span className="font-label text-[10px] font-bold uppercase text-deep-teal">
+                  {stickerNotice}
+                </span>
+              )}
+            </div>
+            <div className="grid grid-cols-3 gap-1.5">
+              {STICKER_MAP.map((s) => {
+                const av = AVATAR_OPTIONS.find((a) => a.key === s.key);
+                return (
+                  <button
+                    key={s.id}
+                    type="button"
+                    disabled={chatMuted || !chatConnected}
+                    onClick={() => onSendSticker(s.id)}
+                    className="min-h-[44px] bg-cream border-2 border-ink-brown px-1 py-1 flex items-center gap-1 text-left min-w-0 disabled:opacity-50 active:translate-x-[1px] active:translate-y-[1px]"
+                  >
+                    <img
+                      src={av?.src ?? getAvatarSrc(s.key)}
+                      alt={s.label}
+                      className="w-7 h-7 object-cover border border-ink-brown shrink-0"
+                    />
+                    <span className="font-label text-[9px] font-bold uppercase leading-tight truncate">
+                      {s.label}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <form onSubmit={handleChatSubmit} className="flex items-center gap-1.5">
+            <input
+              type="text"
+              value={draft}
+              onChange={(e) => setDraft(e.target.value)}
+              maxLength={80}
+              disabled={chatMuted || !chatConnected}
+              placeholder={chatMuted ? 'Muted' : 'Say GG... (max 80 chars)'}
+              aria-label="Post-match message"
+              className="flex-1 min-w-0 min-h-[44px] bg-cream text-ink-brown border-2 border-ink-brown px-2.5 font-body text-body-md placeholder:text-muted-ink disabled:opacity-50"
+            />
+            <button
+              type="submit"
+              disabled={chatMuted || !chatConnected || draft.trim().length === 0}
+              className="min-h-[44px] px-3 bg-deep-teal text-on-deep-teal border-2 border-ink-brown font-label text-label-sm uppercase shrink-0 disabled:opacity-50"
+            >
+              SEND
+            </button>
+          </form>
+
+          {chatError && (
+            <p role="alert" className="bg-poster-red text-on-poster-red border-2 border-ink-brown px-2 py-1 font-label text-[10px] font-bold uppercase text-center">
+              {chatError}
+            </p>
+          )}
+        </TicketCard>
+      )}
     </div>
   );
 }

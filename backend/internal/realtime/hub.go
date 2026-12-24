@@ -20,6 +20,7 @@ import (
 	"tfi-yuvatha/backend/internal/auth"
 	"tfi-yuvatha/backend/internal/battle"
 	"tfi-yuvatha/backend/internal/matchmaking"
+	"tfi-yuvatha/backend/internal/moderation"
 )
 
 const (
@@ -32,8 +33,12 @@ const (
 	limitQueueJoinWindow = time.Minute
 	limitAnswerMax       = 6
 	limitAnswerWindow    = 5 * time.Second
-	limitStickerMax      = 5
-	limitStickerWindow   = 10 * time.Second
+	limitStickerMax       = 5
+	limitStickerWindow    = 10 * time.Second
+	limitChatBurstMax     = 1
+	limitChatBurstWindow  = 2 * time.Second
+	limitChatBattleMax    = 10
+	limitChatBattleWindow = time.Hour
 	limitInviteCreateMax = 10
 	limitInviteWindow    = 10 * time.Minute
 )
@@ -150,6 +155,7 @@ type Hub struct {
 	meta     MetaStore
 	presence PresenceStore
 	limiter  auth.RateLimiter
+	filter   *moderation.Filter
 	cfg      Config
 	logger   *slog.Logger
 
@@ -207,6 +213,12 @@ func NewHub(
 		workerSem:     make(chan struct{}, cfg.TickWorkers),
 		stopCh:        make(chan struct{}),
 	}
+}
+
+func (h *Hub) SetModerationFilter(f *moderation.Filter) {
+	h.mu.Lock()
+	h.filter = f
+	h.mu.Unlock()
 }
 
 func (h *Hub) wake() {

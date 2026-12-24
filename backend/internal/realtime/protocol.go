@@ -23,6 +23,8 @@ const (
 	ErrOpponentOnline   = "OPPONENT_CONNECTED"
 	ErrRematchDeclined  = "REMATCH_DECLINED"
 	ErrRematchDisallowed = "REMATCH_NOT_ALLOWED"
+	ErrSafetyBlocked     = "SAFETY_BLOCKED"
+	ErrWrongState        = "WRONG_STATE"
 )
 
 var validStickers = map[string]bool{
@@ -152,6 +154,10 @@ type QueueJoinPayload struct {
 type AnswerPayload struct {
 	Round  int    `json:"round"`
 	Option string `json:"option"`
+}
+
+type ChatPayload struct {
+	Text string `json:"text"`
 }
 
 type StickerPayload struct {

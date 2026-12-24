@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { BattleSummaryView } from '../components/battle/BattleSummaryView';
+import { BattleSummaryView, type ChatBubble } from '../components/battle/BattleSummaryView';
 import { ClimaxView } from '../components/battle/ClimaxView';
 import { FaceOffView } from '../components/battle/FaceOffView';
 import { IntervalView } from '../components/battle/IntervalView';
@@ -41,17 +41,74 @@ export function BattlePage() {
   const [rematchBusy, setRematchBusy] = useState(false);
   const [incomingSticker, setIncomingSticker] = useState<{ senderHandle: string; stickerId: string } | null>(null);
   const [stickerNotice, setStickerNotice] = useState('');
+  const [chatMessages, setChatMessages] = useState<ChatBubble[]>([]);
+  const [chatMuted, setChatMuted] = useState(false);
+  const [chatError, setChatError] = useState('');
+  const [chatSentCount, setChatSentCount] = useState(0);
+  const chatMutedRef = useRef(false);
+  const pendingChatRef = useRef<Map<string, string>>(new Map());
+  const chatTimersRef = useRef<Set<number>>(new Set());
+  const stickerTimerRef = useRef<number | null>(null);
+  const stickerNoticeTimerRef = useRef<number | null>(null);
+  const chatErrorTimerRef = useRef<number | null>(null);
+  const chatSeqRef = useRef(0);
+
+  chatMutedRef.current = chatMuted;
+
+  const clearChatTimers = useCallback(() => {
+    chatTimersRef.current.forEach((id) => window.clearTimeout(id));
+    chatTimersRef.current.clear();
+    if (stickerTimerRef.current !== null) {
+      window.clearTimeout(stickerTimerRef.current);
+      stickerTimerRef.current = null;
+    }
+    if (stickerNoticeTimerRef.current !== null) {
+      window.clearTimeout(stickerNoticeTimerRef.current);
+      stickerNoticeTimerRef.current = null;
+    }
+    if (chatErrorTimerRef.current !== null) {
+      window.clearTimeout(chatErrorTimerRef.current);
+      chatErrorTimerRef.current = null;
+    }
+  }, []);
+
+  const pushChatBubble = useCallback((bubble: ChatBubble) => {
+    setChatMessages((prev) => [...prev.slice(-4), bubble]);
+    const tid = window.setTimeout(() => {
+      chatTimersRef.current.delete(tid);
+      setChatMessages((prev) => prev.filter((m) => m.id !== bubble.id));
+    }, 10000);
+    chatTimersRef.current.add(tid);
+  }, []);
+
+  const showChatError = useCallback((msg: string) => {
+    setChatError(msg);
+    if (chatErrorTimerRef.current !== null) {
+      window.clearTimeout(chatErrorTimerRef.current);
+    }
+    chatErrorTimerRef.current = window.setTimeout(() => {
+      chatErrorTimerRef.current = null;
+      setChatError('');
+    }, 4000);
+  }, []);
+
+  useEffect(() => clearChatTimers, [clearChatTimers]);
 
   // Reset state if navigating to a rematch battle ID.
   useEffect(() => {
+    clearChatTimers();
+    pendingChatRef.current.clear();
     setSnap(null);
     setLoadError('');
     setActionError('');
     setIncomingSticker(null);
     setStickerNotice('');
+    setChatMessages([]);
+    setChatError('');
+    setChatSentCount(0);
     wsArrivedRef.current = false;
     clampedMinsRef.current.clear();
-  }, [battleId]);
+  }, [battleId, clearChatTimers]);
 
   const onFrame = useCallback(
     (env: WsEnvelope) => {
@@ -162,9 +219,46 @@ export function BattlePage() {
           setSnap((prev) => (prev ? { ...prev, opponentDisconnectGraceEnd: null } : prev));
           break;
         case 'battle.sticker': {
+          if (chatMutedRef.current) break;
           const s = { senderHandle: String(p.senderHandle ?? 'Rival'), stickerId: String(p.stickerId ?? '') };
           setIncomingSticker(s);
-          window.setTimeout(() => setIncomingSticker((cur) => (cur === s ? null : cur)), 3000);
+          if (stickerTimerRef.current !== null) {
+            window.clearTimeout(stickerTimerRef.current);
+          }
+          stickerTimerRef.current = window.setTimeout(() => {
+            stickerTimerRef.current = null;
+            setIncomingSticker((cur) => (cur === s ? null : cur));
+          }, 3000);
+          break;
+        }
+        case 'battle.chat': {
+          if (chatMutedRef.current) break;
+          const text = String(p.text ?? '').trim();
+          if (!text) break;
+          chatSeqRef.current += 1;
+          pushChatBubble({
+            id: env.eventId || `rx_${Date.now()}_${chatSeqRef.current}`,
+            fromMe: false,
+            senderHandle: String(p.senderHandle ?? 'Rival'),
+            text,
+          });
+          break;
+        }
+        case 'ack': {
+          if (env.eventId && pendingChatRef.current.has(env.eventId)) {
+            const text = pendingChatRef.current.get(env.eventId) ?? '';
+            pendingChatRef.current.delete(env.eventId);
+            setChatError('');
+            if (text) {
+              setChatSentCount((n) => n + 1);
+              pushChatBubble({
+                id: env.eventId,
+                fromMe: true,
+                senderHandle: 'YOU',
+                text,
+              });
+            }
+          }
           break;
         }
         case 'battle.finished': {
@@ -200,12 +294,17 @@ export function BattlePage() {
         case 'error':
           setClaimBusy(false);
           setRematchBusy(false);
+          if (env.eventId && pendingChatRef.current.has(env.eventId)) {
+            pendingChatRef.current.delete(env.eventId);
+            showChatError(String(p.message ?? 'Message could not be sent.'));
+            break;
+          }
           setActionError(String(p.message ?? 'Action failed.'));
           window.setTimeout(() => setActionError(''), 3500);
           break;
       }
     },
-    [battleId, navigate],
+    [battleId, navigate, pushChatBubble, showChatError],
   );
 
   const { status, serverNowMs, syncServerNow, send } = useRealtime(onFrame);
@@ -255,7 +354,29 @@ export function BattlePage() {
   const handleSendSticker = (stickerId: string) => {
     send('battle.sticker', battleId, { stickerId });
     setStickerNotice('SENT!');
-    window.setTimeout(() => setStickerNotice(''), 1200);
+    if (stickerNoticeTimerRef.current !== null) {
+      window.clearTimeout(stickerNoticeTimerRef.current);
+    }
+    stickerNoticeTimerRef.current = window.setTimeout(() => {
+      stickerNoticeTimerRef.current = null;
+      setStickerNotice('');
+    }, 1200);
+  };
+
+  const handleSendChat = (rawText: string) => {
+    const text = rawText.trim();
+    if (!text) return;
+    if (status !== 'open') {
+      showChatError('Reconnecting... wait a moment.');
+      return;
+    }
+    if (text.length > 80) {
+      showChatError('Message must be 1-80 characters.');
+      return;
+    }
+    setChatError('');
+    const eventId = send('battle.chat', battleId, { text });
+    pendingChatRef.current.set(eventId, text);
   };
 
   const handleRematch = (action: 'request' | 'accept' | 'decline') => {
@@ -529,6 +650,25 @@ export function BattlePage() {
               rematch={snap.rematch ?? null}
               rematchBusy={rematchBusy}
               onRematch={handleRematch}
+              chatMessages={chatMessages}
+              chatMuted={chatMuted}
+              chatError={chatError}
+              chatSentCount={chatSentCount}
+              chatConnected={status === 'open'}
+              incomingSticker={incomingSticker}
+              stickerNotice={stickerNotice}
+              onToggleMute={() => {
+                setChatMuted((m) => {
+                  const next = !m;
+                  if (next) {
+                    setIncomingSticker(null);
+                    setChatMessages((prev) => prev.filter((b) => b.fromMe));
+                  }
+                  return next;
+                });
+              }}
+              onSendChat={handleSendChat}
+              onSendSticker={handleSendSticker}
             />
           )}
         </main>

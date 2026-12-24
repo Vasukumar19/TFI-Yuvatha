@@ -53,12 +53,16 @@ func main() {
 	alerter := httputil.NewAlerter(cfg.AlertWebhookURL, metrics)
 
 	var pgPing health.Pinger
-	pgPool, err := db.ConnectWithPool(ctx, cfg.DatabaseURL, int32(cfg.DBMaxConns))
-	if err != nil {
-		logger.Warn("postgres not ready at startup", "error", err.Error())
+	pgPool, pgErr := db.ConnectWithPool(ctx, cfg.DatabaseURL, int32(cfg.DBMaxConns))
+	if pgErr != nil {
+		logger.Error("postgres not ready at startup", "error", pgErr.Error())
 		alerter.Notify("pg_startup", "critical", "postgres not ready at startup")
+		if cfg.AppEnv == "production" && cfg.DatabaseURL != "" {
+			os.Exit(1)
+		}
 		if cfg.DatabaseURL != "" {
-			pgPing = func(context.Context) error { return err }
+			capturedPgErr := pgErr
+			pgPing = func(context.Context) error { return capturedPgErr }
 		}
 	} else {
 		defer pgPool.Close()
@@ -66,12 +70,13 @@ func main() {
 	}
 
 	var redisPing health.Pinger
-	redisClient, err := redis.Connect(ctx, cfg.RedisURL)
-	if err != nil {
-		logger.Warn("redis not ready at startup", "error", err.Error())
+	redisClient, redisErr := redis.Connect(ctx, cfg.RedisURL)
+	if redisErr != nil {
+		logger.Warn("redis not ready at startup", "error", redisErr.Error())
 		alerter.Notify("redis_startup", "critical", "redis not ready at startup")
 		if cfg.RedisURL != "" {
-			redisPing = func(context.Context) error { return err }
+			capturedRedisErr := redisErr
+			redisPing = func(context.Context) error { return capturedRedisErr }
 		}
 	} else {
 		defer func() { _ = redisClient.Close() }()
@@ -150,6 +155,7 @@ func main() {
 			BotStartLimit:  cfg.BotStartLimitPerMin,
 			QueueIdlePoll:  time.Duration(cfg.QueueIdlePollSec) * time.Second,
 		}, logger)
+		rtHub.SetModerationFilter(modFilter)
 		rtHub.SetConnDeltaHook(func(delta int64) {
 			metrics.WSActive.Add(delta)
 		})
@@ -223,10 +229,20 @@ func main() {
 	studioHandler := studio.NewHandler(studioSvc, authSvc)
 	studioHandler.SetRateLimiter(limiter)
 	studioHandler.Register(api, authHandler.RequireAuth())
-	admHandler := admin.NewHandler(admin.NewService(pgPool, modFilter))
-	admHandler.SetRateLimiter(limiter)
-	admHandler.SetAuthService(authSvc)
-	admHandler.Register(api, authHandler.RequireAuth())
+	if pgPool != nil {
+		admHandler := admin.NewHandler(admin.NewService(pgPool, modFilter))
+		admHandler.SetRateLimiter(limiter)
+		admHandler.SetAuthService(authSvc)
+		admHandler.Register(api, authHandler.RequireAuth())
+	} else {
+		unavailAdm := func(c *gin.Context) {
+			httputil.WriteError(c, http.StatusServiceUnavailable, "DB_UNAVAILABLE", "Database is not available.", nil)
+		}
+		api.GET("/talent", unavailAdm)
+		api.GET("/dialogues", unavailAdm)
+		api.GET("/question-categories", unavailAdm)
+		api.GET("/buzz", unavailAdm)
+	}
 
 	// Protected ops metrics endpoint (X-Metrics-Token header OR admin session).
 	api.GET("/ops/metrics", func(c *gin.Context) {
