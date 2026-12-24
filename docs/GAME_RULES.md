@@ -29,14 +29,14 @@ All open questions from Phase 0 are resolved below per product-owner sign-off.
 ---
 
 ## 2. 1v1 Quiz Battle & Solo Rules
-1. **Format**: **5 rounds**, **15 seconds** (`15,000 ms`) each.
+1. **Format**: **5 rounds**, **10 seconds** (`10,000 ms`) each.
 2. **Round sequence (fixes prototype R4 skip bug)**:
    `Face-Off (3-2-1-GO!) → R1 → R2 → R3 → Interval (5s + 6 reaction stickers) → R4 → Climax Intro → R5 (2×) → Result`
 3. **Answer submission**: Strictly **one immutable answer per player per round** (no changes). Server never sends `correct_option` before the round closes.
 4. **Scoring formula (confirmed)**:
    - Wrong or timeout: `0`
-   - Correct (Rounds 1–4): `100 + floor(25 × time_left_ms / 15000)` → `100..125`
-   - **Round 5 doubles Round 5 ONLY**: `2 × (100 + floor(25 × time_left_ms / 15000))` → `200..250`
+   - Correct (Rounds 1–4): `100 + floor(25 × time_left_ms / 10000)` → `100..125`
+   - **Round 5 doubles Round 5 ONLY**: `2 × (100 + floor(25 × time_left_ms / 10000))` → `200..250`
    - **Max possible match score = `4 × 125 + 250 = 750`.**
 5. **Tie-breaker**: Equal score → **lower total response time (`correct_response_ms`) on correct answers wins**. Still equal → **draw**.
 6. **Three correct in a row**: Displays the streak dialogue line only — **no bonus points**.

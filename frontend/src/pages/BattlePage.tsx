@@ -34,7 +34,7 @@ export function BattlePage() {
     oppGraceSec: number | null;
     phaseSec: number;
     roundSec: number;
-  }>({ countdownSec: null, oppGraceSec: null, phaseSec: 0, roundSec: 15 });
+  }>({ countdownSec: null, oppGraceSec: null, phaseSec: 0, roundSec: 10 });
   const wsArrivedRef = useRef(false);
   const clampedMinsRef = useRef<Map<string, number>>(new Map());
   const [claimBusy, setClaimBusy] = useState(false);
@@ -270,7 +270,7 @@ export function BattlePage() {
   const roundDurationMs =
     !Number.isNaN(roundStartMs) && !Number.isNaN(roundEndMs) && roundEndMs > roundStartMs
       ? roundEndMs - roundStartMs
-      : 15000;
+      : 10000;
   const phaseEndMs = parseMs(snap?.phaseEndsAt);
   const graceEndMs = parseMs(snap?.opponentDisconnectGraceEnd);
   const snapState = snap?.state ?? '';

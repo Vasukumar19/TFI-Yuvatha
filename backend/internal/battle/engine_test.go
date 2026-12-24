@@ -122,7 +122,7 @@ func TestFullFlowMax750NoLeakAndRound4NotSkipped(t *testing.T) {
 			t.Fatalf("expected Round 5 multiplier=2, got %d", snap.Multiplier)
 		}
 
-		// Both answer instantaneously -> time_left_ms = 15000 -> 125 pts (250 in R5) -> max 750!
+		// Both answer instantaneously -> time_left_ms = 10000 -> 125 pts (250 in R5) -> max 750!
 		ack, rev, err := eng.SubmitAnswer(ctx, b.ID, "user-a", r, qs[r-1].CorrectOption)
 		if err != nil || rev != nil {
 			t.Fatalf("A submit R%d: ack=%v rev=%v err=%v", r, ack, rev, err)
@@ -266,20 +266,20 @@ func TestTieBreakAndDraw(t *testing.T) {
 		t.Fatalf("expected user-a tie_time, got w=%v reason=%s", w, reason)
 	}
 
-	// Verify exact engine round timing tie-break: same speed bonus bucket (floor(25*t/15000))
-	// but different response_ms! At t_left=14900ms vs 14500ms, both get floor(24.x)=24 bonus = 124 pts.
+	// Verify exact engine round timing tie-break: same speed bonus bucket (floor(25*t/10000))
+	// but different response_ms! At t_left=9900ms vs 9700ms, both get floor(24.x)=24 bonus = 124 pts.
 	ctx := context.Background()
 	eng, _, clock, _ := newTestHarness(t)
 	bt := createStartedBattle(t, eng, clock)
 	qs := testQuestions()
 	for r := 1; r <= 5; r++ {
 		if r == 1 {
-			clock.Advance(100 * time.Millisecond) // A: 14900ms left -> speed 24 (124 pts)
+			clock.Advance(100 * time.Millisecond) // A: 9900ms left -> speed 24 (124 pts)
 			_, _, err := eng.SubmitAnswer(ctx, bt.ID, "user-a", r, qs[r-1].CorrectOption)
 			if err != nil {
 				t.Fatal(err)
 			}
-			clock.Advance(400 * time.Millisecond) // B: 14500ms left -> speed 24 (124 pts)
+			clock.Advance(200 * time.Millisecond) // B: 9700ms left -> speed 24 (124 pts)
 			_, _, err = eng.SubmitAnswer(ctx, bt.ID, "user-b", r, qs[r-1].CorrectOption)
 			if err != nil {
 				t.Fatal(err)

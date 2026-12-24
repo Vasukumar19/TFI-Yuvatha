@@ -26,8 +26,8 @@ const (
 	ReasonCancelled = "cancelled"
 
 	TotalRounds        = 5
-	RoundDuration      = 15 * time.Second
-	RoundDurationMs    = int64(15000)
+	RoundDuration      = 10 * time.Second
+	RoundDurationMs    = int64(10000)
 	ReconnectWindow    = 15 * time.Second
 	DefaultCountdown   = 3 * time.Second
 	DefaultReveal      = 2 * time.Second

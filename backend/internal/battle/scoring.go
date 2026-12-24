@@ -17,7 +17,7 @@ type GradeResult struct {
 
 // GradeAnswer computes authoritative round scoring strictly on the server:
 //   - Wrong or timeout = 0
-//   - Correct = (100 + floor(25 * time_left_ms / 15000)) * multiplier
+//   - Correct = (100 + floor(25 * time_left_ms / 10000)) * multiplier
 //   - Round 5 has multiplier = 2 (max 250; max match score = 750)
 func GradeAnswer(chosen, correct string, startedAt, expiresAt, receivedAt time.Time, multiplier int) (GradeResult, error) {
 	if !questions.IsValidOption(chosen) {
