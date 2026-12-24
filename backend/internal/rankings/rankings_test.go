@@ -154,7 +154,7 @@ func TestPostgresRankingsPrivacyAndDailyRound(t *testing.T) {
 		return w
 	}
 
-	// 1. All 4 hero tabs return all 10 heroes.
+	// 1. All 4 hero tabs return all 16 heroes (Tier 1 + Tier 2).
 	for _, tab := range []string{"knowledge", "power", "weekly", "monthly"} {
 		w := req(http.MethodGet, "/api/v1/rankings?tab="+tab, "", "")
 		if w.Code != 200 {
@@ -162,8 +162,8 @@ func TestPostgresRankingsPrivacyAndDailyRound(t *testing.T) {
 		}
 		var rr RankingsResponse
 		_ = json.Unmarshal(w.Body.Bytes(), &rr)
-		if len(rr.Heroes) != 10 {
-			t.Fatalf("tab %s expected 10 heroes, got %d", tab, len(rr.Heroes))
+		if len(rr.Heroes) != 16 {
+			t.Fatalf("tab %s expected 16 heroes, got %d", tab, len(rr.Heroes))
 		}
 		if tab == "knowledge" {
 			for _, h := range rr.Heroes {

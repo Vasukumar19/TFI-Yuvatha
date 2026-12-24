@@ -129,11 +129,11 @@ export function RankingsPage() {
               <p className="bg-cream border-2 border-dashed border-ink-brown p-gutter-sm text-center font-body text-[12px] text-muted-ink">
                 {tab === 'knowledge'
                   ? 'No saved-fan answers recorded yet. Each hero needs 200 answers to show accuracy.'
-                  : 'No ranked battle points recorded yet for this period. Showing real zeros for all 10 heroes.'}
+                  : `No ranked battle points recorded yet for this period. Showing real zeros for all ${heroes.length} heroes.`}
               </p>
             )}
 
-            <section aria-label="Heroes ranked 4 to 10" className="flex flex-col gap-gutter-xs">
+            <section aria-label={`Heroes ranked 4 to ${heroes.length}`} className="flex flex-col gap-gutter-xs">
               {restHeroes.map((h) => {
                 const isKnowledge = tab === 'knowledge';
                 const pct = Math.min(100, Math.round((h.answeredCount / h.requiredAnswers) * 100));

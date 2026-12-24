@@ -196,8 +196,8 @@ func TestAdminSecuritySnapshotsAndAudit(t *testing.T) {
 		t.Fatalf("default CSV import overwrote admin edit! got cost=%d", stillCost)
 	}
 
-	// 4. Heroes add/edit with accentColor & displayOrder > 10.
-	wh := do("POST", "/api/v1/admin/heroes", tAdmin, map[string]any{"slug": "test-admin-hero-11", "name": "TEST HERO", "monogram": "TH", "epithet": "TEST STAR", "displayOrder": 11, "accentColor": "#123456"})
+	// 4. Heroes add/edit with accentColor & displayOrder > 16.
+	wh := do("POST", "/api/v1/admin/heroes", tAdmin, map[string]any{"slug": "test-admin-hero-99", "name": "TEST HERO", "monogram": "TH", "epithet": "TEST STAR", "displayOrder": 99, "accentColor": "#123456"})
 	if wh.Code != 201 {
 		t.Fatalf("create hero failed: %d %s", wh.Code, wh.Body.String())
 	}
