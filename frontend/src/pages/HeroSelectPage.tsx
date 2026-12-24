@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import shockedUncle from '../assets/shocked_uncle.jpg';
 import { BackIcon } from '../components/Icons';
 import { MobileShell } from '../components/MobileShell';
@@ -22,7 +22,6 @@ function formatCooldownDate(iso: string | null): string {
 
 export function HeroSelectPage() {
   const qc = useQueryClient();
-  const navigate = useNavigate();
   const liveD = useLiveDialogues();
 
   const heroesQuery = useQuery({
@@ -74,11 +73,12 @@ export function HeroSelectPage() {
     mutationFn: () => api.createGuest(nickname.trim(), selectedId),
     onSuccess: async () => {
       setFormError('');
+      setFormSuccess('Hero selected.');
       await Promise.all([
         qc.invalidateQueries({ queryKey: ['me'] }),
         qc.invalidateQueries({ queryKey: ['heroes'] }),
+        qc.invalidateQueries({ queryKey: ['home'] }),
       ]);
-      navigate('/matchmaking');
     },
     onError: (err) => {
       setFormSuccess('');
@@ -94,6 +94,7 @@ export function HeroSelectPage() {
       await Promise.all([
         qc.invalidateQueries({ queryKey: ['me'] }),
         qc.invalidateQueries({ queryKey: ['heroes'] }),
+        qc.invalidateQueries({ queryKey: ['home'] }),
       ]);
     },
     onError: (err) => {
@@ -191,17 +192,6 @@ export function HeroSelectPage() {
           <p className="bg-light-card border-2 border-ink-brown px-gutter-md py-gutter-sm font-body text-body-md text-muted-ink">
             Hero lock active. Next change available after{' '}
             <strong className="text-ink-brown">{formatCooldownDate(user.heroChangeAvailableAt)}</strong>.
-          </p>
-        )}
-
-        {formError && (
-          <p role="alert" className="bg-poster-red text-on-poster-red border-2 border-ink-brown p-gutter-sm font-label text-label-sm uppercase">
-            {formError}
-          </p>
-        )}
-        {formSuccess && (
-          <p role="status" className="bg-deep-teal text-on-deep-teal border-2 border-ink-brown p-gutter-sm font-label text-label-sm uppercase">
-            {formSuccess}
           </p>
         )}
 
@@ -303,7 +293,22 @@ export function HeroSelectPage() {
         )}
       </main>
 
-      <div className="fixed bottom-14 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-cream border-t-2 sm:border-x-2 border-ink-brown px-gutter-md py-gutter-sm z-20 flex items-center justify-between gap-gutter-sm">
+      <div className="fixed bottom-14 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-cream border-t-2 sm:border-x-2 border-ink-brown px-gutter-md py-gutter-sm z-20 flex flex-col gap-1.5">
+        {formError && (
+          <p role="alert" className="font-label text-[10px] font-bold uppercase text-poster-red leading-tight">
+            {formError}
+          </p>
+        )}
+        {formSuccess && (
+          <div role="status" className="flex items-center justify-between gap-2 bg-deep-teal text-on-deep-teal border-2 border-ink-brown px-2 py-1">
+            <span className="font-label text-[10px] font-bold uppercase truncate">{formSuccess}</span>
+            <div className="flex items-center gap-2 shrink-0">
+              <Link to="/" className="font-label text-[10px] font-bold uppercase underline">HOME</Link>
+              <Link to="/matchmaking" className="font-label text-[10px] font-bold uppercase underline text-mustard">PLAY 1V1</Link>
+            </div>
+          </div>
+        )}
+        <div className="flex items-center justify-between gap-gutter-sm">
         <div className="min-w-0 flex-1">
           <p className="font-headline text-label-lg uppercase leading-tight text-ink-brown truncate">
             {selectedHero ? `YOU REPRESENT ${selectedHero.name}` : 'PICK A HERO'}
@@ -323,6 +328,7 @@ export function HeroSelectPage() {
                 ? 'MY HERO'
                 : 'SWITCH HERO'}
         </button>
+        </div>
       </div>
     </MobileShell>
   );
