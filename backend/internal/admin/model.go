@@ -8,7 +8,6 @@ import (
 
 var (
 	AllowedTalentRoles = []string{"HERO", "HEROINE", "VILLAIN", "DIRECTOR", "MUSIC", "COMEDIAN", "SUPPORTING"}
-	AllowedQuestionCat = []string{"SONGS", "DIALOGUES", "DIRECTORS", "BOX_OFFICE"}
 )
 
 var (
@@ -54,21 +53,35 @@ type HeroAdminItem struct {
 	Active       bool    `json:"active"`
 }
 
+type QuestionCategoryItem struct {
+	Code         string `json:"code"`
+	Label        string `json:"label"`
+	DisplayOrder int    `json:"displayOrder"`
+	Active       bool   `json:"active"`
+}
+
 type QuestionAdminItem struct {
-	ID            string    `json:"id"`
-	Prompt        string    `json:"prompt"`
-	OptionA       string    `json:"optionA"`
-	OptionB       string    `json:"optionB"`
-	OptionC       string    `json:"optionC"`
-	OptionD       string    `json:"optionD"`
-	CorrectOption string    `json:"correctOption"`
-	Film          string    `json:"film"`
-	Category      string    `json:"category"`
-	Difficulty    int       `json:"difficulty"`
-	SourceLink    string    `json:"sourceLink"`
-	IsTest        bool      `json:"isTest"`
-	Status        string    `json:"status"`
-	CreatedAt     time.Time `json:"createdAt"`
+	ID                 string    `json:"id"`
+	ExternalID         *string   `json:"externalId"`
+	Prompt             string    `json:"prompt"`
+	OptionA            string    `json:"optionA"`
+	OptionB            string    `json:"optionB"`
+	OptionC            string    `json:"optionC"`
+	OptionD            string    `json:"optionD"`
+	CorrectOption      string    `json:"correctOption"`
+	Film               string    `json:"film"`
+	Category           string    `json:"category"`
+	Subcategory        *string   `json:"subcategory"`
+	QuizFormat         *string   `json:"quizFormat"`
+	Difficulty         int       `json:"difficulty"`
+	DifficultyLabel    *string   `json:"difficultyLabel"`
+	Explanation        *string   `json:"explanation"`
+	SourceLink         string    `json:"sourceLink"`
+	SourceType         *string   `json:"sourceType"`
+	VerificationStatus *string   `json:"verificationStatus"`
+	IsTest             bool      `json:"isTest"`
+	Status             string    `json:"status"`
+	CreatedAt          time.Time `json:"createdAt"`
 }
 
 type StudioCommentAdmin struct {

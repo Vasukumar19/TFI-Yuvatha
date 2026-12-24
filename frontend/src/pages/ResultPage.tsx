@@ -18,8 +18,6 @@ const CAP_LABELS: Record<string, string> = {
   opponent_cap: '3-MATCH RIVAL CAP',
 };
 
-const CAT_ORDER = ['SONGS', 'DIALOGUES', 'DIRECTORS', 'BOX_OFFICE'] as const;
-
 export function ResultPage() {
   const { battleId = '' } = useParams();
   const [copied, setCopied] = useState(false);
@@ -71,13 +69,12 @@ export function ResultPage() {
 
   // Build Cinema Report Card using ONLY categories that had questions in this battle.
   const categoryStats = res
-    ? CAT_ORDER.map((cat) => {
+    ? Array.from(new Set(res.answerReview.map((r) => r.category))).map((cat) => {
         const items = res.answerReview.filter((r) => r.category === cat);
-        if (items.length === 0) return null;
         const correct = items.filter((r) => r.isCorrect).length;
         const pts = items.reduce((a, r) => a + r.pointsAwarded, 0);
         return { cat, total: items.length, correct, pts };
-      }).filter((x): x is NonNullable<typeof x> => x !== null)
+      })
     : [];
 
   return (

@@ -12,6 +12,7 @@ import (
 	"github.com/jackc/pgx/v5"
 
 	"tfi-yuvatha/backend/internal/auth"
+	"tfi-yuvatha/backend/internal/questions"
 )
 
 var hexColorRe = regexp.MustCompile(`^#[0-9A-Fa-f]{6}$`)
@@ -165,15 +166,57 @@ func (s *Service) UpdateHero(ctx context.Context, adm *auth.User, id string, in 
 
 // --- QUIZ QUESTIONS ---
 
+func (s *Service) ListQuestionCategories(ctx context.Context, activeOnly bool) ([]QuestionCategoryItem, error) {
+	rows, err := s.pool.Query(ctx, `
+		SELECT code, label, display_order, active
+		FROM question_categories
+		WHERE ($1 = FALSE OR active = TRUE)
+		ORDER BY display_order ASC, code ASC
+	`, activeOnly)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := make([]QuestionCategoryItem, 0)
+	for rows.Next() {
+		var item QuestionCategoryItem
+		if err := rows.Scan(&item.Code, &item.Label, &item.DisplayOrder, &item.Active); err != nil {
+			return nil, err
+		}
+		out = append(out, item)
+	}
+	return out, rows.Err()
+}
+
+func ensureQuestionCategoryTx(ctx context.Context, tx pgx.Tx, code string) error {
+	_, err := tx.Exec(ctx, `
+		INSERT INTO question_categories (code, label)
+		VALUES ($1, $2)
+		ON CONFLICT (code) DO NOTHING
+	`, code, questions.FormatCategoryLabel(code))
+	return err
+}
+
+const questionAdminSelectCols = `id::text, external_id, prompt, option_a, option_b, option_c, option_d, correct_option, film, category, subcategory, quiz_format, difficulty, difficulty_label, explanation, source_link, source_type, verification_status, is_test, status, created_at`
+
+func scanQuestionAdmin(row interface{ Scan(...any) error }, q *QuestionAdminItem) error {
+	return row.Scan(
+		&q.ID, &q.ExternalID, &q.Prompt, &q.OptionA, &q.OptionB, &q.OptionC, &q.OptionD,
+		&q.CorrectOption, &q.Film, &q.Category, &q.Subcategory, &q.QuizFormat,
+		&q.Difficulty, &q.DifficultyLabel, &q.Explanation, &q.SourceLink, &q.SourceType,
+		&q.VerificationStatus, &q.IsTest, &q.Status, &q.CreatedAt,
+	)
+}
+
 func (s *Service) ListQuestions(ctx context.Context, search, category, status string) ([]QuestionAdminItem, error) {
 	rows, err := s.pool.Query(ctx, `
-		SELECT id::text, prompt, option_a, option_b, option_c, option_d, correct_option, film, category, difficulty, source_link, is_test, status, created_at
+		SELECT `+questionAdminSelectCols+`
 		FROM questions
-		WHERE ($1 = '' OR LOWER(prompt) LIKE '%' || LOWER($1) || '%' OR LOWER(film) LIKE '%' || LOWER($1) || '%')
+		WHERE ($1 = '' OR LOWER(prompt) LIKE '%' || LOWER($1) || '%' OR LOWER(film) LIKE '%' || LOWER($1) || '%' OR LOWER(COALESCE(external_id,'')) LIKE '%' || LOWER($1) || '%')
 		  AND ($2 = '' OR category = $2)
 		  AND ($3 = '' OR status = $3)
 		ORDER BY created_at DESC
-		LIMIT 200
+		LIMIT 1000
 	`, strings.TrimSpace(search), strings.ToUpper(strings.TrimSpace(category)), strings.ToLower(strings.TrimSpace(status)))
 	if err != nil {
 		return nil, err
@@ -182,7 +225,7 @@ func (s *Service) ListQuestions(ctx context.Context, search, category, status st
 	out := make([]QuestionAdminItem, 0)
 	for rows.Next() {
 		var q QuestionAdminItem
-		if err := rows.Scan(&q.ID, &q.Prompt, &q.OptionA, &q.OptionB, &q.OptionC, &q.OptionD, &q.CorrectOption, &q.Film, &q.Category, &q.Difficulty, &q.SourceLink, &q.IsTest, &q.Status, &q.CreatedAt); err != nil {
+		if err := scanQuestionAdmin(rows, &q); err != nil {
 			return nil, err
 		}
 		out = append(out, q)
@@ -221,8 +264,8 @@ func validateQuestion(in *QuestionUpsertInput) error {
 	if !has([]string{"A", "B", "C", "D"}, in.CorrectOption) {
 		return &ValidationError{Message: "correctOption must be A, B, C, or D."}
 	}
-	if !has(AllowedQuestionCat, in.Category) {
-		return &ValidationError{Message: "category must be SONGS, DIALOGUES, DIRECTORS, or BOX_OFFICE."}
+	if !questions.IsValidCategory(in.Category) {
+		return &ValidationError{Message: "category must be an uppercase code (letters, digits, underscores)."}
 	}
 	if in.Difficulty < 1 || in.Difficulty > 3 {
 		return &ValidationError{Message: "difficulty must be 1, 2, or 3."}
@@ -240,14 +283,15 @@ func (s *Service) CreateQuestion(ctx context.Context, adm *auth.User, in Questio
 	}
 	defer func() { _ = tx.Rollback(ctx) }()
 
+	if err := ensureQuestionCategoryTx(ctx, tx, in.Category); err != nil {
+		return nil, err
+	}
 	var q QuestionAdminItem
-	err = tx.QueryRow(ctx, `
+	err = scanQuestionAdmin(tx.QueryRow(ctx, `
 		INSERT INTO questions (prompt, option_a, option_b, option_c, option_d, correct_option, film, category, difficulty, source_link, is_test, status)
 		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, 'active')
-		RETURNING id::text, prompt, option_a, option_b, option_c, option_d, correct_option, film, category, difficulty, source_link, is_test, status, created_at
-	`, in.Prompt, in.OptionA, in.OptionB, in.OptionC, in.OptionD, in.CorrectOption, in.Film, in.Category, in.Difficulty, in.SourceLink, in.IsTest).Scan(
-		&q.ID, &q.Prompt, &q.OptionA, &q.OptionB, &q.OptionC, &q.OptionD, &q.CorrectOption, &q.Film, &q.Category, &q.Difficulty, &q.SourceLink, &q.IsTest, &q.Status, &q.CreatedAt,
-	)
+		RETURNING `+questionAdminSelectCols+`
+	`, in.Prompt, in.OptionA, in.OptionB, in.OptionC, in.OptionD, in.CorrectOption, in.Film, in.Category, in.Difficulty, in.SourceLink, in.IsTest), &q)
 	if isUniqueErr(err) {
 		return nil, ErrConflict
 	}
@@ -274,26 +318,24 @@ func (s *Service) UpdateQuestion(ctx context.Context, adm *auth.User, id string,
 	defer func() { _ = tx.Rollback(ctx) }()
 
 	var oldQ QuestionAdminItem
-	err = tx.QueryRow(ctx, `
-		SELECT id::text, prompt, option_a, option_b, option_c, option_d, correct_option, film, category, difficulty, source_link, is_test, status, created_at
-		FROM questions WHERE id = $1::uuid FOR UPDATE
-	`, id).Scan(&oldQ.ID, &oldQ.Prompt, &oldQ.OptionA, &oldQ.OptionB, &oldQ.OptionC, &oldQ.OptionD, &oldQ.CorrectOption, &oldQ.Film, &oldQ.Category, &oldQ.Difficulty, &oldQ.SourceLink, &oldQ.IsTest, &oldQ.Status, &oldQ.CreatedAt)
+	err = scanQuestionAdmin(tx.QueryRow(ctx, `SELECT `+questionAdminSelectCols+` FROM questions WHERE id = $1::uuid FOR UPDATE`, id), &oldQ)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return nil, ErrNotFound
 	}
 	if err != nil {
 		return nil, err
 	}
+	if err := ensureQuestionCategoryTx(ctx, tx, in.Category); err != nil {
+		return nil, err
+	}
 	var newQ QuestionAdminItem
-	err = tx.QueryRow(ctx, `
+	err = scanQuestionAdmin(tx.QueryRow(ctx, `
 		UPDATE questions
 		SET prompt=$2, option_a=$3, option_b=$4, option_c=$5, option_d=$6, correct_option=$7,
 		    film=$8, category=$9, difficulty=$10, source_link=$11, is_test=$12
 		WHERE id = $1::uuid
-		RETURNING id::text, prompt, option_a, option_b, option_c, option_d, correct_option, film, category, difficulty, source_link, is_test, status, created_at
-	`, id, in.Prompt, in.OptionA, in.OptionB, in.OptionC, in.OptionD, in.CorrectOption, in.Film, in.Category, in.Difficulty, in.SourceLink, in.IsTest).Scan(
-		&newQ.ID, &newQ.Prompt, &newQ.OptionA, &newQ.OptionB, &newQ.OptionC, &newQ.OptionD, &newQ.CorrectOption, &newQ.Film, &newQ.Category, &newQ.Difficulty, &newQ.SourceLink, &newQ.IsTest, &newQ.Status, &newQ.CreatedAt,
-	)
+		RETURNING `+questionAdminSelectCols+`
+	`, id, in.Prompt, in.OptionA, in.OptionB, in.OptionC, in.OptionD, in.CorrectOption, in.Film, in.Category, in.Difficulty, in.SourceLink, in.IsTest), &newQ)
 	if isUniqueErr(err) {
 		return nil, ErrConflict
 	}
@@ -311,8 +353,8 @@ func (s *Service) UpdateQuestion(ctx context.Context, adm *auth.User, id string,
 
 func (s *Service) SetQuestionStatus(ctx context.Context, adm *auth.User, id, status, reason string) (*QuestionAdminItem, error) {
 	status = strings.ToLower(strings.TrimSpace(status))
-	if status != "active" && status != "disabled" {
-		return nil, &ValidationError{Message: "Status must be active or disabled."}
+	if status != "unapproved" && status != "active" && status != "disabled" {
+		return nil, &ValidationError{Message: "Status must be unapproved, active, or disabled."}
 	}
 	tx, err := s.pool.Begin(ctx)
 	if err != nil {
@@ -329,15 +371,17 @@ func (s *Service) SetQuestionStatus(ctx context.Context, adm *auth.User, id, sta
 		return nil, err
 	}
 	var q QuestionAdminItem
-	if err := tx.QueryRow(ctx, `
+	if err := scanQuestionAdmin(tx.QueryRow(ctx, `
 		UPDATE questions SET status = $2 WHERE id = $1::uuid
-		RETURNING id::text, prompt, option_a, option_b, option_c, option_d, correct_option, film, category, difficulty, source_link, is_test, status, created_at
-	`, id, status).Scan(&q.ID, &q.Prompt, &q.OptionA, &q.OptionB, &q.OptionC, &q.OptionD, &q.CorrectOption, &q.Film, &q.Category, &q.Difficulty, &q.SourceLink, &q.IsTest, &q.Status, &q.CreatedAt); err != nil {
+		RETURNING `+questionAdminSelectCols+`
+	`, id, status), &q); err != nil {
 		return nil, err
 	}
 	act := "question.disable"
 	if status == "active" {
-		act = "question.enable"
+		act = "question.approve"
+	} else if status == "unapproved" {
+		act = "question.unapprove"
 	}
 	if err := writeAuditTx(ctx, tx, adm, act, "question", id, map[string]any{"status": oldStatus}, map[string]any{"status": status}, reason); err != nil {
 		return nil, err
@@ -410,6 +454,10 @@ func (s *Service) ImportQuestionsCSV(ctx context.Context, adm *auth.User, csvDat
 			continue
 		}
 
+		if err := ensureQuestionCategoryTx(ctx, tx, in.Category); err != nil {
+			rep.Errors = append(rep.Errors, ImportError{Line: line, Message: err.Error()})
+			continue
+		}
 		if overwrite && confirmed {
 			var existed bool
 			_ = tx.QueryRow(ctx, `SELECT EXISTS (SELECT 1 FROM questions WHERE prompt = $1 AND film = $2)`, in.Prompt, in.Film).Scan(&existed)

@@ -3,13 +3,15 @@ package questions
 import (
 	"context"
 	"errors"
+	"regexp"
 	"slices"
+	"strings"
 	"time"
 )
 
 var (
-	AllowedCategories     = []string{"SONGS", "DIALOGUES", "DIRECTORS", "BOX_OFFICE"}
 	AllowedOptions        = []string{"A", "B", "C", "D"}
+	categoryCodeRe        = regexp.MustCompile(`^[A-Z][A-Z0-9_]{1,40}$`)
 	ErrNotEnoughQuestions = errors.New("not enough active questions in database")
 	ErrInvalidCSV         = errors.New("invalid questions CSV")
 )
@@ -19,18 +21,27 @@ const NoRepeatWindow = 30 * 24 * time.Hour
 // Question is the server-only question representation.
 // NEVER serialize this struct directly to a player before a round closes.
 type Question struct {
-	ID            string
-	Prompt        string
-	OptionA       string
-	OptionB       string
-	OptionC       string
-	OptionD       string
-	CorrectOption string
-	Film          string
-	Category      string
-	Difficulty    int
-	SourceLink    string
-	IsTest        bool
+	ID                 string
+	ExternalID         string
+	Prompt             string
+	OptionA            string
+	OptionB            string
+	OptionC            string
+	OptionD            string
+	CorrectOption      string
+	Film               string
+	Category           string
+	Subcategory        string
+	QuizFormat         string
+	Difficulty         int
+	DifficultyLabel    string
+	Explanation        string
+	SourceLink         string
+	SourceType         string
+	VerificationStatus string
+	CopyrightNote      string
+	IsTest             bool
+	Status             string
 }
 
 // PublicOption is a player-safe option item (no correctness field).
@@ -40,7 +51,7 @@ type PublicOption struct {
 }
 
 // QuestionPublic is strictly safe to send while a round is active.
-// It structurally cannot leak CorrectOption.
+// It structurally cannot leak CorrectOption or Explanation.
 type QuestionPublic struct {
 	ID       string         `json:"id"`
 	Category string         `json:"category"`
@@ -68,8 +79,20 @@ func IsValidOption(opt string) bool {
 	return slices.Contains(AllowedOptions, opt)
 }
 
+// IsValidCategory validates a dynamic category code stored in question_categories.
 func IsValidCategory(cat string) bool {
-	return slices.Contains(AllowedCategories, cat)
+	return categoryCodeRe.MatchString(strings.ToUpper(strings.TrimSpace(cat)))
+}
+
+// FormatCategoryLabel derives a readable display label from an uppercase category code.
+func FormatCategoryLabel(code string) string {
+	parts := strings.Split(strings.ToLower(strings.TrimSpace(code)), "_")
+	for i, p := range parts {
+		if len(p) > 0 {
+			parts[i] = strings.ToUpper(p[:1]) + p[1:]
+		}
+	}
+	return strings.Join(parts, " ")
 }
 
 type Repository interface {

@@ -37,11 +37,12 @@ export interface QuestionAdminItem {
   optionD: string;
   correctOption: 'A' | 'B' | 'C' | 'D';
   film: string;
-  category: 'SONGS' | 'DIALOGUES' | 'DIRECTORS' | 'BOX_OFFICE';
+  category: string;
+  difficultyLabel: 'EASY' | 'MEDIUM' | 'HARD' | 'EXTREME' | null;
   difficulty: 1 | 2 | 3;
   sourceLink: string;
   isTest: boolean;
-  status: 'active' | 'disabled';
+  status: 'unapproved' | 'active' | 'disabled';
   createdAt: string;
 }
 
@@ -137,6 +138,7 @@ export const adminApi = {
     return req<{ items: TalentItem[]; total: number }>(`/api/v1/talent${qs ? `?${qs}` : ''}`);
   },
   getLiveDialogues: () => req<{ dialogues: Record<string, { text: string; movie: string | null }> }>('/api/v1/dialogues'),
+  listQuestionCategories: () => req<{ items: { code: string; label: string; displayOrder: number; active: boolean }[] }>('/api/v1/question-categories'),
 
   // Talent
   listTalent: () => req<{ items: TalentItem[]; total: number }>('/api/v1/admin/talent'),
@@ -168,7 +170,7 @@ export const adminApi = {
     req<QuestionAdminItem>('/api/v1/admin/questions', { method: 'POST', body: JSON.stringify(b) }),
   updateQuestion: (id: string, b: Partial<QuestionAdminItem> & { reason?: string }) =>
     req<QuestionAdminItem>(`/api/v1/admin/questions/${id}`, { method: 'PATCH', body: JSON.stringify(b) }),
-  setQuestionStatus: (id: string, status: 'active' | 'disabled', reason = '') =>
+  setQuestionStatus: (id: string, status: 'unapproved' | 'active' | 'disabled', reason = '') =>
     req<QuestionAdminItem>(`/api/v1/admin/questions/${id}/status`, { method: 'POST', body: JSON.stringify({ status, reason }) }),
   importQuestionsCSV: (csv: string, overwrite: boolean, confirmed: boolean, reason = '') =>
     req<ImportReport>('/api/v1/admin/questions/import', { method: 'POST', body: JSON.stringify({ csv, overwrite, confirmed, reason }) }),

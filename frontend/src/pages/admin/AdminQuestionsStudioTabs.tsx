@@ -9,12 +9,14 @@ import { studioApi } from '../../lib/studioApi';
 export function QuestionsTab() {
   const qc = useQueryClient();
   const [search, setSearch] = useState('');
-  const q = useQuery({ queryKey: ['adminQuestions', search], queryFn: () => adminApi.listQuestions(search) });
+  const [statusFilter, setStatusFilter] = useState('');
+  const catsQ = useQuery({ queryKey: ['questionCategories'], queryFn: adminApi.listQuestionCategories });
+  const q = useQuery({ queryKey: ['adminQuestions', search, statusFilter], queryFn: () => adminApi.listQuestions(search, '', statusFilter) });
   const [editing, setEditing] = useState<QuestionAdminItem | null>(null);
   const [form, setForm] = useState({
     prompt: '', optionA: '', optionB: '', optionC: '', optionD: '',
     correctOption: 'A' as 'A' | 'B' | 'C' | 'D', film: '',
-    category: 'DIALOGUES' as 'SONGS' | 'DIALOGUES' | 'DIRECTORS' | 'BOX_OFFICE',
+    category: 'DIALOGUES',
     difficulty: 1 as 1 | 2 | 3, sourceLink: '', isTest: false, reason: '',
   });
   const [csv, setCsv] = useState('');
@@ -35,7 +37,7 @@ export function QuestionsTab() {
   });
 
   const statusMut = useMutation({
-    mutationFn: ({ id, status }: { id: string; status: 'active' | 'disabled' }) => adminApi.setQuestionStatus(id, status, `Admin set ${status}`),
+    mutationFn: ({ id, status }: { id: string; status: 'unapproved' | 'active' | 'disabled' }) => adminApi.setQuestionStatus(id, status, `Admin set ${status}`),
     onSuccess: async () => { await qc.invalidateQueries({ queryKey: ['adminQuestions'] }); },
   });
 
@@ -59,9 +61,10 @@ export function QuestionsTab() {
           <select value={form.correctOption} onChange={(e) => setForm({ ...form, correctOption: e.target.value as 'A' | 'B' | 'C' | 'D' })} className="min-h-[36px] bg-cream border-2 border-ink-brown px-1 text-[11px] font-bold">
             <option value="A">Ans: A</option><option value="B">Ans: B</option><option value="C">Ans: C</option><option value="D">Ans: D</option>
           </select>
-          <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value as typeof form.category })} className="min-h-[36px] bg-cream border-2 border-ink-brown px-1 text-[11px] font-bold">
-            <option value="DIALOGUES">DIALOGUES</option><option value="SONGS">SONGS</option><option value="DIRECTORS">DIRECTORS</option><option value="BOX_OFFICE">BOX_OFFICE</option>
-          </select>
+          <input list="question-category-list" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value.toUpperCase() })} placeholder="CATEGORY" className="min-h-[36px] bg-cream border-2 border-ink-brown px-2 text-[11px] font-bold uppercase" />
+          <datalist id="question-category-list">
+            {(catsQ.data?.items ?? []).map((c) => <option key={c.code} value={c.code}>{c.label}</option>)}
+          </datalist>
           <input value={form.film} onChange={(e) => setForm({ ...form, film: e.target.value })} placeholder="Film" className="min-h-[36px] bg-cream border-2 border-ink-brown px-2 text-[12px]" />
           <input value={form.sourceLink} onChange={(e) => setForm({ ...form, sourceLink: e.target.value })} placeholder="Source link" className="min-h-[36px] bg-cream border-2 border-ink-brown px-2 text-[12px]" />
         </div>
@@ -93,16 +96,16 @@ export function QuestionsTab() {
         )}
       </TicketCard>
 
-      <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search questions..." className="min-h-[40px] bg-light-card border-2 border-ink-brown px-2 text-[12px]" />
+      <div className="grid grid-cols-[1fr_auto] gap-1.5"><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search questions..." className="min-h-[40px] bg-light-card border-2 border-ink-brown px-2 text-[12px]" /><select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="min-h-[40px] bg-light-card border-2 border-ink-brown px-2 text-[11px] font-bold uppercase"><option value="">ALL</option><option value="unapproved">UNAPPROVED</option><option value="active">ACTIVE</option><option value="disabled">DISABLED</option></select></div>
       <div className="flex flex-col gap-1.5 max-h-[360px] overflow-y-auto">
         {(q.data?.items ?? []).map((it) => (
           <div key={it.id} className={`border-2 border-ink-brown p-2 flex flex-col gap-1 ${it.status === 'active' ? 'bg-light-card' : 'bg-cream opacity-65'}`}>
             <p className="font-body text-[12px] font-bold leading-tight">{it.prompt}</p>
             <div className="flex items-center justify-between gap-2">
-              <span className="font-label text-[9px] font-bold uppercase text-muted-ink">{it.category} • {it.film} • ANS {it.correctOption}{it.isTest ? ' • TEST' : ''}</span>
+              <span className="font-label text-[9px] font-bold uppercase text-muted-ink">{it.category} • {it.difficultyLabel ?? ('L' + it.difficulty)} • {it.status.toUpperCase()} • {it.film} • ANS {it.correctOption}{it.isTest ? ' • TEST' : ''}</span>
               <div className="flex gap-1 shrink-0">
                 <button type="button" onClick={() => { setEditing(it); setForm({ prompt: it.prompt, optionA: it.optionA, optionB: it.optionB, optionC: it.optionC, optionD: it.optionD, correctOption: it.correctOption, film: it.film, category: it.category, difficulty: it.difficulty, sourceLink: it.sourceLink, isTest: it.isTest, reason: '' }); }} className="px-2 py-0.5 bg-mustard border border-ink-brown font-label text-[9px] font-bold uppercase">EDIT</button>
-                <button type="button" onClick={() => statusMut.mutate({ id: it.id, status: it.status === 'active' ? 'disabled' : 'active' })} className={`px-2 py-0.5 border border-ink-brown font-label text-[9px] font-bold uppercase ${it.status === 'active' ? 'bg-poster-red text-on-poster-red' : 'bg-deep-teal text-on-deep-teal'}`}>{it.status === 'active' ? 'DISABLE' : 'ENABLE'}</button>
+                <button type="button" onClick={() => statusMut.mutate({ id: it.id, status: it.status === 'active' ? 'disabled' : 'active' })} className={`px-2 py-0.5 border border-ink-brown font-label text-[9px] font-bold uppercase ${it.status === 'active' ? 'bg-poster-red text-on-poster-red' : 'bg-deep-teal text-on-deep-teal'}`}>{it.status === 'active' ? 'DISABLE' : it.status === 'unapproved' ? 'APPROVE' : 'ENABLE'}</button>
               </div>
             </div>
           </div>

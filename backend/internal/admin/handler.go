@@ -41,6 +41,7 @@ func (h *Handler) Register(api *gin.RouterGroup, requireAuth gin.HandlerFunc) {
 	// Public read endpoints (active talent only; live dialogue text).
 	api.GET("/talent", h.PublicListTalent)
 	api.GET("/dialogues", h.PublicDialogues)
+	api.GET("/question-categories", h.PublicListQuestionCategories)
 
 	adm := api.Group("/admin", requireAuth, RequireAdmin())
 	adm.GET("/audit", h.ListAudit)
@@ -83,6 +84,15 @@ func (h *Handler) PublicListTalent(c *gin.Context) {
 		return
 	}
 	c.JSON(http.StatusOK, gin.H{"items": items, "total": len(items)})
+}
+
+func (h *Handler) PublicListQuestionCategories(c *gin.Context) {
+	items, err := h.svc.ListQuestionCategories(c.Request.Context(), true)
+	if err != nil {
+		writeErr(c, err)
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"items": items})
 }
 
 func (h *Handler) PublicDialogues(c *gin.Context) {
