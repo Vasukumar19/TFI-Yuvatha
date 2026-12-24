@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { PosterScreen } from '../../components/PosterScreen';
 import { TicketCard } from '../../components/TicketCard';
@@ -16,6 +16,7 @@ import { DIALOGUES } from '../../data/dialogues';
 import type { TalentItem, TalentRole } from '../../lib/adminApi';
 import { ApiError, api } from '../../lib/api';
 import { useLiveDialogues } from '../../lib/liveDialogues';
+import { scrollToElement } from '../../lib/scroll';
 import { studioApi, type CreationView, type DreamCastView } from '../../lib/studioApi';
 
 const SLOTS: { key: string; role: TalentRole; label: string; required: boolean; span?: boolean }[] = [
@@ -89,6 +90,21 @@ export function DreamCastPage() {
   const [visibility, setVisibility] = useState<'friends' | 'everyone'>('friends');
   const [errMsg, setErrMsg] = useState('');
   const [created, setCreated] = useState<CreationView | null>(null);
+  const slotsRef = useRef<HTMLDivElement | null>(null);
+  const pickerRef = useRef<HTMLDivElement | null>(null);
+  const errRef = useRef<HTMLParagraphElement | null>(null);
+
+  useEffect(() => {
+    if (activeSlot) {
+      scrollToElement(pickerRef.current, 'start');
+    }
+  }, [activeSlot]);
+
+  useEffect(() => {
+    if (errMsg) {
+      scrollToElement(errRef.current, 'center');
+    }
+  }, [errMsg]);
 
   const listQ = useQuery({
     queryKey: ['studioList', 'dream_cast', scope],
@@ -172,6 +188,7 @@ export function DreamCastPage() {
     setErrMsg('');
     setPicks((prev) => ({ ...prev, [activeSlot]: item }));
     setActiveSlot(null);
+    scrollToElement(slotsRef.current, 'start');
   };
 
   const previewDC: DreamCastView = {
@@ -326,13 +343,16 @@ export function DreamCastPage() {
             </TicketCard>
 
             {/* 2x2 + full-width cast cards matching prototype 10 */}
-            <div className="grid grid-cols-2 gap-gutter-xs">
+            <div ref={slotsRef} className="grid grid-cols-2 gap-gutter-xs scroll-mt-3">
               {SLOTS.map((s) => {
                 const picked = picks[s.key];
+                const isActive = activeSlot === s.key;
                 return (
                   <div
                     key={s.key}
-                    className={`${s.span ? 'col-span-2' : ''} bg-light-card border-2 border-ink-brown ink-shadow-sm p-2 flex flex-col justify-between gap-1.5`}
+                    className={`${s.span ? 'col-span-2' : ''} ${
+                      isActive ? 'bg-cream border-[3px] border-poster-red ink-shadow' : 'bg-light-card border-2 border-ink-brown ink-shadow-sm'
+                    } p-2 flex flex-col justify-between gap-1.5`}
                   >
                     <div className="flex items-center justify-between gap-1">
                       <span className="font-label text-[9px] font-bold uppercase text-poster-red">
@@ -373,14 +393,17 @@ export function DreamCastPage() {
 
             {/* Active Slot TalentPicker Panel */}
             {activeSlotDef && (
-              <div className="bg-cream border-4 border-ink-brown ink-shadow p-gutter-sm flex flex-col gap-2">
+              <div ref={pickerRef} className="scroll-mt-3 bg-cream border-4 border-ink-brown ink-shadow p-gutter-sm flex flex-col gap-2">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-headline text-headline-sm uppercase">
                     PICK {activeSlotDef.label.replace(' *', '')}
                   </span>
                   <button
                     type="button"
-                    onClick={() => setActiveSlot(null)}
+                    onClick={() => {
+                      setActiveSlot(null);
+                      scrollToElement(slotsRef.current, 'start');
+                    }}
                     className="bg-ink-brown text-light-card px-2 py-1 font-label text-[10px] font-bold uppercase"
                   >
                     CLOSE
@@ -410,7 +433,7 @@ export function DreamCastPage() {
             <SafetyNote />
 
             {errMsg && (
-              <p role="alert" className="bg-poster-red text-on-poster-red border-2 border-ink-brown p-2 font-label text-[10px] font-bold uppercase">
+              <p ref={errRef} role="alert" className="scroll-mt-3 bg-poster-red text-on-poster-red border-2 border-ink-brown p-2 font-label text-[10px] font-bold uppercase">
                 {errMsg}
               </p>
             )}

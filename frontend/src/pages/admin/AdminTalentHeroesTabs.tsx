@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { scrollToElement } from '../../lib/scroll';
 import { TicketCard } from '../../components/TicketCard';
 import { adminApi, type HeroAdminItem, type ImportReport, type TalentItem, type TalentRole } from '../../lib/adminApi';
 import { ApiError } from '../../lib/api';
@@ -17,6 +18,7 @@ export function TalentTab() {
   const [overwrite, setOverwrite] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
   const [report, setReport] = useState<ImportReport | null>(null);
+  const formRef = useRef<HTMLDivElement | null>(null);
 
   const refresh = async () => {
     await qc.invalidateQueries({ queryKey: ['adminTalent'] });
@@ -52,7 +54,7 @@ export function TalentTab() {
     <div className="flex flex-col gap-gutter-sm">
       {msg && <p className="bg-mustard text-on-mustard border-2 border-ink-brown p-2 font-label text-[10px] font-bold uppercase">{msg}</p>}
 
-      <TicketCard thick className="p-gutter-sm flex flex-col gap-2">
+      <div ref={formRef} className="scroll-mt-3"><TicketCard thick className="p-gutter-sm flex flex-col gap-2">
         <h2 className="font-headline text-headline-sm uppercase">{editing ? `EDIT: ${editing.name}` : 'ADD TALENT'}</h2>
         <div className="grid grid-cols-2 gap-1.5">
           <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Name" className="min-h-[38px] bg-cream border-2 border-ink-brown px-2 text-[12px]" />
@@ -71,7 +73,7 @@ export function TalentTab() {
           </button>
           {editing && <button type="button" onClick={() => { setEditing(null); setForm({ name: '', role: 'HERO', coinCost: 10, tier: 2, reason: '' }); }} className="px-3 min-h-[38px] bg-cream border-2 border-ink-brown font-label text-[10px] font-bold uppercase">CANCEL</button>}
         </div>
-      </TicketCard>
+      </TicketCard></div>
 
       <TicketCard className="p-gutter-sm flex flex-col gap-2">
         <h2 className="font-headline text-headline-sm uppercase">TALENT CSV IMPORT</h2>
@@ -107,7 +109,7 @@ export function TalentTab() {
               <p className="font-label text-[9px] font-bold uppercase text-muted-ink">{t.role} • {t.coinCost} COINS • T{t.tier}{t.editedByAdmin ? ' • EDITED' : ''}</p>
             </div>
             <div className="flex gap-1 shrink-0">
-              <button type="button" onClick={() => { setEditing(t); setForm({ name: t.name, role: t.role, coinCost: t.coinCost, tier: t.tier, reason: '' }); }} className="min-h-[32px] px-2 bg-mustard border border-ink-brown font-label text-[9px] font-bold uppercase">EDIT</button>
+              <button type="button" onClick={() => { setEditing(t); setForm({ name: t.name, role: t.role, coinCost: t.coinCost, tier: t.tier, reason: '' }); scrollToElement(formRef.current, 'start'); }} className="min-h-[32px] px-2 bg-mustard border border-ink-brown font-label text-[9px] font-bold uppercase">EDIT</button>
               <button type="button" onClick={() => toggleMut.mutate({ id: t.id, active: !t.active })} className={`min-h-[32px] px-2 border border-ink-brown font-label text-[9px] font-bold uppercase ${t.active ? 'bg-poster-red text-on-poster-red' : 'bg-deep-teal text-on-deep-teal'}`}>{t.active ? 'HIDE' : 'RESTORE'}</button>
             </div>
           </div>
@@ -123,6 +125,7 @@ export function HeroesTab() {
   const [msg, setMsg] = useState('');
   const [editing, setEditing] = useState<HeroAdminItem | null>(null);
   const [form, setForm] = useState({ slug: '', name: '', monogram: '', epithet: '', displayOrder: 11, accentColor: '#B3261E', active: true, reason: '' });
+  const formRef = useRef<HTMLDivElement | null>(null);
 
   const saveMut = useMutation({
     mutationFn: () => editing ? adminApi.updateHero(editing.id, form) : adminApi.createHero(form),
@@ -139,7 +142,7 @@ export function HeroesTab() {
   return (
     <div className="flex flex-col gap-gutter-sm">
       {msg && <p className="bg-mustard text-on-mustard border-2 border-ink-brown p-2 font-label text-[10px] font-bold uppercase">{msg}</p>}
-      <TicketCard thick className="p-gutter-sm flex flex-col gap-2">
+      <div ref={formRef} className="scroll-mt-3"><TicketCard thick className="p-gutter-sm flex flex-col gap-2">
         <h2 className="font-headline text-headline-sm uppercase">{editing ? `EDIT HERO: ${editing.name}` : 'ADD HERO'}</h2>
         <div className="grid grid-cols-2 gap-1.5">
           <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Name" className="min-h-[38px] bg-cream border-2 border-ink-brown px-2 text-[12px]" />
@@ -156,7 +159,7 @@ export function HeroesTab() {
           <button type="button" onClick={() => saveMut.mutate()} disabled={!form.name.trim() || saveMut.isPending} className="flex-1 min-h-[38px] bg-deep-teal text-on-deep-teal border-2 border-ink-brown font-label text-[10px] font-bold uppercase disabled:opacity-50">{editing ? 'SAVE HERO' : 'ADD HERO'}</button>
           {editing && <button type="button" onClick={() => setEditing(null)} className="px-3 min-h-[38px] bg-cream border-2 border-ink-brown font-label text-[10px] font-bold uppercase">CANCEL</button>}
         </div>
-      </TicketCard>
+      </TicketCard></div>
       {(q.data?.items ?? []).map((h) => (
         <div key={h.id} className="bg-light-card border-2 border-ink-brown p-2 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
@@ -166,7 +169,7 @@ export function HeroesTab() {
               <p className="font-label text-[9px] font-bold uppercase text-muted-ink truncate">{h.epithet}</p>
             </div>
           </div>
-          <button type="button" onClick={() => { setEditing(h); setForm({ slug: h.slug, name: h.name, monogram: h.monogram, epithet: h.epithet, displayOrder: h.displayOrder, accentColor: h.accentColor || '#B3261E', active: h.active, reason: '' }); }} className="min-h-[32px] px-2 bg-mustard border border-ink-brown font-label text-[9px] font-bold uppercase shrink-0">EDIT</button>
+          <button type="button" onClick={() => { setEditing(h); setForm({ slug: h.slug, name: h.name, monogram: h.monogram, epithet: h.epithet, displayOrder: h.displayOrder, accentColor: h.accentColor || '#B3261E', active: h.active, reason: '' }); scrollToElement(formRef.current, 'start'); }} className="min-h-[32px] px-2 bg-mustard border border-ink-brown font-label text-[9px] font-bold uppercase shrink-0">EDIT</button>
         </div>
       ))}
     </div>

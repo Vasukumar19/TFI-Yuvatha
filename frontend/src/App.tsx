@@ -1,4 +1,5 @@
-import { Route, Routes } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import { BattlePage } from './pages/BattlePage';
 import { DailyRoundPage } from './pages/DailyRoundPage';
 import { HeroSelectPage } from './pages/HeroSelectPage';
@@ -28,9 +29,19 @@ import { MultiversePage } from './pages/studio/MultiversePage';
 import { StudioCreationDetailPage } from './pages/studio/StudioCreationDetailPage';
 import { StudioHomePage } from './pages/studio/StudioHomePage';
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
 export function App() {
   return (
-    <Routes>
+    <>
+      <ScrollToTop />
+      <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/heroes" element={<HeroSelectPage />} />
       <Route path="/matchmaking" element={<MatchmakingPage />} />
@@ -69,6 +80,7 @@ export function App() {
       <Route path="/delete-account" element={<DeleteAccountPage />} />
 
       <Route path="*" element={<HomePage />} />
-    </Routes>
+      </Routes>
+    </>
   );
 }

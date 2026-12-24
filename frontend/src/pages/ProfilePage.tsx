@@ -1,6 +1,6 @@
 import { LegalFooterLinks } from '../components/AppGuards';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { GoogleSignInButton } from '../components/GoogleSignInButton';
 import { BadgeIcon } from '../components/Icons';
@@ -9,6 +9,7 @@ import { DIALOGUES } from '../data/dialogues';
 import { useLiveDialogues } from '../lib/liveDialogues';
 import { api, ApiError, type PaginatedHistoryStub } from '../lib/api';
 import { AVATAR_OPTIONS, getAvatarSrc, type AvatarKey } from '../lib/avatars';
+import { scrollToElement } from '../lib/scroll';
 
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined;
 
@@ -32,6 +33,16 @@ export function ProfilePage() {
   const [createHandle, setCreateHandle] = useState('');
   const [createHeroId, setCreateHeroId] = useState('');
   const [feedback, setFeedback] = useState<{ kind: 'ok' | 'err'; msg: string } | null>(null);
+  const editPassRef = useRef<HTMLElement | null>(null);
+  const createCardRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (editing) scrollToElement(editPassRef.current, 'start');
+  }, [editing]);
+
+  useEffect(() => {
+    if (showCreateAccount) scrollToElement(createCardRef.current, 'start');
+  }, [showCreateAccount]);
 
   const isUnauth = meQuery.isError && meQuery.error instanceof ApiError && meQuery.error.status === 401;
 
@@ -158,7 +169,7 @@ export function ProfilePage() {
           <span className="font-label text-label-sm uppercase tracking-wider">SEASON FAN PASS</span>
         </header>
         <main className="flex-1 px-gutter-md py-gutter-lg flex flex-col items-center justify-center gap-gutter-md text-center">
-          <div className="bg-light-card border-[3px] border-ink-brown ink-shadow p-gutter-md w-full flex flex-col gap-gutter-md">
+          <div ref={createCardRef} className="scroll-mt-3 bg-light-card border-[3px] border-ink-brown ink-shadow p-gutter-md w-full flex flex-col gap-gutter-md">
             {showCreateAccount ? (
               <>
                 <div className="flex items-center justify-between gap-2">
@@ -454,7 +465,7 @@ export function ProfilePage() {
         </article>
 
         {editing && (
-          <section className="bg-light-card border-2 border-ink-brown ink-shadow-sm p-gutter-md flex flex-col gap-gutter-sm">
+          <section ref={editPassRef} className="scroll-mt-3 bg-light-card border-2 border-ink-brown ink-shadow-sm p-gutter-md flex flex-col gap-gutter-sm">
             <label htmlFor="editHandle" className="font-label text-label-sm uppercase">
               NICKNAME
             </label>

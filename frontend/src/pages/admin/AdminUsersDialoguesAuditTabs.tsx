@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { scrollToElement } from '../../lib/scroll';
 import { TicketCard } from '../../components/TicketCard';
 import { adminApi, type DialogueAdminItem, type UserAdminItem } from '../../lib/adminApi';
 import { ApiError } from '../../lib/api';
@@ -9,6 +10,10 @@ export function UsersTab() {
   const [search, setSearch] = useState('');
   const q = useQuery({ queryKey: ['adminUsers', search], queryFn: () => adminApi.listUsers(search) });
   const [adjUser, setAdjUser] = useState<UserAdminItem | null>(null);
+  const adjRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (adjUser) scrollToElement(adjRef.current, 'start');
+  }, [adjUser]);
   const [points, setPoints] = useState(10);
   const [target, setTarget] = useState<'studio' | 'battle'>('studio');
   const [reason, setReason] = useState('');
@@ -38,7 +43,7 @@ export function UsersTab() {
       <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search users by handle..." className="min-h-[40px] bg-light-card border-2 border-ink-brown px-2 text-[12px]" />
 
       {adjUser && (
-        <TicketCard thick className="p-gutter-sm flex flex-col gap-1.5">
+        <div ref={adjRef} className="scroll-mt-3"><TicketCard thick className="p-gutter-sm flex flex-col gap-1.5">
           <p className="font-headline text-headline-sm uppercase">LEDGER CORRECTION: {adjUser.handle}</p>
           <p className="font-body text-[11px] text-muted-ink">Creates a NEW append-only row. Existing ledger entries are never modified.</p>
           <div className="grid grid-cols-2 gap-1.5">
@@ -52,7 +57,7 @@ export function UsersTab() {
             <button type="button" disabled={!reason.trim() || points === 0 || adjMut.isPending} onClick={() => adjMut.mutate()} className="flex-1 min-h-[36px] bg-deep-teal text-on-deep-teal border-2 border-ink-brown font-label text-[10px] font-bold uppercase disabled:opacity-50">APPEND ROW</button>
             <button type="button" onClick={() => setAdjUser(null)} className="px-3 min-h-[36px] bg-cream border-2 border-ink-brown font-label text-[10px] font-bold uppercase">CANCEL</button>
           </div>
-        </TicketCard>
+        </TicketCard></div>
       )}
 
       {(q.data?.items ?? []).map((u) => (
@@ -82,6 +87,10 @@ export function DialoguesTab() {
   const qc = useQueryClient();
   const q = useQuery({ queryKey: ['adminDialogues'], queryFn: adminApi.listDialogues });
   const [editing, setEditing] = useState<DialogueAdminItem | null>(null);
+  const editRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (editing) scrollToElement(editRef.current, 'start');
+  }, [editing]);
   const [text, setText] = useState('');
   const [movie, setMovie] = useState('');
   const [msg, setMsg] = useState('');
@@ -101,7 +110,7 @@ export function DialoguesTab() {
     <div className="flex flex-col gap-gutter-sm">
       {msg && <p className="bg-mustard border-2 border-ink-brown p-2 font-label text-[10px] font-bold uppercase">{msg}</p>}
       {editing && (
-        <TicketCard thick className="p-gutter-sm flex flex-col gap-1.5">
+        <div ref={editRef} className="scroll-mt-3"><TicketCard thick className="p-gutter-sm flex flex-col gap-1.5">
           <p className="font-label text-[10px] font-bold uppercase">EDIT: {editing.key}</p>
           <input value={text} onChange={(e) => setText(e.target.value)} maxLength={160} className="min-h-[38px] bg-cream border-2 border-ink-brown px-2 text-[12px]" />
           <input value={movie} onChange={(e) => setMovie(e.target.value)} placeholder="Movie credit (optional)" className="min-h-[36px] bg-cream border-2 border-ink-brown px-2 text-[12px]" />
@@ -109,7 +118,7 @@ export function DialoguesTab() {
             <button type="button" onClick={() => saveMut.mutate()} disabled={!text.trim() || saveMut.isPending} className="flex-1 min-h-[36px] bg-deep-teal text-on-deep-teal border-2 border-ink-brown font-label text-[10px] font-bold uppercase">SAVE LIVE</button>
             <button type="button" onClick={() => setEditing(null)} className="px-3 min-h-[36px] bg-cream border-2 border-ink-brown font-label text-[10px] font-bold uppercase">CANCEL</button>
           </div>
-        </TicketCard>
+        </TicketCard></div>
       )}
       {(q.data?.items ?? []).map((d) => (
         <div key={d.key} className="bg-light-card border-2 border-ink-brown p-2 flex items-start justify-between gap-2">

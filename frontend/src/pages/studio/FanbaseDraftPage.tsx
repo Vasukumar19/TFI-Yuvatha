@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { PosterScreen } from '../../components/PosterScreen';
 import { TicketCard } from '../../components/TicketCard';
@@ -9,6 +9,7 @@ import { DIALOGUES } from '../../data/dialogues';
 import type { TalentItem, TalentRole } from '../../lib/adminApi';
 import { ApiError } from '../../lib/api';
 import { useLiveDialogues } from '../../lib/liveDialogues';
+import { scrollToElement } from '../../lib/scroll';
 import { studioApi, type CreationView, type DraftRoomView } from '../../lib/studioApi';
 import { useRealtime, type WsEnvelope } from '../../lib/ws';
 
@@ -130,6 +131,7 @@ export function FanbaseDraftPage() {
   const [joinCode, setJoinCode] = useState(paramCode ?? '');
   const [filmBTitle, setFilmBTitle] = useState('');
   const [errMsg, setErrMsg] = useState('');
+  const draftPickerRef = useRef<HTMLDivElement | null>(null);
   const [nowMs, setNowMs] = useState(Date.now());
 
   const activeRoomId = paramRoomId ?? roomSnap?.id ?? '';
@@ -158,6 +160,12 @@ export function FanbaseDraftPage() {
   }, [activeRoomId, wsStatus, send]);
 
   // Initial / reconnect REST fetch to guarantee recovery even if WS drops.
+  useEffect(() => {
+    if (tab === 'room' && roomSnap?.state === 'picking' && roomSnap.isMyTurn) {
+      scrollToElement(draftPickerRef.current, 'start');
+    }
+  }, [tab, roomSnap?.state, roomSnap?.turnIndex, roomSnap?.isMyTurn]);
+
   const roomQ = useQuery({
     queryKey: ['draftRoom', activeRoomId],
     queryFn: () => studioApi.getDraftRoom(activeRoomId),
@@ -399,6 +407,7 @@ export function FanbaseDraftPage() {
                 </div>
 
                 {roomSnap.state === 'picking' && (
+                  <div ref={draftPickerRef} className="scroll-mt-3">
                   <TicketCard className="p-gutter-sm flex flex-col gap-2">
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-headline text-headline-sm uppercase">
@@ -419,6 +428,7 @@ export function FanbaseDraftPage() {
                       onSelect={roomSnap.isMyTurn && !pickMut.isPending ? (item) => pickMut.mutate(item) : undefined}
                     />
                   </TicketCard>
+                  </div>
                 )}
 
                 {roomSnap.state === 'ready' && roomSnap.creationId && (

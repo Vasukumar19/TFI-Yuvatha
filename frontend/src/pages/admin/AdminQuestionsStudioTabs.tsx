@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { scrollToElement } from '../../lib/scroll';
 import { TicketCard } from '../../components/TicketCard';
 import { StatusChip } from '../../components/studio/StudioParts';
 import { adminApi, type ImportReport, type QuestionAdminItem, type StudioCreationAdmin } from '../../lib/adminApi';
@@ -24,6 +25,7 @@ export function QuestionsTab() {
   const [confirmed, setConfirmed] = useState(false);
   const [report, setReport] = useState<ImportReport | null>(null);
   const [msg, setMsg] = useState('');
+  const formRef = useRef<HTMLDivElement | null>(null);
 
   const saveMut = useMutation({
     mutationFn: () => editing ? adminApi.updateQuestion(editing.id, form) : adminApi.createQuestion(form),
@@ -50,7 +52,7 @@ export function QuestionsTab() {
   return (
     <div className="flex flex-col gap-gutter-sm">
       {msg && <p className="bg-mustard text-on-mustard border-2 border-ink-brown p-2 font-label text-[10px] font-bold uppercase">{msg}</p>}
-      <TicketCard thick className="p-gutter-sm flex flex-col gap-1.5">
+      <div ref={formRef} className="scroll-mt-3"><TicketCard thick className="p-gutter-sm flex flex-col gap-1.5">
         <h2 className="font-headline text-headline-sm uppercase">{editing ? 'EDIT QUESTION' : 'ADD QUESTION'}</h2>
         <textarea rows={2} value={form.prompt} onChange={(e) => setForm({ ...form, prompt: e.target.value })} placeholder="Prompt" className="bg-cream border-2 border-ink-brown p-2 text-[12px]" />
         <div className="grid grid-cols-2 gap-1.5">
@@ -72,7 +74,7 @@ export function QuestionsTab() {
           <button type="button" onClick={() => saveMut.mutate()} disabled={saveMut.isPending} className="flex-1 min-h-[38px] bg-deep-teal text-on-deep-teal border-2 border-ink-brown font-label text-[10px] font-bold uppercase">{editing ? 'SAVE' : 'ADD'}</button>
           {editing && <button type="button" onClick={() => setEditing(null)} className="px-3 min-h-[38px] bg-cream border-2 border-ink-brown font-label text-[10px] font-bold uppercase">CANCEL</button>}
         </div>
-      </TicketCard>
+      </TicketCard></div>
 
       <TicketCard className="p-gutter-sm flex flex-col gap-1.5">
         <h2 className="font-headline text-headline-sm uppercase">QUESTIONS CSV IMPORT</h2>
@@ -104,7 +106,7 @@ export function QuestionsTab() {
             <div className="flex items-center justify-between gap-2">
               <span className="font-label text-[9px] font-bold uppercase text-muted-ink">{it.category} • {it.difficultyLabel ?? ('L' + it.difficulty)} • {it.status.toUpperCase()} • {it.film} • ANS {it.correctOption}{it.isTest ? ' • TEST' : ''}</span>
               <div className="flex gap-1 shrink-0">
-                <button type="button" onClick={() => { setEditing(it); setForm({ prompt: it.prompt, optionA: it.optionA, optionB: it.optionB, optionC: it.optionC, optionD: it.optionD, correctOption: it.correctOption, film: it.film, category: it.category, difficulty: it.difficulty, sourceLink: it.sourceLink, isTest: it.isTest, reason: '' }); }} className="px-2 py-0.5 bg-mustard border border-ink-brown font-label text-[9px] font-bold uppercase">EDIT</button>
+                <button type="button" onClick={() => { setEditing(it); setForm({ prompt: it.prompt, optionA: it.optionA, optionB: it.optionB, optionC: it.optionC, optionD: it.optionD, correctOption: it.correctOption, film: it.film, category: it.category, difficulty: it.difficulty, sourceLink: it.sourceLink, isTest: it.isTest, reason: '' }); scrollToElement(formRef.current, 'start'); }} className="px-2 py-0.5 bg-mustard border border-ink-brown font-label text-[9px] font-bold uppercase">EDIT</button>
                 <button type="button" onClick={() => statusMut.mutate({ id: it.id, status: it.status === 'active' ? 'disabled' : 'active' })} className={`px-2 py-0.5 border border-ink-brown font-label text-[9px] font-bold uppercase ${it.status === 'active' ? 'bg-poster-red text-on-poster-red' : 'bg-deep-teal text-on-deep-teal'}`}>{it.status === 'active' ? 'DISABLE' : it.status === 'unapproved' ? 'APPROVE' : 'ENABLE'}</button>
               </div>
             </div>
@@ -122,6 +124,10 @@ export function StudioTab() {
   const [editing, setEditing] = useState<StudioCreationAdmin | null>(null);
   const [titleDraft, setTitleDraft] = useState('');
   const [msg, setMsg] = useState('');
+  const editRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (editing) scrollToElement(editRef.current, 'start');
+  }, [editing]);
 
   const decMut = useMutation({
     mutationFn: ({ targetType, targetId, decision }: { targetType: string; targetId: string; decision: 'approve' | 'restore' | 'reject' | 'hide' }) =>
@@ -167,14 +173,14 @@ export function StudioTab() {
 
       <h2 className="font-headline text-headline-sm uppercase pt-1">ALL CREATIONS &amp; COMMENTS</h2>
       {editing && (
-        <TicketCard thick className="p-gutter-sm flex flex-col gap-1.5">
+        <div ref={editRef} className="scroll-mt-3"><TicketCard thick className="p-gutter-sm flex flex-col gap-1.5">
           <p className="font-label text-[10px] font-bold uppercase">Edit topic/prompt</p>
           <input value={titleDraft} onChange={(e) => setTitleDraft(e.target.value)} className="min-h-[38px] bg-cream border-2 border-ink-brown px-2 text-[12px]" />
           <div className="flex gap-1.5">
             <button type="button" onClick={() => editMut.mutate()} className="flex-1 min-h-[36px] bg-deep-teal text-on-deep-teal border-2 border-ink-brown font-label text-[10px] font-bold uppercase">SAVE</button>
             <button type="button" onClick={() => setEditing(null)} className="px-3 min-h-[36px] bg-cream border-2 border-ink-brown font-label text-[10px] font-bold uppercase">CANCEL</button>
           </div>
-        </TicketCard>
+        </TicketCard></div>
       )}
       {(listQ.data?.items ?? []).map((c) => (
         <TicketCard key={c.id} className="p-gutter-sm flex flex-col gap-1.5">
