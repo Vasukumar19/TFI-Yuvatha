@@ -8,6 +8,8 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
+	"path/filepath"
+	"strings"
 	"syscall"
 	"time"
 
@@ -132,7 +134,7 @@ func main() {
 		metaStore := realtime.NewPgMetaStore(pgPool)
 		rankSvc = rankings.NewService(pgPool, redisClient, qRepo, battle.RealClock{})
 		studioSvc = studio.NewService(pgPool, modFilter, battle.RealClock{})
-		studioSvc.StartSweeper(ctx, 30*time.Second, logger, func(err error) {
+		studioSvc.StartSweeper(ctx, time.Duration(cfg.SweeperIntervalSec)*time.Second, logger, func(err error) {
 			metrics.SweeperErrors.Add(1)
 			alerter.Notify("sweeper_error", "error", "studio sweeper failed: "+err.Error())
 		}, func(settled int) {
@@ -146,6 +148,7 @@ func main() {
 			BotThinkMax:    time.Duration(cfg.BotThinkMaxMs) * time.Millisecond,
 			WSConnLimit:    cfg.WSConnLimitPerMin,
 			BotStartLimit:  cfg.BotStartLimitPerMin,
+			QueueIdlePoll:  time.Duration(cfg.QueueIdlePollSec) * time.Second,
 		}, logger)
 		rtHub.SetConnDeltaHook(func(delta int64) {
 			metrics.WSActive.Add(delta)
@@ -239,6 +242,29 @@ func main() {
 		}
 		httputil.WriteError(c, http.StatusUnauthorized, "UNAUTHENTICATED", "Metrics token or admin session required.", nil)
 	})
+
+	// Optional single-container SPA hosting (used on Render free tier so /, /api, and /ws share one origin).
+	if cfg.StaticDir != "" {
+		staticRoot := filepath.Clean(cfg.StaticDir)
+		const spaCSP = "default-src 'self'; script-src 'self' https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com; frame-src https://accounts.google.com; connect-src 'self' ws: wss: https://accounts.google.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		router.NoRoute(func(c *gin.Context) {
+			p := c.Request.URL.Path
+			if strings.HasPrefix(p, "/api/") || p == "/ws" || (c.Request.Method != http.MethodGet && c.Request.Method != http.MethodHead) {
+				httputil.WriteError(c, http.StatusNotFound, "NOT_FOUND", "Route not found.", nil)
+				return
+			}
+			rel := strings.TrimPrefix(filepath.Clean("/"+p), "/")
+			candidate := filepath.Join(staticRoot, rel)
+			if rel != "" && strings.HasPrefix(candidate, staticRoot+string(os.PathSeparator)) {
+				if info, statErr := os.Stat(candidate); statErr == nil && !info.IsDir() {
+					c.File(candidate)
+					return
+				}
+			}
+			c.Header("Content-Security-Policy", spaCSP)
+			c.File(filepath.Join(staticRoot, "index.html"))
+		})
+	}
 
 	srv := &http.Server{
 		Addr:              ":" + cfg.Port,

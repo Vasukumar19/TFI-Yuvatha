@@ -82,7 +82,9 @@ func (h *Hub) handleQueueJoin(ctx context.Context, c *clientConn, env Envelope) 
 
 	h.mu.Lock()
 	h.tickets[c.user.ID] = &ticketTrack{}
+	h.queueActive = true
 	h.mu.Unlock()
+	h.wake()
 
 	h.sendToClient(c, "ack", env.EventID, "", map[string]any{
 		"ticketCode": ticket.TicketCode,

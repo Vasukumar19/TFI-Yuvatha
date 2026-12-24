@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: tfi-yuvatha
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile.render
+    healthCheckPath: /healthz
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: STATIC_DIR
+        value: /app/public
+      - key: DB_MAX_CONNS
+        value: "12"
+      - key: BATTLE_TICK_WORKERS
+        value: "12"
+      - key: SWEEPER_INTERVAL_SEC
+        value: "1800"
+      - key: QUEUE_IDLE_POLL_SEC
+        value: "60"
+      - key: GUEST_RATE_LIMIT_PER_HOUR
+        value: "20"
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: VITE_GOOGLE_CLIENT_ID
+        sync: false
+      - key: VITE_SUPPORT_EMAIL
+        sync: false
+      - key: METRICS_TOKEN
+        sync: false
+      - key: ALERT_WEBHOOK_URL
+        sync: false

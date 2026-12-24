@@ -48,6 +48,7 @@ type Config struct {
 	Clock          battle.Clock
 	WSConnLimit    int
 	BotStartLimit  int
+	QueueIdlePoll  time.Duration
 }
 
 func (c *Config) applyDefaults() {
@@ -159,7 +160,9 @@ type Hub struct {
 	activeDrafts  map[string]bool
 	drafts        *DraftBridge
 	onConnDelta   func(int64)
-	tickets       map[string]*ticketTrack
+	tickets        map[string]*ticketTrack
+	queueActive    bool
+	lastQueueCheck time.Time
 
 	wakeCh    chan struct{}
 	workerSem chan struct{}
@@ -199,6 +202,7 @@ func NewHub(
 		activeBattles: map[string]*battleTrack{},
 		activeDrafts:  map[string]bool{},
 		tickets:       map[string]*ticketTrack{},
+		queueActive:   true, // check once at startup, then sleep until queue.join
 		wakeCh:        make(chan struct{}, 1),
 		workerSem:     make(chan struct{}, cfg.TickWorkers),
 		stopCh:        make(chan struct{}),
@@ -408,10 +412,27 @@ func (h *Hub) computeNextDueAt(st *battle.BattleState, now time.Time) time.Time 
 	}
 }
 
+func (h *Hub) markQueueActive() {
+	h.mu.Lock()
+	h.queueActive = true
+	h.mu.Unlock()
+	h.wake()
+}
+
 func (h *Hub) tickMatchmaking(ctx context.Context, now time.Time) {
 	if h.queue == nil {
 		return
 	}
+	h.mu.Lock()
+	active := h.queueActive
+	last := h.lastQueueCheck
+	h.mu.Unlock()
+	if !active && (h.cfg.QueueIdlePoll <= 0 || (!last.IsZero() && time.Since(last) < h.cfg.QueueIdlePoll)) {
+		return
+	}
+	h.mu.Lock()
+	h.lastQueueCheck = time.Now()
+	h.mu.Unlock()
 	for {
 		pair, err := h.queue.TryMatch(ctx, matchmaking.ModeQuiz1v1, now)
 		if err != nil {
@@ -435,6 +456,7 @@ func (h *Hub) tickMatchmaking(ctx context.Context, now time.Time) {
 					if _, jErr := h.queue.Join(ctx, cand.Mode, cand.UserID, cand.HeroID, cand.JoinedAt); jErr == nil {
 						h.mu.Lock()
 						h.tickets[cand.UserID] = &ticketTrack{}
+						h.queueActive = true
 						h.mu.Unlock()
 					}
 				}
@@ -492,6 +514,9 @@ func (h *Hub) tickMatchmaking(ctx context.Context, now time.Time) {
 		if !present[uid] {
 			delete(h.tickets, uid)
 		}
+	}
+	if len(waiting) == 0 {
+		h.queueActive = false
 	}
 	h.mu.Unlock()
 }

@@ -23,6 +23,9 @@ type Config struct {
 	BattleTickWorkers     int
 	BotThinkMinMs         int
 	BotThinkMaxMs         int
+	SweeperIntervalSec    int
+	QueueIdlePollSec      int
+	StaticDir             string
 	AlertWebhookURL       string
 	MetricsToken          string
 }
@@ -55,6 +58,9 @@ func Load() Config {
 		BattleTickWorkers:     envInt("BATTLE_TICK_WORKERS", 24),
 		BotThinkMinMs:         botMin,
 		BotThinkMaxMs:         botMax,
+		SweeperIntervalSec:    envInt("SWEEPER_INTERVAL_SEC", 30),
+		QueueIdlePollSec:      envIntAllowZero("QUEUE_IDLE_POLL_SEC", 60),
+		StaticDir:             strings.TrimSpace(os.Getenv("STATIC_DIR")),
 		AlertWebhookURL:       strings.TrimSpace(os.Getenv("ALERT_WEBHOOK_URL")),
 		MetricsToken:          strings.TrimSpace(os.Getenv("METRICS_TOKEN")),
 	}

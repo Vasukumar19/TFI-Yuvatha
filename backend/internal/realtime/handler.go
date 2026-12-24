@@ -99,6 +99,7 @@ func (h *Handler) JoinQueue(c *gin.Context) {
 		httputil.WriteError(c, http.StatusInternalServerError, "INTERNAL_ERROR", "Could not join queue.", nil)
 		return
 	}
+	h.hub.markQueueActive()
 	c.JSON(http.StatusCreated, t)
 }
 
