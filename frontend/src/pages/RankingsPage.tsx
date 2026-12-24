@@ -17,7 +17,8 @@ const HERO_TABS: { key: RankingsTab; label: string }[] = [
 
 export function RankingsPage() {
   const [tab, setTab] = useState<RankingsTab>('knowledge');
-  const [showAllRows, setShowAllRows] = useState(false);
+  const PAGE_SIZE = 10;
+  const [visibleTotal, setVisibleTotal] = useState(PAGE_SIZE);
   const liveD = useLiveDialogues();
 
   const q = useQuery({
@@ -135,7 +136,7 @@ export function RankingsPage() {
             )}
 
             <section aria-label={`Heroes ranked 4 to ${heroes.length}`} className="flex flex-col gap-gutter-xs">
-              {(showAllRows ? restHeroes : restHeroes.slice(0, 13)).map((h) => {
+              {restHeroes.slice(0, Math.max(0, visibleTotal - 3)).map((h) => {
                 const isKnowledge = tab === 'knowledge';
                 const pct = Math.min(100, Math.round((h.answeredCount / h.requiredAnswers) * 100));
                 return (
@@ -179,13 +180,23 @@ export function RankingsPage() {
                 );
               })}
             </section>
-            {restHeroes.length > 13 && (
+            {heroes.length > PAGE_SIZE && (
               <button
                 type="button"
-                onClick={() => setShowAllRows((v) => !v)}
+                onClick={() => {
+                  const rem = heroes.length - visibleTotal;
+                  if (rem > 0) {
+                    setVisibleTotal((v) => v + PAGE_SIZE);
+                  } else {
+                    setVisibleTotal(PAGE_SIZE);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }
+                }}
                 className="min-h-[46px] w-full bg-light-card text-ink-brown border-2 border-ink-brown ink-shadow-sm font-headline text-headline-sm uppercase active:translate-x-[1px] active:translate-y-[1px]"
               >
-                {showAllRows ? 'SHOW LESS' : `SEE MORE (+${restHeroes.length - 13})`}
+                {heroes.length > visibleTotal
+                  ? `SEE MORE (+${Math.min(PAGE_SIZE, heroes.length - visibleTotal)})`
+                  : 'SHOW LESS'}
               </button>
             )}
           </>

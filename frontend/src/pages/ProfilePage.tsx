@@ -32,6 +32,7 @@ export function ProfilePage() {
   const [pendingGoogleToken, setPendingGoogleToken] = useState('');
   const [createHandle, setCreateHandle] = useState('');
   const [createHeroId, setCreateHeroId] = useState('');
+  const [createHeroLimit, setCreateHeroLimit] = useState(10);
   const [feedback, setFeedback] = useState<{ kind: 'ok' | 'err'; msg: string } | null>(null);
   const editPassRef = useRef<HTMLElement | null>(null);
   const createCardRef = useRef<HTMLDivElement | null>(null);
@@ -214,8 +215,9 @@ export function ProfilePage() {
                     </button>
                   )}
                   {heroes.length > 0 && (
-                    <div className="grid grid-cols-2 gap-1.5 max-h-[220px] overflow-y-auto pr-0.5">
-                      {heroes.map((h) => {
+                    <div className="flex flex-col gap-1.5">
+                    <div className="grid grid-cols-2 gap-1.5">
+                      {heroes.slice(0, createHeroLimit).map((h) => {
                         const selected = h.id === createHeroId;
                         return (
                           <button
@@ -233,6 +235,20 @@ export function ProfilePage() {
                           </button>
                         );
                       })}
+                    </div>
+                    {heroes.length > 10 && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setCreateHeroLimit((n) => (n < heroes.length ? n + 10 : 10))
+                        }
+                        className="min-h-[38px] w-full bg-light-card text-ink-brown border-2 border-ink-brown font-label text-[10px] font-bold uppercase"
+                      >
+                        {createHeroLimit < heroes.length
+                          ? `SEE MORE (+${Math.min(10, heroes.length - createHeroLimit)})`
+                          : 'SHOW LESS'}
+                      </button>
+                    )}
                     </div>
                   )}
                 </div>

@@ -47,14 +47,16 @@ export function HeroSelectPage() {
   const [nickname, setNickname] = useState<string>('');
   const [formError, setFormError] = useState<string>('');
   const [formSuccess, setFormSuccess] = useState<string>('');
-  const [showAllHeroes, setShowAllHeroes] = useState(false);
+  const PAGE_SIZE = 10;
+  const [visibleLimit, setVisibleLimit] = useState(PAGE_SIZE);
 
-  const INITIAL_HERO_LIMIT = 16;
   const heroes: Hero[] = heroesQuery.data?.heroes ?? [];
   const selectedIndex = heroes.findIndex((h) => h.id === selectedId);
-  const expanded = showAllHeroes || selectedIndex >= INITIAL_HERO_LIMIT;
-  const visibleHeroes = expanded ? heroes : heroes.slice(0, INITIAL_HERO_LIMIT);
-  const hiddenCount = Math.max(0, heroes.length - INITIAL_HERO_LIMIT);
+  const minLimitForSelected = selectedIndex >= 0 ? Math.ceil((selectedIndex + 1) / PAGE_SIZE) * PAGE_SIZE : PAGE_SIZE;
+  const effectiveLimit = Math.max(visibleLimit, minLimitForSelected);
+  const visibleHeroes = heroes.slice(0, effectiveLimit);
+  const remainingCount = Math.max(0, heroes.length - visibleHeroes.length);
+  const nextBatchCount = Math.min(PAGE_SIZE, remainingCount);
 
   useEffect(() => {
     if (selectedId) return;
@@ -278,13 +280,22 @@ export function HeroSelectPage() {
               );
             })}
           </section>
-          {hiddenCount > 0 && (
+          {heroes.length > PAGE_SIZE && (
             <button
               type="button"
-              onClick={() => setShowAllHeroes((v) => !v)}
+              onClick={() => {
+                if (remainingCount > 0) {
+                  setVisibleLimit(effectiveLimit + PAGE_SIZE);
+                } else {
+                  setVisibleLimit(PAGE_SIZE);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+              }}
               className="min-h-[48px] w-full bg-light-card text-ink-brown border-2 border-ink-brown ink-shadow-sm font-headline text-headline-sm uppercase active:translate-x-[1px] active:translate-y-[1px]"
             >
-              {expanded ? 'SHOW LESS' : `SEE MORE (+${hiddenCount})`}
+              {remainingCount > 0
+                ? `SEE MORE (+${nextBatchCount})`
+                : 'SHOW LESS'}
             </button>
           )}
           </>
