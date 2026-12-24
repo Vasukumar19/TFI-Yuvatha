@@ -5,6 +5,7 @@ import whistlingFan from '../assets/whistling_fan.jpg';
 import { ArchSlot } from '../components/ArchPodium';
 import { LegalFooterLinks } from '../components/AppGuards';
 import { PosterScreen } from '../components/PosterScreen';
+import { SupportTicket } from '../components/SupportTicket';
 import { TicketCard, TicketDivider } from '../components/TicketCard';
 import { DIALOGUES } from '../data/dialogues';
 import { useLiveDialogues } from '../lib/liveDialogues';
@@ -354,7 +355,7 @@ export function HomePage() {
           <div className="flex items-baseline justify-between">
             <h2 className="font-headline text-headline-md uppercase leading-none">TOP 3 CUT-OUTS</h2>
             <Link to="/rankings" className="font-label text-[11px] font-bold uppercase text-poster-red underline">
-              ALL 10
+              VIEW ALL
             </Link>
           </div>
           <div className="grid grid-cols-3 gap-gutter-xs">
@@ -459,6 +460,7 @@ export function HomePage() {
             </div>
           )}
         </TicketCard>
+        <SupportTicket />
         <LegalFooterLinks />
       </main>
     </PosterScreen>

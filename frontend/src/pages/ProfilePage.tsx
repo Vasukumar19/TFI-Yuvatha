@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { GoogleSignInButton } from '../components/GoogleSignInButton';
 import { BadgeIcon } from '../components/Icons';
 import { MobileShell } from '../components/MobileShell';
+import { SupportTicket } from '../components/SupportTicket';
 import { DIALOGUES } from '../data/dialogues';
 import { useLiveDialogues } from '../lib/liveDialogues';
 import { adminApi, type FeedbackCategory } from '../lib/adminApi';
@@ -772,6 +773,8 @@ export function ProfilePage() {
             </p>
           )}
         </section>
+
+        <SupportTicket />
 
         {(p.role === 'admin') && (
           <Link
