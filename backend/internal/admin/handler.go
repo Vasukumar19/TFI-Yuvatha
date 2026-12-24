@@ -4,6 +4,7 @@ import (
 	"errors"
 	"net/http"
 	"strconv"
+	"time"
 
 	"github.com/gin-gonic/gin"
 
@@ -12,11 +13,16 @@ import (
 )
 
 type Handler struct {
-	svc *Service
+	svc     *Service
+	limiter auth.RateLimiter
 }
 
 func NewHandler(svc *Service) *Handler {
 	return &Handler{svc: svc}
+}
+
+func (h *Handler) SetRateLimiter(l auth.RateLimiter) {
+	h.limiter = l
 }
 
 // RequireAdmin enforces role == 'admin' strictly from the DB-authenticated user.
@@ -73,6 +79,11 @@ func (h *Handler) Register(api *gin.RouterGroup, requireAuth gin.HandlerFunc) {
 
 	adm.GET("/dialogues", h.AdminListDialogues)
 	adm.PATCH("/dialogues/:key", h.UpdateDialogue)
+
+	// User feedback (guests + saved accounts, 5/hour per user).
+	api.POST("/feedback", requireAuth, h.SubmitFeedback)
+	adm.GET("/feedback", h.ListFeedback)
+	adm.PATCH("/feedback/:id", h.UpdateFeedback)
 }
 
 func (h *Handler) PublicListTalent(c *gin.Context) {
@@ -441,11 +452,75 @@ func (h *Handler) UpdateDialogue(c *gin.Context) {
 	c.JSON(http.StatusOK, item)
 }
 
+func (h *Handler) SubmitFeedback(c *gin.Context) {
+	u, ok := auth.UserFromContext(c)
+	if !ok {
+		httputil.WriteError(c, http.StatusUnauthorized, "UNAUTHENTICATED", "Session required.", nil)
+		return
+	}
+	if h.limiter != nil {
+		allowed, err := h.limiter.Allow(c.Request.Context(), "rl:fb:"+u.ID, 5, time.Hour)
+		if err != nil {
+			httputil.WriteError(c, http.StatusInternalServerError, "INTERNAL_ERROR", "Could not check rate limit.", nil)
+			return
+		}
+		if !allowed {
+			httputil.WriteError(c, http.StatusTooManyRequests, "RATE_LIMITED", "Too many notes sent. Try again in an hour.", nil)
+			return
+		}
+	}
+	var req struct {
+		Category string `json:"category"`
+		Message  string `json:"message"`
+		PagePath string `json:"pagePath"`
+	}
+	if err := c.ShouldBindJSON(&req); err != nil {
+		httputil.WriteError(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid JSON payload.", nil)
+		return
+	}
+	item, err := h.svc.SubmitFeedback(c.Request.Context(), u, req.Category, req.Message, req.PagePath)
+	if err != nil {
+		writeErr(c, err)
+		return
+	}
+	c.JSON(http.StatusCreated, item)
+}
+
+func (h *Handler) ListFeedback(c *gin.Context) {
+	limit, _ := strconv.Atoi(c.Query("limit"))
+	items, err := h.svc.ListFeedback(c.Request.Context(), c.Query("status"), limit)
+	if err != nil {
+		writeErr(c, err)
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"items": items})
+}
+
+func (h *Handler) UpdateFeedback(c *gin.Context) {
+	adm, _ := auth.UserFromContext(c)
+	var req struct {
+		Status    string  `json:"status"`
+		AdminNote *string `json:"adminNote"`
+	}
+	if err := c.ShouldBindJSON(&req); err != nil {
+		httputil.WriteError(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid JSON payload.", nil)
+		return
+	}
+	item, err := h.svc.UpdateFeedback(c.Request.Context(), adm, c.Param("id"), req.Status, req.AdminNote)
+	if err != nil {
+		writeErr(c, err)
+		return
+	}
+	c.JSON(http.StatusOK, item)
+}
+
 func writeErr(c *gin.Context, err error) {
 	var ve *ValidationError
 	switch {
 	case errors.As(err, &ve):
 		httputil.WriteError(c, http.StatusBadRequest, "VALIDATION_ERROR", ve.Message, nil)
+	case errors.Is(err, ErrSafetyBlocked):
+		httputil.WriteError(c, http.StatusUnprocessableEntity, "SAFETY_BLOCKED", err.Error(), nil)
 	case errors.Is(err, ErrAdminOnly):
 		httputil.WriteError(c, http.StatusForbidden, "FORBIDDEN", err.Error(), nil)
 	case errors.Is(err, ErrNotFound):

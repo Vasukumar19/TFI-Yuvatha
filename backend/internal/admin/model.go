@@ -38,6 +38,19 @@ type TalentItem struct {
 	UpdatedAt     time.Time `json:"updatedAt"`
 }
 
+type FeedbackItem struct {
+	ID          string    `json:"id"`
+	UserHandle  string    `json:"userHandle"`
+	AccountType string    `json:"accountType"`
+	Category    string    `json:"category"`
+	Message     string    `json:"message"`
+	PagePath    *string   `json:"pagePath"`
+	Status      string    `json:"status"`
+	AdminNote   *string   `json:"adminNote"`
+	CreatedAt   time.Time `json:"createdAt"`
+	UpdatedAt   time.Time `json:"updatedAt"`
+}
+
 type HeroAdminItem struct {
 	ID           string  `json:"id"`
 	Slug         string  `json:"slug"`

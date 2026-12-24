@@ -7,6 +7,7 @@ import { BadgeIcon } from '../components/Icons';
 import { MobileShell } from '../components/MobileShell';
 import { DIALOGUES } from '../data/dialogues';
 import { useLiveDialogues } from '../lib/liveDialogues';
+import { adminApi, type FeedbackCategory } from '../lib/adminApi';
 import { api, ApiError, type PaginatedHistoryStub } from '../lib/api';
 import { AVATAR_OPTIONS, getAvatarSrc, type AvatarKey } from '../lib/avatars';
 import { scrollToElement } from '../lib/scroll';
@@ -33,6 +34,9 @@ export function ProfilePage() {
   const [createHandle, setCreateHandle] = useState('');
   const [createHeroId, setCreateHeroId] = useState('');
   const [createHeroLimit, setCreateHeroLimit] = useState(10);
+  const [fbCategory, setFbCategory] = useState<FeedbackCategory>('idea');
+  const [fbText, setFbText] = useState('');
+  const [fbStatus, setFbStatus] = useState<{ kind: 'ok' | 'err'; msg: string } | null>(null);
   const [feedback, setFeedback] = useState<{ kind: 'ok' | 'err'; msg: string } | null>(null);
   const editPassRef = useRef<HTMLElement | null>(null);
   const createCardRef = useRef<HTMLDivElement | null>(null);
@@ -140,6 +144,28 @@ export function ProfilePage() {
     },
     onError: (err) => {
       setFeedback({ kind: 'err', msg: err instanceof ApiError ? err.message : 'Could not link Google account.' });
+    },
+  });
+
+  const feedbackMutation = useMutation({
+    mutationFn: () =>
+      adminApi.submitFeedback({
+        category: fbCategory,
+        message: fbText.trim(),
+        pagePath: '/profile',
+      }),
+    onSuccess: () => {
+      setFbText('');
+      setFbStatus({
+        kind: 'ok',
+        msg: liveD.getText('flopDoctor.submitted', DIALOGUES.flopDoctor.submitted),
+      });
+    },
+    onError: (err) => {
+      setFbStatus({
+        kind: 'err',
+        msg: err instanceof ApiError ? err.message : 'Could not send note.',
+      });
     },
   });
 
@@ -684,6 +710,69 @@ export function ProfilePage() {
             );
           })()}
         </section>
+        <section aria-label="Producers DM feedback" className="bg-mustard text-on-mustard border-2 border-ink-brown ink-shadow-sm p-gutter-md flex flex-col gap-gutter-xs">
+          <h2 className="font-headline text-headline-sm uppercase">PRODUCERS&apos; DM (OPEN)</h2>
+          <p className="font-body text-[12px] text-ink-brown leading-snug">
+            Even James Cameron takes feedback at the edit table. Found a plot hole or got a killer idea? Tell us nicely — zero toxicity, full box office.
+          </p>
+          <div className="grid grid-cols-4 gap-1 mt-1">
+            {([
+              ['bug', 'BUG'],
+              ['idea', 'IDEA'],
+              ['question_fix', 'QUIZ'],
+              ['other', 'OTHER'],
+            ] as const).map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setFbCategory(key)}
+                className={`min-h-[34px] border-2 border-ink-brown font-label text-[10px] font-bold uppercase ${
+                  fbCategory === key ? 'bg-ink-brown text-light-card' : 'bg-light-card text-ink-brown'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <textarea
+            rows={3}
+            maxLength={400}
+            value={fbText}
+            onChange={(e) => {
+              setFbText(e.target.value);
+              if (fbStatus?.kind === 'ok') setFbStatus(null);
+            }}
+            placeholder="e.g. 'R3 lagged on WiFi' or 'Add more songs questions'..."
+            className="w-full bg-light-card text-ink-brown border-2 border-ink-brown p-2 font-body text-[13px] resize-none"
+          />
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-label text-[10px] font-bold uppercase text-ink-brown tabular-nums">
+              {fbText.length}/400
+            </span>
+            <button
+              type="button"
+              disabled={fbText.trim().length < 3 || feedbackMutation.isPending}
+              onClick={() => {
+                setFbStatus(null);
+                feedbackMutation.mutate();
+              }}
+              className="min-h-[40px] px-4 bg-poster-red text-on-poster-red border-2 border-ink-brown ink-shadow-sm font-headline text-label-lg uppercase disabled:opacity-45"
+            >
+              {feedbackMutation.isPending ? 'SENDING...' : 'SEND NOTE'}
+            </button>
+          </div>
+          {fbStatus && (
+            <p
+              role={fbStatus.kind === 'err' ? 'alert' : 'status'}
+              className={`border-2 border-ink-brown p-2 font-label text-[11px] font-bold uppercase ${
+                fbStatus.kind === 'err' ? 'bg-poster-red text-on-poster-red' : 'bg-deep-teal text-on-deep-teal'
+              }`}
+            >
+              {fbStatus.msg}
+            </p>
+          )}
+        </section>
+
         {(p.role === 'admin') && (
           <Link
             to="/admin"

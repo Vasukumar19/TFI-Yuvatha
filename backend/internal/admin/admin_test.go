@@ -19,6 +19,13 @@ import (
 	"tfi-yuvatha/backend/internal/studio"
 )
 
+type memRL struct{ counts map[string]int }
+
+func (m *memRL) Allow(_ context.Context, key string, limit int, _ time.Duration) (bool, error) {
+	m.counts[key]++
+	return m.counts[key] <= limit, nil
+}
+
 func TestAdminSecuritySnapshotsAndAudit(t *testing.T) {
 	dbURL := os.Getenv("DATABASE_URL")
 	if dbURL == "" {
@@ -41,6 +48,7 @@ func TestAdminSecuritySnapshotsAndAudit(t *testing.T) {
 	var creationIDs []string
 	var qIDs []string
 	var heroIDs []string
+	var feedbackIDs []string
 	mkUser := func(handle, acct, role string) (string, string) {
 		var uid string
 		_, _ = pool.Exec(ctx, `DELETE FROM users WHERE handle_lower = LOWER($1)`, handle)
@@ -63,6 +71,7 @@ func TestAdminSecuritySnapshotsAndAudit(t *testing.T) {
 	defer func() {
 		_, _ = pool.Exec(ctx, `UPDATE app_dialogues SET text_value = $1, movie = $2 WHERE key = 'studioTagline'`, origTagline, origMovie)
 		_, _ = pool.Exec(ctx, `DELETE FROM admin_audit_log WHERE admin_id::text = ANY($1)`, userIDs)
+		_, _ = pool.Exec(ctx, `DELETE FROM user_feedback WHERE id::text = ANY($1) OR user_id::text = ANY($2)`, feedbackIDs, userIDs)
 		_, _ = pool.Exec(ctx, `DELETE FROM score_ledger WHERE user_id::text = ANY($1)`, userIDs)
 		_, _ = pool.Exec(ctx, `DELETE FROM dream_cast_picks WHERE creation_id::text = ANY($1)`, creationIDs)
 		_, _ = pool.Exec(ctx, `DELETE FROM dream_casts WHERE creation_id::text = ANY($1)`, creationIDs)
@@ -88,7 +97,9 @@ func TestAdminSecuritySnapshotsAndAudit(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 	r := gin.New()
 	api := r.Group("/api/v1")
-	NewHandler(admSvc).Register(api, authH.RequireAuth())
+	admH := NewHandler(admSvc)
+	admH.SetRateLimiter(&memRL{counts: map[string]int{}})
+	admH.Register(api, authH.RequireAuth())
 	studio.NewHandler(stSvc, authSvc).Register(api, authH.RequireAuth())
 
 	do := func(method, path, tok string, body any) *httptest.ResponseRecorder {
@@ -122,6 +133,7 @@ func TestAdminSecuritySnapshotsAndAudit(t *testing.T) {
 		{"GET", "/api/v1/admin/studio/creations"},
 		{"GET", "/api/v1/admin/users"},
 		{"GET", "/api/v1/admin/dialogues"},
+		{"GET", "/api/v1/admin/feedback"},
 		{"GET", "/api/v1/admin/moderation/queue"},
 	}
 	for _, rt := range adminRoutes {
@@ -249,6 +261,45 @@ func TestAdminSecuritySnapshotsAndAudit(t *testing.T) {
 	wd := do("GET", "/api/v1/dialogues", "", nil)
 	if !strings.Contains(wd.Body.String(), "Ikkada nuvve director! (edited)") {
 		t.Fatalf("live dialogue edit not reflected: %s", wd.Body.String())
+	}
+
+	// 8b. Feedback: unauth 401, blocked word 422, guest/saved 201, rate limit 429, admin update 200.
+	if w := do("POST", "/api/v1/feedback", "", map[string]any{"category": "idea", "message": "Hello producers"}); w.Code != 401 {
+		t.Fatalf("unauth feedback expected 401, got %d", w.Code)
+	}
+	if w := do("POST", "/api/v1/feedback", tGuest, map[string]any{"category": "idea", "message": "caste politics bad"}); w.Code != 422 {
+		t.Fatalf("blocked feedback expected 422, got %d: %s", w.Code, w.Body.String())
+	}
+	wfb := do("POST", "/api/v1/feedback", tGuest, map[string]any{"category": "bug", "message": "TEST feedback note R3 lagged", "pagePath": "/profile"})
+	if wfb.Code != 201 {
+		t.Fatalf("guest feedback expected 201, got %d: %s", wfb.Code, wfb.Body.String())
+	}
+	var fb FeedbackItem
+	_ = json.Unmarshal(wfb.Body.Bytes(), &fb)
+	feedbackIDs = append(feedbackIDs, fb.ID)
+	// Blocked attempt above also counted against the 5/hour rate limit (anti-spam).
+	for i := 0; i < 3; i++ {
+		wx := do("POST", "/api/v1/feedback", tGuest, map[string]any{"category": "idea", "message": "TEST extra note ok"})
+		if wx.Code != 201 {
+			t.Fatalf("feedback #%d expected 201, got %d", i+2, wx.Code)
+		}
+		var fbx FeedbackItem
+		_ = json.Unmarshal(wx.Body.Bytes(), &fbx)
+		feedbackIDs = append(feedbackIDs, fbx.ID)
+	}
+	if w := do("POST", "/api/v1/feedback", tGuest, map[string]any{"category": "idea", "message": "TEST 6th note limited"}); w.Code != 429 {
+		t.Fatalf("6th feedback in hour expected 429, got %d", w.Code)
+	}
+	if w := do("PATCH", "/api/v1/admin/feedback/"+fb.ID, tMod, map[string]any{"status": "read"}); w.Code != 403 {
+		t.Fatalf("non-admin feedback patch expected 403, got %d", w.Code)
+	}
+	note := "Checked and fixed"
+	if w := do("PATCH", "/api/v1/admin/feedback/"+fb.ID, tAdmin, map[string]any{"status": "done", "adminNote": note}); w.Code != 200 {
+		t.Fatalf("admin feedback patch expected 200, got %d: %s", w.Code, w.Body.String())
+	}
+	wfl := do("GET", "/api/v1/admin/feedback?status=done", tAdmin, nil)
+	if !strings.Contains(wfl.Body.String(), "TEST feedback note R3 lagged") {
+		t.Fatalf("expected updated feedback in done list: %s", wfl.Body.String())
 	}
 
 	// 9. Audit log populated with who/what/old/new/time!

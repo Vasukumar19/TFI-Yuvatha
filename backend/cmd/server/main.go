@@ -223,7 +223,9 @@ func main() {
 	studioHandler := studio.NewHandler(studioSvc, authSvc)
 	studioHandler.SetRateLimiter(limiter)
 	studioHandler.Register(api, authHandler.RequireAuth())
-	admin.NewHandler(admin.NewService(pgPool, modFilter)).Register(api, authHandler.RequireAuth())
+	admHandler := admin.NewHandler(admin.NewService(pgPool, modFilter))
+	admHandler.SetRateLimiter(limiter)
+	admHandler.Register(api, authHandler.RequireAuth())
 
 	// Protected ops metrics endpoint (X-Metrics-Token header OR admin session).
 	api.GET("/ops/metrics", func(c *gin.Context) {

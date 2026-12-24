@@ -89,6 +89,22 @@ export interface DialogueAdminItem {
   updatedAt: string;
 }
 
+export type FeedbackCategory = 'bug' | 'idea' | 'question_fix' | 'other';
+export type FeedbackStatus = 'new' | 'read' | 'done' | 'dismissed';
+
+export interface FeedbackItem {
+  id: string;
+  userHandle: string;
+  accountType: string;
+  category: FeedbackCategory;
+  message: string;
+  pagePath: string | null;
+  status: FeedbackStatus;
+  adminNote: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface AuditLogItem {
   id: string;
   adminHandle: string;
@@ -195,6 +211,17 @@ export const adminApi = {
   listDialogues: () => req<{ items: DialogueAdminItem[] }>('/api/v1/admin/dialogues'),
   updateDialogue: (key: string, text: string, movie: string | null, reason = '') =>
     req<DialogueAdminItem>(`/api/v1/admin/dialogues/${encodeURIComponent(key)}`, { method: 'PATCH', body: JSON.stringify({ text, movie, reason }) }),
+
+  // Feedback
+  submitFeedback: (b: { category: FeedbackCategory; message: string; pagePath?: string }) =>
+    req<FeedbackItem>('/api/v1/feedback', { method: 'POST', body: JSON.stringify(b) }),
+  listFeedback: (status = '') =>
+    req<{ items: FeedbackItem[] }>(`/api/v1/admin/feedback${status ? `?status=${encodeURIComponent(status)}` : ''}`),
+  updateFeedback: (id: string, status: FeedbackStatus, adminNote?: string) =>
+    req<FeedbackItem>(`/api/v1/admin/feedback/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify(adminNote !== undefined ? { status, adminNote } : { status }),
+    }),
 
   // Audit
   listAudit: (entityType = '') => req<{ items: AuditLogItem[] }>(`/api/v1/admin/audit?entityType=${encodeURIComponent(entityType)}&limit=100`),
