@@ -682,17 +682,18 @@ func (h *Hub) processBattle(ctx context.Context, id string, now time.Time) (time
 	tr.lastRound = stAfter.Battle.CurrentRound
 	h.mu.Unlock()
 
+	sendNow := h.cfg.Clock.Now().UTC().Truncate(time.Millisecond)
 	if shouldReveal {
-		h.broadcastReveal(ctx, stAfter, reveal, now)
+		h.broadcastReveal(ctx, stAfter, reveal, sendNow)
 	}
 	if prevState != state || prevRound != stAfter.Battle.CurrentRound {
-		h.broadcastTransition(ctx, stAfter, now)
+		h.broadcastTransition(ctx, stAfter, sendNow)
 	}
 	if shouldFinish {
-		h.broadcastFinished(ctx, stAfter, result, now)
+		h.broadcastFinished(ctx, stAfter, result, sendNow)
 		return time.Time{}, true
 	}
-	return h.computeNextDueAt(stAfter, now), false
+	return h.computeNextDueAt(stAfter, sendNow), false
 }
 
 func (h *Hub) maybePlayBotTurn(ctx context.Context, st *battle.BattleState, now time.Time) (answered bool, revealed bool, stAfter *battle.BattleState) {

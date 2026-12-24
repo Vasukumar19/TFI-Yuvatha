@@ -108,13 +108,26 @@ export function ProfilePage() {
                 <p className="font-label text-[10px] font-bold uppercase text-muted-ink">
                   RETURNING SAVED ACCOUNT?
                 </p>
+                <p className="font-body text-[12px] text-muted-ink leading-snug">
+                  New players: pick a hero first, then link Google here to save progress.
+                </p>
                 <GoogleSignInButton
                   clientId={GOOGLE_CLIENT_ID}
                   text="signin_with"
                   onCredential={(tok) => loginGoogleMutation.mutate(tok)}
                 />
+                {loginGoogleMutation.isPending && (
+                  <p className="font-label text-[10px] font-bold uppercase text-deep-teal">SIGNING IN...</p>
+                )}
                 {feedback && (
-                  <p className="font-label text-[10px] font-bold uppercase text-poster-red">{feedback.msg}</p>
+                  <p
+                    role={feedback.kind === 'err' ? 'alert' : 'status'}
+                    className={`font-label text-[11px] font-bold uppercase ${
+                      feedback.kind === 'err' ? 'text-poster-red' : 'text-deep-teal'
+                    }`}
+                  >
+                    {feedback.msg}
+                  </p>
                 )}
               </div>
             )}
@@ -297,6 +310,11 @@ export function ProfilePage() {
                 {linkGoogleMutation.isPending && (
                   <p className="font-label text-[10px] font-bold uppercase text-center text-deep-teal">
                     LINKING GOOGLE ACCOUNT...
+                  </p>
+                )}
+                {linkGoogleMutation.isError && feedback?.kind === 'err' && (
+                  <p role="alert" className="font-label text-[11px] font-bold uppercase text-center text-poster-red">
+                    {feedback.msg}
                   </p>
                 )}
               </div>

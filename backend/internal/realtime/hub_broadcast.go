@@ -130,6 +130,7 @@ func (h *Hub) broadcastTransition(_ context.Context, st *battle.BattleState, now
 				"multiplier":     r.Multiplier,
 				"roundStartedAt": r.StartedAt,
 				"roundExpiresAt": r.ExpiresAt,
+				"isTest":         pub.IsTest,
 				"serverNow":      now,
 			})
 		}

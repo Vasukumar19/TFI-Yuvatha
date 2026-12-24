@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { BattleSummaryView } from '../components/battle/BattleSummaryView';
 import { ClimaxView } from '../components/battle/ClimaxView';
@@ -29,7 +29,14 @@ export function BattlePage() {
   const [snap, setSnap] = useState<BattleSnapshot | null>(null);
   const [loadError, setLoadError] = useState('');
   const [actionError, setActionError] = useState('');
-  const [nowTick, setNowTick] = useState<number>(Date.now());
+  const [displayTimers, setDisplayTimers] = useState<{
+    countdownSec: number | null;
+    oppGraceSec: number | null;
+    phaseSec: number;
+    roundSec: number;
+  }>({ countdownSec: null, oppGraceSec: null, phaseSec: 0, roundSec: 15 });
+  const wsArrivedRef = useRef(false);
+  const clampedMinsRef = useRef<Map<string, number>>(new Map());
   const [claimBusy, setClaimBusy] = useState(false);
   const [rematchBusy, setRematchBusy] = useState(false);
   const [incomingSticker, setIncomingSticker] = useState<{ senderHandle: string; stickerId: string } | null>(null);
@@ -42,6 +49,8 @@ export function BattlePage() {
     setActionError('');
     setIncomingSticker(null);
     setStickerNotice('');
+    wsArrivedRef.current = false;
+    clampedMinsRef.current.clear();
   }, [battleId]);
 
   const onFrame = useCallback(
@@ -51,10 +60,12 @@ export function BattlePage() {
 
       switch (env.type) {
         case 'battle.snapshot':
+          wsArrivedRef.current = true;
           setSnap(env.payload as unknown as BattleSnapshot);
           setLoadError('');
           break;
         case 'battle.countdown':
+          wsArrivedRef.current = true;
           setSnap((prev) =>
             prev
               ? {
@@ -66,6 +77,7 @@ export function BattlePage() {
           );
           break;
         case 'battle.round_start':
+          wsArrivedRef.current = true;
           setActionError('');
           setSnap((prev) => {
             if (!prev) return prev;
@@ -74,7 +86,7 @@ export function BattlePage() {
               category: String(p.category ?? 'TRIVIA'),
               prompt: String(p.prompt ?? ''),
               options: (p.options as QuestionPublic['options']) ?? [],
-              isTest: true,
+              isTest: Boolean(p.isTest),
             };
             return {
               ...prev,
@@ -96,6 +108,7 @@ export function BattlePage() {
           setSnap((prev) => (prev ? { ...prev, rivalAnswered: true } : prev));
           break;
         case 'battle.round_reveal': {
+          wsArrivedRef.current = true;
           const rev = env.payload as unknown as RoundRevealPayload;
           setSnap((prev) => {
             if (!prev) return prev;
@@ -114,6 +127,7 @@ export function BattlePage() {
           break;
         }
         case 'battle.interval':
+          wsArrivedRef.current = true;
           setSnap((prev) =>
             prev
               ? {
@@ -127,6 +141,7 @@ export function BattlePage() {
           );
           break;
         case 'battle.climax_intro':
+          wsArrivedRef.current = true;
           setSnap((prev) =>
             prev
               ? {
@@ -153,6 +168,7 @@ export function BattlePage() {
           break;
         }
         case 'battle.finished': {
+          wsArrivedRef.current = true;
           const fin = env.payload as unknown as FinishedPayload;
           setClaimBusy(false);
           setSnap((prev) =>
@@ -192,16 +208,17 @@ export function BattlePage() {
     [battleId, navigate],
   );
 
-  const { status, serverNowMs, send } = useRealtime(onFrame);
+  const { status, serverNowMs, syncServerNow, send } = useRealtime(onFrame);
 
-  // Initial snapshot fetch for instant display / auth errors.
+  // Initial snapshot fetch for instant display / auth errors (never rolls back live WS state).
   useEffect(() => {
     if (!battleId) return;
     let active = true;
     api
       .getBattleSnapshot(battleId)
       .then((data) => {
-        if (active) {
+        if (active && !wsArrivedRef.current) {
+          syncServerNow(data.serverNow);
           setSnap(data);
           setLoadError('');
         }
@@ -214,17 +231,12 @@ export function BattlePage() {
     return () => {
       active = false;
     };
-  }, [battleId]);
+  }, [battleId, syncServerNow]);
 
   useEffect(() => {
     if (!battleId || status !== 'open') return;
     send('battle.join', battleId, {});
   }, [battleId, status, send]);
-
-  useEffect(() => {
-    const id = window.setInterval(() => setNowTick(serverNowMs()), 100);
-    return () => window.clearInterval(id);
-  }, [serverNowMs]);
 
   const handleAnswer = (option: 'A' | 'B' | 'C' | 'D') => {
     if (!snap || snap.myChoiceSubmitted || snap.state !== 'round_active') return;
@@ -253,30 +265,111 @@ export function BattlePage() {
   };
 
   const parseMs = (iso?: string | null) => (iso ? Date.parse(iso) : NaN);
-  const effectiveNow = nowTick;
-
-  const countdownSec =
-    snap?.phaseEndsAt && !Number.isNaN(parseMs(snap.phaseEndsAt))
-      ? Math.min(3, Math.max(0, Math.ceil((parseMs(snap.phaseEndsAt) - effectiveNow) / 1000)))
-      : null;
-
   const roundStartMs = parseMs(snap?.roundStartedAt);
   const roundEndMs = parseMs(snap?.roundExpiresAt);
   const roundDurationMs =
     !Number.isNaN(roundStartMs) && !Number.isNaN(roundEndMs) && roundEndMs > roundStartMs
       ? roundEndMs - roundStartMs
       : 15000;
-  const timeLeftMs = !Number.isNaN(roundEndMs) ? roundEndMs - effectiveNow : 15000;
+  const phaseEndMs = parseMs(snap?.phaseEndsAt);
+  const graceEndMs = parseMs(snap?.opponentDisconnectGraceEnd);
+  const snapState = snap?.state ?? '';
+  const snapRound = snap?.round ?? 0;
 
-  const oppGraceSec =
-    snap?.opponentDisconnectGraceEnd && !Number.isNaN(parseMs(snap.opponentDisconnectGraceEnd))
-      ? Math.min(15, Math.max(0, Math.ceil((parseMs(snap.opponentDisconnectGraceEnd) - effectiveNow) / 1000)))
-      : null;
+  // Quantize state updates to integer-second changes with monotonic clamping per phase
+  // so jitter/clock corrections can never make countdown numbers jump upward.
+  useEffect(() => {
+    const clampMono = (key: string, val: number): number => {
+      const prev = clampedMinsRef.current.get(key);
+      const next = prev === undefined ? val : Math.min(prev, val);
+      clampedMinsRef.current.set(key, next);
+      return next;
+    };
 
-  const phaseSec =
-    snap?.phaseEndsAt && !Number.isNaN(parseMs(snap.phaseEndsAt))
-      ? Math.max(0, Math.ceil((parseMs(snap.phaseEndsAt) - effectiveNow) / 1000))
-      : 0;
+    const compute = () => {
+      const now = serverNowMs();
+      const countdownSec =
+        snapState === 'countdown' && !Number.isNaN(phaseEndMs)
+          ? clampMono(
+              `countdown:${phaseEndMs}`,
+              Math.min(3, Math.max(0, Math.ceil((phaseEndMs - now) / 1000))),
+            )
+          : null;
+      const oppGraceSec = !Number.isNaN(graceEndMs)
+        ? clampMono(
+            `grace:${graceEndMs}`,
+            Math.min(15, Math.max(0, Math.ceil((graceEndMs - now) / 1000))),
+          )
+        : null;
+      const phaseSec = !Number.isNaN(phaseEndMs)
+        ? clampMono(`phase:${snapState}:${phaseEndMs}`, Math.max(0, Math.ceil((phaseEndMs - now) / 1000)))
+        : 0;
+      const maxRoundSec = Math.max(1, Math.ceil(roundDurationMs / 1000));
+      const roundSec =
+        snapState === 'round_active' && !Number.isNaN(roundEndMs)
+          ? clampMono(
+              `round:${snapRound}:${roundEndMs}`,
+              Math.min(maxRoundSec, Math.max(0, Math.ceil((roundEndMs - now) / 1000))),
+            )
+          : snapState === 'round_reveal'
+            ? 0
+            : maxRoundSec;
+
+      setDisplayTimers((cur) =>
+        cur.countdownSec === countdownSec &&
+        cur.oppGraceSec === oppGraceSec &&
+        cur.phaseSec === phaseSec &&
+        cur.roundSec === roundSec
+          ? cur
+          : { countdownSec, oppGraceSec, phaseSec, roundSec },
+      );
+    };
+
+    compute();
+    const needsTick =
+      snapState === 'countdown' ||
+      snapState === 'round_active' ||
+      snapState === 'interval' ||
+      snapState === 'climax_intro' ||
+      !Number.isNaN(graceEndMs);
+    if (!needsTick) return;
+    let rafId: number | null = null;
+    let hiddenTimer: number | null = null;
+    const stopLoop = () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      if (hiddenTimer !== null) {
+        window.clearInterval(hiddenTimer);
+        hiddenTimer = null;
+      }
+    };
+    const tickRaf = () => {
+      compute();
+      rafId = window.requestAnimationFrame(tickRaf);
+    };
+    const startLoop = () => {
+      stopLoop();
+      if (document.hidden) {
+        hiddenTimer = window.setInterval(compute, 250);
+      } else {
+        rafId = window.requestAnimationFrame(tickRaf);
+      }
+    };
+    startLoop();
+    const onVis = () => {
+      compute();
+      startLoop();
+    };
+    document.addEventListener('visibilitychange', onVis);
+    return () => {
+      stopLoop();
+      document.removeEventListener('visibilitychange', onVis);
+    };
+  }, [snapState, snapRound, phaseEndMs, graceEndMs, roundEndMs, roundDurationMs, serverNowMs]);
+
+  const { countdownSec, oppGraceSec, phaseSec, roundSec } = displayTimers;
 
   const isFullBleed =
     Boolean(snap) &&
@@ -416,8 +509,10 @@ export function BattlePage() {
               myChoiceSubmitted={snap.myChoiceSubmitted}
               rivalAnswered={snap.rivalAnswered}
               reveal={snap.lastReveal ?? null}
-              timeLeftMs={timeLeftMs}
+              secLeft={roundSec}
+              roundEndMs={roundEndMs}
               roundDurationMs={roundDurationMs}
+              serverNowMs={serverNowMs}
               opponentGraceSec={oppGraceSec}
               claimBusy={claimBusy}
               onAnswer={handleAnswer}

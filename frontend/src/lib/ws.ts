@@ -10,6 +10,14 @@ export interface WsEnvelope<T = Record<string, unknown>> {
 
 export type WsStatus = 'connecting' | 'open' | 'reconnecting' | 'replaced' | 'closed';
 
+interface ClockAnchor {
+  serverMs: number;
+  perfMs: number;
+  bestRtt: number;
+  hasPongSync: boolean;
+  hasSeed: boolean;
+}
+
 function makeEventId(): string {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
     return crypto.randomUUID();
@@ -22,9 +30,19 @@ function getWsUrl(): string {
   return `${proto}//${window.location.host}/ws`;
 }
 
+function readAnchor(anchor: ClockAnchor): number {
+  return anchor.serverMs + (performance.now() - anchor.perfMs);
+}
+
 export function useRealtime(onFrame: (env: WsEnvelope) => void) {
   const [status, setStatus] = useState<WsStatus>('connecting');
-  const offsetRef = useRef<number>(0);
+  const clockRef = useRef<ClockAnchor>({
+    serverMs: Date.now(),
+    perfMs: performance.now(),
+    bestRtt: Number.POSITIVE_INFINITY,
+    hasPongSync: false,
+    hasSeed: false,
+  });
   const wsRef = useRef<WebSocket | null>(null);
   const onFrameRef = useRef(onFrame);
   const outboxRef = useRef<string[]>([]);
@@ -44,7 +62,21 @@ export function useRealtime(onFrame: (env: WsEnvelope) => void) {
     return eventId;
   }, []);
 
-  const serverNowMs = useCallback(() => Date.now() + offsetRef.current, []);
+  const serverNowMs = useCallback(() => readAnchor(clockRef.current), []);
+
+  // Only seeds clock if no pong RTT sample exists yet (never overwrites a better sync).
+  const syncServerNow = useCallback((iso?: string | null) => {
+    if (!iso || clockRef.current.hasPongSync) return;
+    const parsed = Date.parse(iso);
+    if (Number.isNaN(parsed)) return;
+    clockRef.current = {
+      serverMs: parsed,
+      perfMs: performance.now(),
+      bestRtt: Number.POSITIVE_INFINITY,
+      hasPongSync: false,
+      hasSeed: true,
+    };
+  }, []);
 
   useEffect(() => {
     // Per-effect flag prevents stale React StrictMode sockets from overwriting state.
@@ -52,6 +84,7 @@ export function useRealtime(onFrame: (env: WsEnvelope) => void) {
     let replaced = false;
     let connectTimer: number | null = null;
     let reconnectTimer: number | null = null;
+    let warmupPingTimer: number | null = null;
     let pingTimer: number | null = null;
 
     const clearTimers = () => {
@@ -63,9 +96,75 @@ export function useRealtime(onFrame: (env: WsEnvelope) => void) {
         window.clearTimeout(reconnectTimer);
         reconnectTimer = null;
       }
+      if (warmupPingTimer !== null) {
+        window.clearTimeout(warmupPingTimer);
+        warmupPingTimer = null;
+      }
       if (pingTimer !== null) {
         window.clearInterval(pingTimer);
         pingTimer = null;
+      }
+    };
+
+    const sendPing = (ws: WebSocket) => {
+      if (!disposed && ws.readyState === WebSocket.OPEN) {
+        ws.send(
+          JSON.stringify({
+            type: 'ping',
+            eventId: makeEventId(),
+            payload: { clientSentAt: performance.now() },
+          }),
+        );
+      }
+    };
+
+    const applyClockSample = (envType: string, payload?: Record<string, unknown>) => {
+      if (!payload || typeof payload.serverNow !== 'string') return;
+      const parsed = Date.parse(payload.serverNow);
+      if (Number.isNaN(parsed)) return;
+      const recvPerf = performance.now();
+      const anchor = clockRef.current;
+
+      if (envType === 'pong' && typeof payload.clientSentAt === 'number' && Number.isFinite(payload.clientSentAt)) {
+        const rtt = recvPerf - payload.clientSentAt;
+        if (rtt < 0 || rtt > 5000) return;
+        const estimatedServerMs = parsed + rtt / 2;
+        if (!anchor.hasPongSync) {
+          clockRef.current = {
+            serverMs: estimatedServerMs,
+            perfMs: recvPerf,
+            bestRtt: rtt,
+            hasPongSync: true,
+            hasSeed: true,
+          };
+          return;
+        }
+        const currentEstimate = anchor.serverMs + (recvPerf - anchor.perfMs);
+        const delta = estimatedServerMs - currentEstimate;
+        // Ignore small noisy high-RTT samples; blend gently so timers never jitter.
+        if (Math.abs(delta) < 120 && rtt > anchor.bestRtt * 1.25) return;
+        const isLargeDrift = Math.abs(delta) > 1500;
+        const isBetterRtt = rtt <= anchor.bestRtt * 1.05;
+        const weight = isLargeDrift ? 1 : isBetterRtt ? 0.5 : 0.15;
+        clockRef.current = {
+          serverMs: currentEstimate + delta * weight,
+          perfMs: recvPerf,
+          bestRtt: Math.min(anchor.bestRtt, rtt),
+          hasPongSync: true,
+          hasSeed: true,
+        };
+        return;
+      }
+
+      // Non-pong frames suffer one-way arrival jitter: only seed before first pong sync.
+      if (!anchor.hasPongSync && !anchor.hasSeed) {
+        clockRef.current = {
+          serverMs: parsed,
+          perfMs: recvPerf,
+          bestRtt: Number.POSITIVE_INFINITY,
+          hasPongSync: false,
+          hasSeed: true,
+        };
       }
     };
 
@@ -82,16 +181,14 @@ export function useRealtime(onFrame: (env: WsEnvelope) => void) {
         }
         retryRef.current = 0;
         setStatus('open');
-        ws.send(JSON.stringify({ type: 'ping', eventId: makeEventId(), payload: {} }));
+        sendPing(ws);
+        // Follow-up low-RTT warmup ping so clock settles before Round 1 begins.
+        warmupPingTimer = window.setTimeout(() => sendPing(ws), 1500);
         while (outboxRef.current.length > 0) {
           const item = outboxRef.current.shift();
           if (item) ws.send(item);
         }
-        pingTimer = window.setInterval(() => {
-          if (!disposed && ws.readyState === WebSocket.OPEN) {
-            ws.send(JSON.stringify({ type: 'ping', eventId: makeEventId(), payload: {} }));
-          }
-        }, 10000);
+        pingTimer = window.setInterval(() => sendPing(ws), 10000);
       };
 
       ws.onmessage = (ev) => {
@@ -105,12 +202,7 @@ export function useRealtime(onFrame: (env: WsEnvelope) => void) {
         if (!env || !env.type) return;
 
         const payload = env.payload as Record<string, unknown> | undefined;
-        if (payload && typeof payload.serverNow === 'string') {
-          const parsed = Date.parse(payload.serverNow);
-          if (!Number.isNaN(parsed)) {
-            offsetRef.current = parsed - Date.now();
-          }
-        }
+        applyClockSample(env.type, payload);
         if (env.type === 'error' && payload?.code === 'SESSION_REPLACED') {
           replaced = true;
           clearTimers();
@@ -124,6 +216,10 @@ export function useRealtime(onFrame: (env: WsEnvelope) => void) {
       ws.onclose = (ev) => {
         if (wsRef.current === ws) {
           wsRef.current = null;
+        }
+        if (warmupPingTimer !== null) {
+          window.clearTimeout(warmupPingTimer);
+          warmupPingTimer = null;
         }
         if (pingTimer !== null) {
           window.clearInterval(pingTimer);
@@ -168,5 +264,5 @@ export function useRealtime(onFrame: (env: WsEnvelope) => void) {
     };
   }, []);
 
-  return { status, serverNowMs, send };
+  return { status, serverNowMs, syncServerNow, send };
 }

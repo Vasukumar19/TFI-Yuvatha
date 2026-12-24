@@ -15,9 +15,19 @@ func (h *Hub) handleEnvelope(ctx context.Context, c *clientConn, env Envelope) {
 	switch env.Type {
 	case "ping":
 		_ = h.presence.Touch(ctx, c.user.ID, h.cfg.PresenceTTL)
-		h.sendToClient(c, "pong", env.EventID, "", map[string]any{
+		var pp struct {
+			ClientSentAt *float64 `json:"clientSentAt,omitempty"`
+		}
+		if len(env.Payload) > 0 {
+			_ = json.Unmarshal(env.Payload, &pp)
+		}
+		resp := map[string]any{
 			"serverNow": h.cfg.Clock.Now().UTC().Truncate(time.Millisecond),
-		})
+		}
+		if pp.ClientSentAt != nil {
+			resp["clientSentAt"] = *pp.ClientSentAt
+		}
+		h.sendToClient(c, "pong", env.EventID, "", resp)
 	case "queue.join":
 		h.handleQueueJoin(ctx, c, env)
 	case "queue.cancel":

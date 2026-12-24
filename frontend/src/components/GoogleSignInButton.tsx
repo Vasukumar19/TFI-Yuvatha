@@ -8,6 +8,7 @@ interface GoogleIdApi {
   initialize: (cfg: {
     client_id: string;
     callback: (res: GoogleCredentialResponse) => void;
+    error_callback?: (err: { type?: string; message?: string }) => void;
     ux_mode?: 'popup' | 'redirect';
   }) => void;
   renderButton: (
@@ -78,7 +79,20 @@ export function GoogleSignInButton({
           client_id: clientId,
           ux_mode: 'popup',
           callback: (resp) => {
-            if (resp.credential) cbRef.current(resp.credential);
+            if (resp.credential) {
+              setLoadErr('');
+              cbRef.current(resp.credential);
+            } else {
+              setLoadErr('Google did not return a sign-in token. Please try again.');
+            }
+          },
+          error_callback: (err) => {
+            if (err?.type === 'popup_closed') return;
+            if (err?.type === 'popup_failed_to_open') {
+              setLoadErr('Popup was blocked by your browser. Allow popups for this site and retry.');
+            } else {
+              setLoadErr('Google Sign-In could not start. Check browser settings or retry.');
+            }
           },
         });
         hostRef.current.innerHTML = '';
@@ -97,8 +111,14 @@ export function GoogleSignInButton({
     };
   }, [clientId, text]);
 
-  if (loadErr) {
-    return <p className="font-label text-[10px] font-bold uppercase text-poster-red">{loadErr}</p>;
-  }
-  return <div ref={hostRef} className="min-h-[44px] flex justify-center" />;
+  return (
+    <div className="flex flex-col items-center gap-1.5">
+      <div ref={hostRef} className="min-h-[44px] flex justify-center" />
+      {loadErr && (
+        <p role="alert" className="font-label text-[10px] font-bold uppercase text-poster-red text-center">
+          {loadErr}
+        </p>
+      )}
+    </div>
+  );
 }

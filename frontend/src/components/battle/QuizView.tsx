@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import shockedUncle from '../../assets/shocked_uncle.jpg';
 import { DIALOGUES } from '../../data/dialogues';
 import { useLiveDialogues } from '../../lib/liveDialogues';
@@ -15,8 +16,10 @@ interface Props {
   myChoiceSubmitted: boolean;
   rivalAnswered: boolean;
   reveal: RoundRevealPayload | null;
-  timeLeftMs: number;
+  secLeft: number;
+  roundEndMs: number;
   roundDurationMs: number;
+  serverNowMs: () => number;
   opponentGraceSec: number | null;
   claimBusy: boolean;
   onAnswer: (option: 'A' | 'B' | 'C' | 'D') => void;
@@ -35,20 +38,49 @@ export function QuizView({
   myChoiceSubmitted,
   rivalAnswered,
   reveal,
-  timeLeftMs,
+  secLeft,
+  roundEndMs,
   roundDurationMs,
+  serverNowMs,
   opponentGraceSec,
   claimBusy,
   onAnswer,
   onClaimWin,
 }: Props) {
   const liveD = useLiveDialogues();
+  const barRef = useRef<HTMLDivElement | null>(null);
+  const minScaleRef = useRef<{ key: string; scale: number }>({ key: '', scale: 1 });
   const isRevealed = Boolean(reveal && reveal.round === round);
-  const clampedMs = Math.max(0, Math.min(roundDurationMs, timeLeftMs));
-  const pct = roundDurationMs > 0 ? (clampedMs / roundDurationMs) * 100 : 0;
-  const secLeft = Math.ceil(clampedMs / 1000);
-  const isLow = !isRevealed && clampedMs <= 4000;
-  const isTimeUp = !isRevealed && !myChoiceSubmitted && clampedMs <= 0;
+  const isLow = !isRevealed && secLeft <= 4;
+  const isTimeUp = !isRevealed && !myChoiceSubmitted && secLeft <= 0;
+
+  useEffect(() => {
+    const el = barRef.current;
+    if (!el) return;
+    if (isRevealed || Number.isNaN(roundEndMs) || roundDurationMs <= 0) {
+      el.style.transform = `scaleX(${isRevealed ? 0 : 1})`;
+      return;
+    }
+    const key = `${round}:${roundEndMs}`;
+    if (minScaleRef.current.key !== key) {
+      minScaleRef.current = { key, scale: 1 };
+    }
+    let rafId: number | null = null;
+    const paint = () => {
+      const left = Math.max(0, Math.min(roundDurationMs, roundEndMs - serverNowMs()));
+      const rawScale = left / roundDurationMs;
+      const clampedScale = Math.min(minScaleRef.current.scale, rawScale);
+      minScaleRef.current.scale = clampedScale;
+      el.style.transform = `scaleX(${clampedScale})`;
+      if (clampedScale > 0) {
+        rafId = window.requestAnimationFrame(paint);
+      }
+    };
+    paint();
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, [isRevealed, round, roundEndMs, roundDurationMs, serverNowMs]);
 
   let banterText = '';
   let banterMovie = '';
@@ -140,10 +172,11 @@ export function QuizView({
         </div>
         <div className="h-2 bg-cream border border-ink-brown overflow-hidden">
           <div
-            className={`h-full transition-[width] duration-100 ease-linear ${
-              isRevealed ? 'bg-muted-ink' : isLow ? 'bg-poster-red' : 'bg-poster-red'
+            ref={barRef}
+            className={`h-full w-full origin-left will-change-transform ${
+              isRevealed ? 'bg-muted-ink' : 'bg-poster-red'
             }`}
-            style={{ width: `${isRevealed ? 0 : pct}%` }}
+            style={{ transform: `scaleX(${isRevealed ? 0 : 1})` }}
           />
         </div>
         <p className="font-label text-[9px] font-bold uppercase text-muted-ink leading-none">
