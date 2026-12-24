@@ -17,6 +17,7 @@ const HERO_TABS: { key: RankingsTab; label: string }[] = [
 
 export function RankingsPage() {
   const [tab, setTab] = useState<RankingsTab>('knowledge');
+  const [showAllRows, setShowAllRows] = useState(false);
   const liveD = useLiveDialogues();
 
   const q = useQuery({
@@ -134,7 +135,7 @@ export function RankingsPage() {
             )}
 
             <section aria-label={`Heroes ranked 4 to ${heroes.length}`} className="flex flex-col gap-gutter-xs">
-              {restHeroes.map((h) => {
+              {(showAllRows ? restHeroes : restHeroes.slice(0, 13)).map((h) => {
                 const isKnowledge = tab === 'knowledge';
                 const pct = Math.min(100, Math.round((h.answeredCount / h.requiredAnswers) * 100));
                 return (
@@ -156,11 +157,11 @@ export function RankingsPage() {
                             {h.qualified ? `${h.answeredCount} answers` : `${h.answeredCount}/${h.requiredAnswers} answers`}
                           </p>
                         </>
-                      ) : (
+                      ) : h.epithet ? (
                         <p className="font-label text-[10px] font-bold uppercase text-muted-ink truncate">
                           {h.epithet}
                         </p>
-                      )}
+                      ) : null}
                     </div>
                     <div className="text-right shrink-0">
                       <p className="font-headline text-headline-sm tabular-nums leading-none">
@@ -178,6 +179,15 @@ export function RankingsPage() {
                 );
               })}
             </section>
+            {restHeroes.length > 13 && (
+              <button
+                type="button"
+                onClick={() => setShowAllRows((v) => !v)}
+                className="min-h-[46px] w-full bg-light-card text-ink-brown border-2 border-ink-brown ink-shadow-sm font-headline text-headline-sm uppercase active:translate-x-[1px] active:translate-y-[1px]"
+              >
+                {showAllRows ? 'SHOW LESS' : `SEE MORE (+${restHeroes.length - 13})`}
+              </button>
+            )}
           </>
         )}
 

@@ -47,8 +47,14 @@ export function HeroSelectPage() {
   const [nickname, setNickname] = useState<string>('');
   const [formError, setFormError] = useState<string>('');
   const [formSuccess, setFormSuccess] = useState<string>('');
+  const [showAllHeroes, setShowAllHeroes] = useState(false);
 
+  const INITIAL_HERO_LIMIT = 16;
   const heroes: Hero[] = heroesQuery.data?.heroes ?? [];
+  const selectedIndex = heroes.findIndex((h) => h.id === selectedId);
+  const expanded = showAllHeroes || selectedIndex >= INITIAL_HERO_LIMIT;
+  const visibleHeroes = expanded ? heroes : heroes.slice(0, INITIAL_HERO_LIMIT);
+  const hiddenCount = Math.max(0, heroes.length - INITIAL_HERO_LIMIT);
 
   useEffect(() => {
     if (selectedId) return;
@@ -215,8 +221,9 @@ export function HeroSelectPage() {
         )}
 
         {!heroesQuery.isLoading && !heroesQuery.isError && (
+          <>
           <section aria-label="Hero cut-outs" className="grid grid-cols-2 gap-gutter-sm">
-            {heroes.map((hero) => {
+            {visibleHeroes.map((hero) => {
               const isSelected = hero.id === selectedId;
               const orderLabel = `#${String(hero.displayOrder).padStart(2, '0')}`;
               const epithetColor = hero.displayOrder % 2 === 1 ? 'text-poster-red' : 'text-deep-teal';
@@ -258,9 +265,11 @@ export function HeroSelectPage() {
                   </div>
                   <div className="min-w-0">
                     <h2 className="font-headline text-headline-sm uppercase leading-tight truncate">{hero.name}</h2>
-                    <p className={`font-label text-[11px] font-bold uppercase truncate ${isSelected ? 'text-ink-brown' : epithetColor}`}>
-                      {hero.epithet}
-                    </p>
+                    {hero.epithet && (
+                      <p className={`font-label text-[11px] font-bold uppercase truncate ${isSelected ? 'text-ink-brown' : epithetColor}`}>
+                        {hero.epithet}
+                      </p>
+                    )}
                     <p className="font-body text-body-md tabular-nums mt-gutter-xs pt-gutter-xs border-t border-dashed border-ink-brown">
                       {formatFanCount(hero.fanCount)}
                     </p>
@@ -269,6 +278,16 @@ export function HeroSelectPage() {
               );
             })}
           </section>
+          {hiddenCount > 0 && (
+            <button
+              type="button"
+              onClick={() => setShowAllHeroes((v) => !v)}
+              className="min-h-[48px] w-full bg-light-card text-ink-brown border-2 border-ink-brown ink-shadow-sm font-headline text-headline-sm uppercase active:translate-x-[1px] active:translate-y-[1px]"
+            >
+              {expanded ? 'SHOW LESS' : `SEE MORE (+${hiddenCount})`}
+            </button>
+          )}
+          </>
         )}
       </main>
 
